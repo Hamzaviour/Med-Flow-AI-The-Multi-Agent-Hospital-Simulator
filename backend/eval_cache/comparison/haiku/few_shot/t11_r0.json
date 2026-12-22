@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 11,
+ "repeat": 0,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4542,
+ "wall_ms": 77197,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 3055,
+ "cost_usd": 0.00046,
+ "summary": "39-year-old with 24 hours of persistent vomiting and dizziness, unable to keep fluids down. Alert, HR 104, SBP 110, RR 17, SpO2 96%, afebrile, pain 3/10. Assigned Acuity 3 (Urgent) for dehydration, which is stable but needs several resources such as IV fluids, antiemetics, and labs. No Category 2 vital-sign or high-risk criteria are met. Recommend reassessing vitals promptly and re-triaging to Category 2 if HR reaches 120 or more, SBP falls below 90, mental status changes, or the patient cannot tolerate oral fluids or becomes unable to stand safely.",
+ "key_factors": [
+  "Persistent vomiting with inability to keep fluids down for 24 hours, which meets the Category 3 dehydration criterion",
+  "Dizziness with mild tachycardia (HR 104), which may indicate early volume depletion",
+  "Vitals do not meet Category 2 thresholds: SBP 110 (limit <90), HR 104 (limit >=120), SpO2 96% (limit <92), RR 17 (limit >=28), pain 3/10 (limit >=8)",
+  "Alert, no new confusion, no Category 1 criteria",
+  "Expected resources: IV fluids, antiemetic, electrolyte and renal function labs"
+ ],
+ "trace": []
+}

@@ -1,0 +1,25 @@
+{
+ "technique": "few_shot",
+ "template": 14,
+ "repeat": 0,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4916,
+ "wall_ms": 34557,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 3095,
+ "cost_usd": 0.000479,
+ "summary": "33-year-old, 30 weeks pregnant, with light bleeding and mild abdominal cramps (pain 4/10). Vitals are stable and the patient is alert. Assigned acuity 3 (Urgent) per the pregnancy-related bleeding criterion. Because third-trimester bleeding can indicate a time-sensitive obstetric problem, I recommend prompt obstetric assessment and human review. Upgrade to acuity 2 if bleeding increases, pain worsens, or vital signs deteriorate. This is a triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pregnancy-related bleeding while hemodynamically stable (rubric category 3)",
+  "30 weeks gestation (third trimester), light bleeding with abdominal cramps",
+  "Vitals within stable range: HR 86, BP 112 systolic, RR 16, SpO2 98%, Temp 36.7C, alert",
+  "Pain 4/10, below the pain threshold for emergent category",
+  "No resuscitation or emergent criteria met on the given data",
+  "Third-trimester bleeding can signal a serious obstetric condition, so the category should be reviewed promptly and may warrant upgrade to 2 if vitals or symptoms change"
+ ],
+ "trace": []
+}

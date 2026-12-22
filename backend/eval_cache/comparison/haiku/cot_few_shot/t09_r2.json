@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 9,
+ "repeat": 2,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 7372,
+ "wall_ms": 38031,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4748,
+ "cost_usd": 0.001208,
+ "summary": "Simulated acuity Category 3 (Urgent). Vitals are stable and the patient is alert, with no Category 1 or 2 criteria met. Pain of 6/10 meets the Category 3 range, which is the first matching category from the top of the scale. The worsening course over 12 hours, nausea, and low-grade fever (38.0C) are flagged for reassessment, and the patient should be re-triaged upward if pain reaches 8/10, HR reaches 120, SBP falls below 90, or fever or clinical signs progress. This is an operational triage assignment, not a diagnosis.",
+ "key_factors": [
+  "Pain 6/10 falls in the Category 3 range (5-7)",
+  "Vitals stable: HR 99, SBP 129, RR 18, SpO2 97%, alert",
+  "Worsening right lower abdominal pain over 12 hours with mild nausea",
+  "Temp 38.0C, below the 38.3C Category 3 fever threshold",
+  "No Category 1 or 2 criteria met"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 99 (below 120 and 150). SBP 129 (above 90 and 80). RR 18 (below 28 and 35). SpO2 97% (above 92). Temp 38.0C is below the 38.3C fever threshold for Category 3, but is a low-grade fever. Consciousness alert."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Right lower abdominal pain, 6/10, worsening over 12 hours, with mild nausea and low-grade fever (38.0C). No immunosuppression, anticoagulant use, chest pain, stroke signs, anaphylaxis, or new confusion documented. Pain is below the Category 2 threshold of 8/10. The worsening trend and fever are noted for reassessment but do not by themselves meet a Category 2 criterion."
+  },
+  {
+   "step": "(3) First category met from top of scale",
+   "finding": "Category 1: not met. Category 2: not met (pain 6 < 8, HR < 120, SBP > 90, RR < 28, SpO2 > 92, no listed high-risk feature). Category 3: met, because pain 6/10 falls in the 5-7 range. This is the first category whose criteria are satisfied."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 3 (Urgent). Stable vital signs with a likely need for several resources. Re-triage upward if pain reaches 8/10 or more, HR reaches 120 or more, SBP falls below 90, fever rises to 38.3C or more with clinical change, or new confusion or peritoneal-type signs are reported."
+  }
+ ]
+}

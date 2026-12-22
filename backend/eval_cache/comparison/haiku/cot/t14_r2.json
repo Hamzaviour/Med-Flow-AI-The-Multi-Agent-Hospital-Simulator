@@ -1,0 +1,40 @@
+{
+ "technique": "cot",
+ "template": 14,
+ "repeat": 2,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 2,
+ "latency_ms": 7950,
+ "wall_ms": 38766,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3671,
+ "cost_usd": 0.001019,
+ "summary": "Simulated acuity 2 (Emergent), escalated for supervisor review. The patient's vital signs are normal and she is alert with pain 4/10, so there are no Category 1 criteria and no vital-sign red flags. The deciding factor is the high-risk obstetric context: bleeding with cramping at 30 weeks. Although the scale's Category 3 lists pregnancy bleeding, that applies only while stable, and Category 2's 'high-risk situation' is checked first. This is a triage recommendation only, not a diagnosis.",
+ "key_factors": [
+  "Third-trimester pregnancy (30 weeks) with light bleeding",
+  "Abdominal cramping accompanying the bleeding",
+  "Normal vital signs with pain 4/10 and alert mental status",
+  "Category 3 criteria cover pregnancy bleeding only while stable, so stability needs confirmation"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 86 (not <40 or >150), SBP 112 (not <80), RR 16 (not <=8 or >=35), SpO2 98% (not <85), Temp 36.7C, pain 4/10, alert. No Category 1 or vital-sign-based Category 2 thresholds are met."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Pregnant at 30 weeks (third trimester) with light vaginal bleeding and abdominal cramping. Bleeding plus cramping in the third trimester is a high-risk obstetric situation that may need prompt specialist assessment. The scale's Category 3 wording covers pregnancy-related bleeding only 'while stable,' so the stability and the third-trimester context need supervisor confirmation. Pain 4/10 is below the pain >=8 threshold."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 1: not met. Category 2: met under 'high-risk situation' (third-trimester pregnancy with bleeding and cramping). Category 2 is checked before Category 3, which also lists pregnancy bleeding, so Category 2 is the first match."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 2 (Emergent). Vitals are normal, but the high-risk obstetric context takes priority. Escalate to a human supervisor to confirm."
+  }
+ ]
+}

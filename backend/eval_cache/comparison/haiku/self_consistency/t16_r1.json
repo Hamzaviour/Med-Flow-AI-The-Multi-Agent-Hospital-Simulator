@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 16,
+ "repeat": 1,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 6617,
+ "wall_ms": 196289,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 21393,
+ "cost_usd": 0.002987,
+ "summary": "Simulated acuity 4 (Less urgent). The patient has a small hand cut that needs closure. Vitals are normal, pain is 2/10, the patient is alert, and bleeding is controlled. No Category 1, 2, or 3 criteria are met, and the injury fits Category 4 as a minor injury needing one simple resource. Supervisor should confirm that tendon, nerve, or vessel involvement was screened for; if present, reassess.",
+ "key_factors": [
+  "Minor hand laceration needing one simple resource (wound closure)",
+  "Vitals all within normal limits",
+  "Bleeding controlled with pressure",
+  "Pain 2/10, alert",
+  "No high-risk features documented"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "4": 5
+ }
+}

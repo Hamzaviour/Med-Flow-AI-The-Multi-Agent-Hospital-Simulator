@@ -1,0 +1,42 @@
+{
+ "technique": "cot",
+ "template": 1,
+ "repeat": 2,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 6747,
+ "wall_ms": 123491,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3355,
+ "cost_usd": 0.000707,
+ "summary": "Simulated patient, 49 years old, with severe respiratory distress, cyanosis, SpO2 81%, RR 41, HR 150, and voice-only responsiveness. Meets Category 1 (Resuscitation) criteria on SpO2, respiratory rate, and severe respiratory distress. Assigned acuity 1 and flagged for immediate human supervisor escalation. This is an operational triage recommendation and not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (below 85 threshold)",
+  "RR 41 (at or above 35 threshold)",
+  "Severe respiratory distress, cannot speak in sentences",
+  "Cyanosis (blue lips)",
+  "Responds to voice only (depressed consciousness)",
+  "HR 150 at upper boundary, plus pain 8/10 (Emergent-level findings)"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "SpO2 81% is below 85 (Resuscitation threshold). RR 41 is at or above 35 (Resuscitation threshold). HR 150 meets the Emergent threshold of 120 or more and sits at the Resuscitation boundary (criterion is >150, so it does not strictly exceed it). SBP 100 is not below 80 or 90, so no hypotension flag. Temp 37.0 C is not febrile. Pain 8/10 meets the Emergent threshold of 8 or more."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Severe respiratory distress with inability to speak in sentences. Cyanosis (blue lips). Consciousness recorded as responds to voice only, which is a depressed level of consciousness, though not documented as pain-only. Combined picture of hypoxaemia, tachypnoea, and tachycardia indicates impending respiratory failure."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 1 (Resuscitation) is met. Criteria met: SpO2 < 85 (81%), respiratory rate >= 35 (41), and severe respiratory distress. Consciousness at voice-only level is supportive but not required for this match. Because Category 1 is the top of the scale, the search stops here."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 1 - Resuscitation. Multiple independent Category 1 criteria are met simultaneously, so this is not a borderline call. Recommend immediate supervisor review and immediate clinical escalation. This is a simulated acuity assignment and not a diagnosis."
+  }
+ ]
+}

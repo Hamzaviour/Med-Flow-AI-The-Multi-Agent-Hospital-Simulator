@@ -1,0 +1,75 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 14,
+ "repeat": 2,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 19063,
+ "wall_ms": 205064,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 8582,
+ "cost_usd": 0.002447,
+ "summary": "Assigned Category 3 (Urgent). The patient is stable and alert with normal vitals, and the rubric explicitly places pregnancy-related bleeding in Category 3 when stable. Branch 3 is selected because it applies that rule and identifies the resources needed. Branch 2 is clinically cautious but stretches the vague 'high-risk' Category 2 criterion over the specific rule. Branch 1 misses the pregnancy-bleeding criterion entirely. Because this is late-pregnancy bleeding with a rapid-deterioration risk, the supervisor should confirm the category and ensure prompt obstetric review, with immediate re-triage to Category 2 if vitals, bleeding, or fetal status change. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "30-week pregnancy with new light vaginal bleeding and abdominal cramping",
+  "Rubric Category 3 explicitly lists pregnancy-related bleeding or pain while stable",
+  "Patient is currently stable: alert, HR 86, SBP 112, RR 16, SpO2 98%, afebrile, pain 4/10",
+  "No anticoagulant, immunosuppression, or trauma mechanism reported",
+  "Several resources likely needed: fetal and uterine monitoring, obstetric examination and ultrasound, bloodwork, obstetric consult",
+  "Late-pregnancy bleeding can deteriorate quickly, so escalation should be low-threshold"
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Branch 1: Vital signs, numeric thresholds crossed",
+   "acuity": 4,
+   "argument": "No Resuscitation or Emergent numeric threshold is crossed. HR 86 (below 120 and 150), SBP 112 (above 90 and 80), RR 16 (within 8 to 27), SpO2 98% (above 92), and temperature 36.7C (below the 38.3 fever cut-off) are all normal for this simulation. The only numeric value near a higher category is pain 4/10, which is mild pain and falls in Category 4, not the pain 5-7 band for Category 3 or the pain 8+ band for Category 2. Vitals alone support Category 4."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "Branch 2: High-risk features (complaint, history, medications, mechanism)",
+   "acuity": 2,
+   "argument": "The history is the main driver. A 30-week pregnancy with new vaginal bleeding plus abdominal cramping is a high-risk obstetric situation, because bleeding in late pregnancy can signal a placental complication that needs urgent assessment even when vitals are normal. The rule set lists pregnancy-related bleeding under Category 3 only when the patient is stable, so this branch depends on how the supervisor reads 'high-risk situation' for late-third-trimester bleeding. No anticoagulant, immunosuppression, or trauma mechanism is reported. Recommend urgent obstetric review and the supervisor confirm whether this case should be elevated above the stable-bleeding default."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Branch 3: Stability and resources (resources needed, speed of deterioration)",
+   "acuity": 3,
+   "argument": "The patient is currently stable and alert. Likely needs include continuous fetal and uterine monitoring, an obstetric examination with ultrasound, bloodwork such as type and screen and a blood count, and an obstetric consult, which is several resources. Deterioration could be fast if the bleeding has a placental cause, since hemorrhage or fetal compromise can develop within minutes to hours. That fits Category 3 (urgent, stable, several resources) with a low threshold to escalate to Category 2 if vitals or bleeding change."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 4,
+   "flaw": "Vitals-only reading is correct, but it ignores the rubric's explicit Category 3 criterion for pregnancy-related bleeding. Category 4 underestimates a 30-week patient with new bleeding. Checking vitals alone is not enough when a history-based criterion applies."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 6,
+   "flaw": "Clinically cautious, but it stretches 'high-risk situation' in Category 2 to override the rubric's explicit rule that pregnancy-related bleeding is Category 3 when stable. The patient is stable (alert, normal vitals), so the specific rule should govern. The branch also defers the final call to the supervisor rather than applying the rubric."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 8,
+   "flaw": "Applies the explicit stable-bleeding rule correctly and lists the resources needed. Weaknesses: it does not cite the rubric line it relies on, its speculation about deterioration timing is not grounded in the rules, and the escalation threshold to Category 2 is vague."
+  },
+  {
+   "type": "selection",
+   "branch": 3,
+   "acuity": 3
+  }
+ ],
+ "branches": [
+  4,
+  2,
+  3
+ ]
+}

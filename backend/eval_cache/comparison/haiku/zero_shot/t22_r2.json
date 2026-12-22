@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 22,
+ "repeat": 2,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 3108,
+ "wall_ms": 21915,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2264,
+ "cost_usd": 0.000259,
+ "summary": "Simulated acuity 5 (Non-urgent). A 44-year-old who wants a check-up after a minor cold. Vitals are normal, pain is 1/10, and the patient is alert, with no red-flag symptoms recorded. No escalation is needed. This is a triage category assignment for supervisor review, not a clinical diagnosis.",
+ "key_factors": [
+  "Presenting complaint is a routine check-up after a minor cold, with no acute complaint",
+  "Vitals within normal limits: HR 71, BP 124 systolic, RR 13, SpO2 99%, Temp 36.6C",
+  "Pain 1/10",
+  "Alert consciousness, no red-flag features in the record",
+  "No resources beyond routine assessment appear to be needed"
+ ],
+ "trace": []
+}

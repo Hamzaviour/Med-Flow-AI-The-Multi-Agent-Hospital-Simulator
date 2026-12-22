@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 14,
+ "repeat": 2,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 2,
+ "latency_ms": 11560,
+ "wall_ms": 183916,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 25803,
+ "cost_usd": 0.005175,
+ "summary": "Simulated acuity 2 (Emergent), with escalation to a human supervisor. Vital signs show no red flags and the patient is alert and stable. However, third-trimester light bleeding with cramping at 30 weeks is a high-risk obstetric presentation, so I assigned the higher category conservatively to avoid under-triage. The explicit Urgent criterion for pregnancy-related bleeding 'while stable' could support Acuity 3, so a supervisor should confirm. This is an operational triage recommendation, not a diagnosis, and the patient needs prompt clinical assessment by obstetric-capable staff.",
+ "key_factors": [
+  "Pregnant at 30 weeks with light vaginal bleeding and abdominal cramping (third-trimester bleeding is a high-risk obstetric situation)",
+  "Vital signs within normal limits: HR 86, SBP 112, RR 16, SpO2 98%, afebrile, alert",
+  "Pain 4/10, below the Emergent pain threshold of 8",
+  "Category 3 explicitly covers pregnancy-related bleeding only 'while stable'; the patient is currently stable, so the boundary between 2 and 3 is a judgment call that warrants human review"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  }
+ ],
+ "agreement": 0.8,
+ "votes": {
+  "2": 4,
+  "3": 1
+ }
+}

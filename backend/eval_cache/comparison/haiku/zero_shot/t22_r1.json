@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 22,
+ "repeat": 1,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 3360,
+ "wall_ms": 49224,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2353,
+ "cost_usd": 0.000304,
+ "summary": "Simulated acuity 5 (Non-urgent). A 44-year-old presenting for a check-up after a minor cold, with normal vitals (HR 71, SBP 124, RR 13, SpO2 99%, Temp 36.6C), pain 1/10, and alert consciousness. No emergent or urgent features are present, and no resources beyond routine assessment are indicated. No escalation needed. This is a simulated triage category for operational routing only, not a clinical diagnosis; the supervisor should confirm it and any reassessment should follow standard department procedures if the patient's condition changes.",
+ "key_factors": [
+  "Presenting complaint is a check-up after a minor cold, which fits the 'minor complaint / routine check' category",
+  "All vitals are within normal limits: HR 71, SBP 124, RR 13, SpO2 99%, Temp 36.6C",
+  "Pain 1/10, well below the threshold for urgent care",
+  "Alert consciousness with no reported red-flag symptoms",
+  "No resources beyond routine assessment appear to be needed"
+ ],
+ "trace": []
+}

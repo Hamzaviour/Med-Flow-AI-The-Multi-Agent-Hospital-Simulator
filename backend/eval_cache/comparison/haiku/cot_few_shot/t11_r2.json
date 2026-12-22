@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 11,
+ "repeat": 2,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 10658,
+ "wall_ms": 85238,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5323,
+ "cost_usd": 0.001117,
+ "summary": "39-year-old, alert and haemodynamically stable with HR 104, SBP 110, SpO2 96%, RR 17, afebrile, pain 3/10. No Category 1 or 2 criteria are met on the documented data. Persistent vomiting for 24 hours with inability to keep fluids down, plus dizziness and mild tachycardia, indicates likely dehydration, which is the first Category 3 criterion met. Assigned Category 3 (Urgent). Triage should document a focal neurological screen and orthostatic observations, and reassess promptly for upgrade to Category 2 if any new red flag appears.",
+ "key_factors": [
+  "24 hours of persistent vomiting with inability to keep fluids down, indicating dehydration risk (Category 3 feature)",
+  "Dizziness with mild tachycardia (HR 104), which may reflect volume depletion",
+  "No Category 1 or 2 vital-sign thresholds met: SBP 110, SpO2 96%, RR 17, alert, afebrile",
+  "Neurological screen and orthostatic assessment not documented; reassess for stroke signs or worsening"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 104 is below 120 (Cat 2) and within 40-150 (Cat 1). SBP 110 is above 90 and 80. SpO2 96% is above 92%. RR 17 is well below 28 and 35. Temp 37.1C is afebrile. Pain 3/10. Consciousness is alert. HR 104 is mildly raised and may reflect volume depletion, but it does not reach a red-flag threshold."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Persistent vomiting with inability to keep fluids down for 24 hours is a dehydration risk, which is a named Category 3 feature and is supported by the mild tachycardia. Dizziness is reported, but it is not a listed Category 2 criterion on its own. No chest pain, stroke signs, anaphylaxis, immunosuppression, anticoagulant head injury, or new confusion is documented. Focal neurological signs, orthostatic vitals, and hydration status were not recorded and should be checked at triage."
+  },
+  {
+   "step": "3. First category met from the top of the scale",
+   "finding": "Category 1 criteria are not met. Category 2 criteria are not met on the documented data. Category 3 is met first, through dehydration from 24 hours of vomiting with inability to keep fluids down, plus dizziness and mild tachycardia. Category 3 requires several resources, such as IV fluids, antiemetics, and bloods, which fits."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 3 (Urgent). Stable, but likely needs several resources. Reassess and upgrade to Category 2 if focal neurological signs, new confusion, SBP below 90, HR of 120 or more, or inability to stand safely appear."
+  }
+ ]
+}

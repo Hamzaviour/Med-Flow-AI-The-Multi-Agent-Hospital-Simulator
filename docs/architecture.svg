@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      .t { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #334155; }
+      .m { font-size: 11px; fill: #475569; }
+      .h { font-size: 13px; font-weight: 700; fill: #475569; letter-spacing: .06em; }
+      .lab { font-size: 11px; fill: #334155; }
+      .labo { font-size: 11px; fill: #b45309; font-weight: 600; }
+      .labb { font-size: 11px; fill: #1d4ed8; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1400" height="960" fill="#ffffff"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#0f172a">MedFlow AI: multi-agent system architecture</text>
+  <text x="40" y="68" class="s">Five agents coordinate patient flow in a simulated hospital. Agents propose; the engine validates; a human approves high-impact actions.</text>
+
+  <!-- Environment -->
+  <rect x="40" y="92" width="1000" height="118" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="60" y="118" class="h">ENVIRONMENT  ·  SHARED STATE</text>
+  <text x="60" y="142" class="t">Hospital simulation engine (sim/engine.py)</text>
+  <text x="60" y="163" class="s">Discrete time: 1 tick = 1 simulated minute. Poisson arrivals, patient vitals and context, doctors, nurses, beds (ED / ward),</text>
+  <text x="60" y="181" class="s">scenario events (overcrowding, doctor unavailable, bed shortage). Validates and executes every proposed action.</text>
+  <text x="60" y="199" class="m">Loop stop: scenario duration reached → episode closed → supervisor reflection</text>
+
+  <!-- Orchestrator / bus -->
+  <rect x="40" y="250" width="1000" height="46" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="60" y="279" class="t">Orchestrator + message bus</text>
+  <text x="290" y="279" class="s">routes direct messages each tick · order: triage → emergency → allocation → resource → supervisor</text>
+
+  <line x1="300" y1="210" x2="300" y2="248" stroke="#334155" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="308" y="234" class="lab">observe: state, events</text>
+  <line x1="780" y1="248" x2="780" y2="212" stroke="#334155" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="788" y="234" class="lab">act: proposed actions (validated)</text>
+
+  <!-- Agents -->
+  <g>
+    <rect x="40" y="336" width="188" height="176" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="54" y="362" class="t">1 · Triage Agent</text>
+    <text x="54" y="384" class="s">Assigns acuity 1–5</text>
+    <text x="54" y="402" class="m">Rules or any LLM technique</text>
+    <text x="54" y="420" class="m">Short-term memory (shift)</text>
+    <text x="54" y="438" class="m">Episodic rules (earlier shifts)</text>
+    <text x="54" y="456" class="m">Receives doctor feedback</text>
+    <text x="54" y="474" class="m">Async LLM call, rule fallback</text>
+    <text x="54" y="492" class="m">after 6 sim-min timeout</text>
+  </g>
+  <g>
+    <rect x="243" y="336" width="188" height="176" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="257" y="362" class="t">2 · Emergency</text>
+    <text x="257" y="380" class="t">Coordination</text>
+    <text x="257" y="402" class="s">Acuity 1–2 patients</text>
+    <text x="257" y="420" class="m">ReAct trace: thought →</text>
+    <text x="257" y="438" class="m">find doctor → check bed</text>
+    <text x="257" y="456" class="m">Re-checks every 2 ticks</text>
+    <text x="257" y="474" class="m">Escalates after 5 min</text>
+    <text x="257" y="492" class="m">(stop: patient placed)</text>
+  </g>
+  <g>
+    <rect x="446" y="336" width="188" height="176" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="460" y="362" class="t">3 · Doctor</text>
+    <text x="460" y="380" class="t">Allocation</text>
+    <text x="460" y="402" class="s">Matches doctor ↔ patient</text>
+    <text x="460" y="420" class="m">Greedy rules; ToT and</text>
+    <text x="460" y="438" class="m">ReAct planners evaluated</text>
+    <text x="460" y="456" class="m">against exhaustive optimum</text>
+    <text x="460" y="474" class="m">Workload-aware</text>
+  </g>
+  <g>
+    <rect x="649" y="336" width="188" height="176" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="663" y="362" class="t">4 · Bed &amp; Resource</text>
+    <text x="663" y="384" class="s">Beds, ED capacity</text>
+    <text x="663" y="402" class="m">ED overflow policy</text>
+    <text x="663" y="420" class="m">Capacity warnings to</text>
+    <text x="663" y="438" class="m">supervisor</text>
+    <text x="663" y="456" class="m">Adapts to beds taken</text>
+    <text x="663" y="474" class="m">out of service</text>
+  </g>
+  <g>
+    <rect x="852" y="336" width="188" height="176" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="866" y="362" class="t">5 · Supervisor</text>
+    <text x="866" y="384" class="s">Monitors, reports, reflects</text>
+    <text x="866" y="402" class="m">Overcrowding detection</text>
+    <text x="866" y="420" class="m">Requests approvals</text>
+    <text x="866" y="438" class="m">End of shift: reflection →</text>
+    <text x="866" y="456" class="m">lessons + bounded policy</text>
+    <text x="866" y="474" class="m">changes; consolidates</text>
+    <text x="866" y="492" class="m">triage corrections</text>
+  </g>
+  <!-- agents to bus -->
+  <g stroke="#334155" stroke-width="1.3">
+    <line x1="134" y1="334" x2="134" y2="298" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="337" y1="334" x2="337" y2="298" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="540" y1="334" x2="540" y2="298" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="743" y1="334" x2="743" y2="298" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="946" y1="334" x2="946" y2="298" marker-end="url(#a)" marker-start="url(#a)"/>
+  </g>
+  <text x="142" y="322" class="lab">high_priority_patient</text>
+  <text x="345" y="322" class="lab">patient_queued</text>
+  <text x="548" y="322" class="lab">bed_assigned · doctor_released</text>
+  <text x="752" y="322" class="lab">capacity_warning · escalation</text>
+
+  <!-- Human / Zaheen -->
+  <rect x="1080" y="92" width="280" height="150" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="1098" y="118" class="h">HUMAN IN THE LOOP</text>
+  <text x="1098" y="142" class="t">Administrator</text>
+  <text x="1098" y="162" class="s">3D hospital HUD, dashboard</text>
+  <text x="1098" y="180" class="s">Zaheen (WhatsApp) via MCP server</text>
+  <text x="1098" y="198" class="m">request_action → pending approval →</text>
+  <text x="1098" y="214" class="m">confirm_action (explicit yes only)</text>
+  <text x="1098" y="230" class="m">on-call doctor, ED overflow, 2nd triage</text>
+  <path d="M1080,200 C1060,200 1060,420 1042,420" fill="none" stroke="#db2777" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <!-- Reasoning layer -->
+  <rect x="1080" y="270" width="280" height="420" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1098" y="296" class="h">REASONING LAYER</text>
+  <text x="1098" y="318" class="m">reasoning/techniques.py</text>
+  <text x="1098" y="344" class="s">• Input–Output (zero-shot)</text>
+  <text x="1098" y="364" class="s">• Few-shot / multi-shot</text>
+  <text x="1098" y="384" class="s">• Chain of Thought (+ few-shot)</text>
+  <text x="1098" y="404" class="s">• CoT + Self-Consistency</text>
+  <text x="1110" y="420" class="m">5 samples, majority vote</text>
+  <text x="1098" y="440" class="s">• Tree of Thought</text>
+  <text x="1110" y="456" class="m">3 branches → evaluate → select</text>
+  <text x="1098" y="476" class="s">• ReAct (≤ 6 turns)</text>
+  <text x="1110" y="492" class="m">thought → tool → observation</text>
+  <text x="1098" y="512" class="s">• ReAct + Reflection (≤ 2 rounds)</text>
+  <text x="1110" y="528" class="m">critique → keep or revise</text>
+  <rect x="1094" y="548" width="252" height="128" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="1108" y="570" class="t">LLM provider (llm.py)</text>
+  <text x="1108" y="590" class="s">Claude Code CLI, headless,</text>
+  <text x="1108" y="606" class="s">on the Claude subscription</text>
+  <text x="1108" y="626" class="m">or Anthropic API (key)</text>
+  <text x="1108" y="646" class="m">JSON-schema outputs · usage logged</text>
+  <text x="1108" y="664" class="m">any failure → rule-based fallback</text>
+  <line x1="1042" y1="460" x2="1078" y2="460" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <!-- Memory -->
+  <rect x="40" y="590" width="1000" height="200" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="150" y="616" class="h">MEMORY</text>
+  <text x="706" y="616" class="m">memory/store.py · SQLite or PostgreSQL</text>
+  <rect x="60" y="632" width="300" height="140" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="76" y="656" class="t">Short-term memory</text>
+  <text x="76" y="676" class="s">Triage corrections this shift</text>
+  <text x="76" y="694" class="m">written on doctor feedback;</text>
+  <text x="76" y="712" class="m">recalled for similar patients;</text>
+  <text x="76" y="730" class="m">cleared at the start of each shift</text>
+  <rect x="376" y="632" width="320" height="140" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="392" y="656" class="t">Episodic / long-term memory</text>
+  <text x="392" y="676" class="s">Episodes, lessons, triage rules</text>
+  <text x="392" y="694" class="m">consolidated by supervisor reflection;</text>
+  <text x="392" y="712" class="m">reloaded every new shift;</text>
+  <text x="392" y="730" class="m">changes later triage decisions</text>
+  <rect x="712" y="632" width="310" height="140" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="728" y="656" class="t">Policy + decision log</text>
+  <text x="728" y="676" class="s">Bounded policy parameters</text>
+  <text x="728" y="694" class="m">(cross-dept wait, overflow limits)</text>
+  <text x="728" y="712" class="m">every decision with trigger,</text>
+  <text x="728" y="730" class="m">strategy, tool calls, outcome</text>
+  <text x="728" y="748" class="m">evaluation results</text>
+
+  <!-- feedback loops -->
+  <path d="M134,514 L134,628" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#ag)"/>
+  <text x="142" y="560" class="labo">doctor feedback</text>
+  <text x="142" y="574" class="labo">→ write / recall</text>
+  <path d="M946,514 C946,560 600,560 540,628" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#ag)"/>
+  <text x="560" y="560" class="labo">reflection: lessons + rules</text>
+  <path d="M946,514 L946,628" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#ag)"/>
+  <text x="954" y="560" class="labo">policy update</text>
+  <path d="M420,630 C420,570 230,570 205,516" stroke="#1d4ed8" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="300" y="560" class="labb">episodic recall</text>
+  <path d="M866,774 L866,816 L22,816 L22,440 L38,440" stroke="#1d4ed8" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="380" y="834" class="labb">adapted policy read by agents each tick</text>
+
+  <!-- Evaluation -->
+  <rect x="1080" y="716" width="280" height="200" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="1098" y="742" class="h">EVALUATION</text>
+  <text x="1098" y="766" class="t">eval/runner.py, run_all.py</text>
+  <text x="1098" y="788" class="s">12 held-out cases × 3 repeats</text>
+  <text x="1098" y="806" class="m">correctness, consistency, time,</text>
+  <text x="1098" y="822" class="m">reasoning steps, calls, tokens</text>
+  <text x="1098" y="842" class="s">Allocation: vs exhaustive optimum</text>
+  <text x="1098" y="862" class="s">Reflection: before / after lessons</text>
+  <text x="1098" y="882" class="m">results → DB, docs/results,</text>
+  <text x="1098" y="898" class="m">Evaluation page</text>
+
+  <!-- legend -->
+  <g transform="translate(40,872)">
+    <text x="0" y="0" class="h">LEGEND</text>
+    <line x1="0" y1="22" x2="40" y2="22" stroke="#334155" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="48" y="26" class="lab">direct messages / observation / action</text>
+    <line x1="290" y1="22" x2="330" y2="22" stroke="#b45309" stroke-width="2" marker-end="url(#ag)"/>
+    <text x="338" y="26" class="lab">feedback and reflection (memory writes)</text>
+    <line x1="600" y1="22" x2="640" y2="22" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+    <text x="648" y="26" class="lab">memory influencing later decisions</text>
+    <text x="0" y="56" class="m">Communication mechanisms: direct messaging (bus), shared state (engine), request–response (approvals).</text>
+  </g>
+</svg>

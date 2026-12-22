@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 9,
+ "repeat": 0,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 5171,
+ "wall_ms": 66050,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 3178,
+ "cost_usd": 0.000521,
+ "summary": "Simulated acuity 3 (Urgent). The 47-year-old is alert and hemodynamically stable on the recorded vitals (HR 99, SBP 129, RR 18, SpO2 97%, Temp 38.0C). Pain is 6/10 and has worsened over 12 hours, with mild nausea. No Emergent or Resuscitation criteria are met. Because the pain is worsening and localized to the right lower abdomen, a clinician should review the patient promptly and not leave the case in a routine queue. This is a triage category only and not a diagnosis.",
+ "key_factors": [
+  "Pain 6/10 falls in the 5-7 band that maps to Urgent (3)",
+  "No Emergent (2) criteria met: pain is below 8, HR 99 is below 120, SBP 129 is above 90, SpO2 97% is above 92, RR 18 is below 28",
+  "No Resuscitation (1) criteria met: patient is alert, vitals are within life-threatening thresholds",
+  "Temp 38.0C is below the 38.3C fever threshold for Urgent, so it does not raise the category on its own",
+  "Right lower quadrant pain that has worsened over 12 hours with mild nausea is a time-sensitive presentation that needs prompt clinician assessment, though no diagnosis is made here"
+ ],
+ "trace": []
+}

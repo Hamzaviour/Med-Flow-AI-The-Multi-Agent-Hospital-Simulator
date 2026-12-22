@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 22,
+ "repeat": 0,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 4633,
+ "wall_ms": 51408,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4056,
+ "cost_usd": 0.000868,
+ "summary": "Patient aged 44 requests a check-up after a minor cold. Vitals are normal (HR 71, SBP 124, RR 13, SpO2 99%, Temp 36.6C), pain is 1/10, and the patient is alert. No high-risk features are present. Assigned Category 5 (Non-urgent): routine check, minor complaint, no resources needed. Not escalated.",
+ "key_factors": [
+  "Normal vital signs with no red flags",
+  "Routine check-up request after a minor cold",
+  "Pain 1/10 and alert",
+  "No resources needed beyond routine review"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 71, SBP 124, RR 13, SpO2 99%, Temp 36.6C, pain 1/10, alert. All within normal range and none meet any Category 1 or 2 threshold."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. The complaint is a routine check-up after a minor cold. No chest pain, stroke signs, breathing symptoms, fever, immunosuppression, anticoagulation, trauma, or confusion is reported."
+  },
+  {
+   "step": "(3) First category whose criteria are met, scanning from the top",
+   "finding": "Scanning from Category 1 down: no criteria met for 1, 2, 3, or 4. Category 4 needs one simple resource for a minor injury, simple infection, or mild pain. The cold is a minor complaint, and the request is a routine check, so no treatment resource is needed. Category 5 (routine check, minor complaint, no resources needed) is met."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 5 (Non-urgent). No escalation needed."
+  }
+ ]
+}

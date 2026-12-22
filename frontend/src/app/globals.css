@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b1117;
+  --panel: rgba(16, 24, 33, 0.86);
+  --panel-solid: #111a24;
+  --line: #22303f;
+  --text: #e6edf3;
+  --muted: #8b9bab;
+  --accent: #3fb8a9;
+  --crit: #ef4444;
+  --high: #f97316;
+  --urgent: #eab308;
+  --less: #22c55e;
+  --non: #60a5fa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-crit: var(--crit);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: #16212c;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover {
+  background: #1d2b39;
+  border-color: #33475b;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-accent {
+  background: #17423d;
+  border-color: #2b7d73;
+}
+.btn-accent:hover {
+  background: #1d544d;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #2a3a4a;
+  border-radius: 3px;
+}

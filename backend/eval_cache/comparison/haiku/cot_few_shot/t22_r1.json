@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 22,
+ "repeat": 1,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 5496,
+ "wall_ms": 113472,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4157,
+ "cost_usd": 0.000544,
+ "summary": "Simulated acuity 5 (Non-urgent). The 44-year-old has normal vital signs, is alert, reports pain 1/10, and is asking for a routine check-up after a minor cold with no high-risk features. No escalation needed. This is a simulated triage category for operational review, not a clinical diagnosis.",
+ "key_factors": [
+  "Normal vital signs across all measured parameters",
+  "Pain 1/10 and alert",
+  "Minor cold with a routine check-up request, no resources needed",
+  "No high-risk features in complaint or context"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 71 (not <40 or >150), BP 124 systolic (not <80 or <90), RR 13 (not <=8, >=28, or >=35), SpO2 99% (not <85 or <92), Temp 36.6C (no fever >=38.3), pain 1/10 (below 5), consciousness alert."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. Presenting complaint is a check-up after a minor cold. No chest pain, stroke signs, anaphylaxis, confusion, immunosuppression, anticoagulant use, bleeding, fracture, dehydration, or breathing symptoms are reported."
+  },
+  {
+   "step": "(3) First category met, scanning from the top",
+   "finding": "Categories 1 through 4 are not met. Category 4 covers a simple infection needing one resource. The patient is asking for a check-up, not treatment for an infection, and no resource is requested. Category 5 (minor complaint or routine check, no resources needed) is the first category matched."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 5 (Non-urgent). Stable vitals, no red flags, routine check-up request with no resources needed."
+  }
+ ]
+}

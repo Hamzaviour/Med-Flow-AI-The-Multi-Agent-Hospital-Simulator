@@ -1,0 +1,16 @@
+{
+ "technique": "rules",
+ "template": 14,
+ "repeat": 0,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 4,
+ "latency_ms": 0.017,
+ "wall_ms": 0,
+ "steps": 1,
+ "calls": 0,
+ "tokens": 0,
+ "cost_usd": 0.0,
+ "summary": "mild symptoms"
+}

@@ -1,0 +1,74 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 20,
+ "repeat": 1,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 16921,
+ "wall_ms": 174450,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 8034,
+ "cost_usd": 0.002039,
+ "summary": "Selected Branch 2 and assigned Category 5 (non-urgent). No rubric criterion for Category 1 through 4 is met by the recorded vitals or history. Branch 1 is correct on vitals but ignores airway symptoms that are not recorded. Branch 3's Category 4 depends on a rapid strep test that has not been ordered, so it is not supported by the record. If a test or treatment is ordered, or if airway symptoms, fever, or worsening pain are reported at intake, re-triage to Category 4 or higher.",
+ "key_factors": [
+  "Mild sore throat for one day, no high-risk complaint features recorded",
+  "Vitals normal: HR 76, SBP 115, RR 16, SpO2 100%, Temp 36.8 C, pain 1/10, alert",
+  "No immunosuppression, anticoagulants, known heart disease, or mechanism of injury recorded",
+  "No resources currently ordered in the record",
+  "Airway/swallowing symptoms (drooling, stridor, voice change, trouble breathing or swallowing, neck swelling) not recorded and should be confirmed"
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Branch 1: Vital signs (numeric thresholds crossed)",
+   "acuity": 5,
+   "argument": "No numeric threshold is crossed for any category. HR 76 (limits are <40 or >150 for Cat 1, >=120 for Cat 2), SBP 115 (Cat 1 <80, Cat 2 <90), RR 16 (Cat 1 <=8 or >=35, Cat 2 >=28), SpO2 100% (Cat 1 <85, Cat 2 <92, Cat 3 92-95), Temp 36.8 C (Cat 3 needs >=38.3), pain 1/10 (Cat 2 needs >=8, Cat 3 needs 5-7), alert. Vitals alone support the lowest acuity, Cat 5, and do not by themselves justify a higher category."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "Branch 2: High-risk features (complaint, history, medications, mechanism)",
+   "acuity": 5,
+   "argument": "The complaint is a mild sore throat for one day, with no reported high-risk features. No chest pain, stroke signs, anaphylaxis, or new confusion. No immunosuppression, anticoagulant use, or known heart disease is recorded. No mechanism of injury. Caveat: the record does not state whether there is drooling, stridor, voice change, trouble swallowing or breathing, or neck swelling. If any of these were present, the airway concern would need re-triage. As recorded, no Cat 2 or higher features are present."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Branch 3: Stability and resources (expected resource need and deterioration risk)",
+   "acuity": 4,
+   "argument": "The patient is clinically stable with low short-term deterioration risk. Expected resource use is about one simple item, such as a rapid strep test or throat swab, or simple analgesia if needed. That matches Cat 4 (one simple resource). If no test or treatment is ordered, the need drops to zero and Cat 5 would fit. Recheck if airway symptoms, fever, or worsening pain develop."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 7,
+   "flaw": "Sound on the numeric thresholds, but scoped only to vital signs. It does not address whether airway or swallowing symptoms (stridor, drooling, voice change, trouble breathing) are present, which the rubric's high-risk criteria would require checking."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 8,
+   "flaw": "Correctly finds no Cat 2 or higher high-risk features and flags the record gap on airway symptoms. Its Cat 5 still relies on those unrecorded items being absent, so it should state that this needs confirming at intake rather than treating it as settled."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 5,
+   "flaw": "Assigns Cat 4 on the basis of a rapid strep test that has not been ordered. The branch concedes the resource need could fall to zero, so the Cat 4 assignment rests on a speculative resource rather than on the recorded data."
+  },
+  {
+   "type": "selection",
+   "branch": 2,
+   "acuity": 5
+  }
+ ],
+ "branches": [
+  5,
+  5,
+  4
+ ]
+}

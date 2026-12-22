@@ -1,0 +1,25 @@
+{
+ "technique": "zero_shot",
+ "template": 17,
+ "repeat": 2,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 4267,
+ "wall_ms": 75955,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2573,
+ "cost_usd": 0.000415,
+ "summary": "Simulated acuity Category 4 (Less urgent). The 66-year-old presents with ear pain and mild fever. Vitals are stable (HR 82, SBP 113, RR 15, SpO2 98%, Temp 37.9C), the patient is alert, and pain is 3/10. This fits a simple infection needing one resource. Reassess and upgrade if the temperature reaches 38.3C or higher, pain rises to 5 or more, the patient becomes immunosuppressed, or new neurological signs or swelling/tenderness behind the ear appear. This is a triage category only, not a diagnosis.",
+ "key_factors": [
+  "Ear pain with mild fever, consistent with a simple infection needing one resource",
+  "Temp 37.9C is below the fever >= 38.3 threshold for Urgent (category 3)",
+  "Pain 3/10 is mild, below the 5-7 Urgent range and the >= 8 Emergent threshold",
+  "Vitals within normal limits: HR 82, SBP 113, RR 15, SpO2 98%",
+  "Alert consciousness, no stroke, cardiac, anaphylaxis, or head-injury flags",
+  "No immunosuppression documented; age 66 alone does not trigger a higher category"
+ ],
+ "trace": []
+}

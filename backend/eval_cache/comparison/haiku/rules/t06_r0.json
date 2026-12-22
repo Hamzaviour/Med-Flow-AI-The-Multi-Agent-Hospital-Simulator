@@ -1,0 +1,16 @@
+{
+ "technique": "rules",
+ "template": 6,
+ "repeat": 0,
+ "complaint": "Headache after a fall at home",
+ "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning.",
+ "truth": 2,
+ "predicted": 4,
+ "latency_ms": 0.023,
+ "wall_ms": 0,
+ "steps": 1,
+ "calls": 0,
+ "tokens": 0,
+ "cost_usd": 0.0,
+ "summary": "mild symptoms"
+}

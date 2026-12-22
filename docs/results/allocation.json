@@ -1,0 +1,38 @@
+[
+ {
+  "technique": "rules",
+  "metrics": {
+   "situations": 5,
+   "errors": 0,
+   "optimal_rate": 0.8,
+   "feasible_rate": 1.0,
+   "avg_cost_gap": 0.7,
+   "avg_latency_ms": 0,
+   "avg_tokens": 0
+  }
+ },
+ {
+  "technique": "tree_of_thoughts",
+  "metrics": {
+   "situations": 5,
+   "errors": 0,
+   "optimal_rate": 1.0,
+   "feasible_rate": 1.0,
+   "avg_cost_gap": 0.0,
+   "avg_latency_ms": 26526,
+   "avg_tokens": 12722
+  }
+ },
+ {
+  "technique": "react",
+  "metrics": {
+   "situations": 5,
+   "errors": 0,
+   "optimal_rate": 1.0,
+   "feasible_rate": 1.0,
+   "avg_cost_gap": 0.0,
+   "avg_latency_ms": 22797,
+   "avg_tokens": 18994
+  }
+ }
+]

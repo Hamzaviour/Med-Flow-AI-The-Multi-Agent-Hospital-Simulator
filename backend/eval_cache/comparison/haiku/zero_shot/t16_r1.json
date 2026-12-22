@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 16,
+ "repeat": 1,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 3096,
+ "wall_ms": 21944,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2340,
+ "cost_usd": 0.000289,
+ "summary": "40-year-old with a small hand laceration that needs closure. Bleeding is controlled with pressure, vitals are normal, the patient is alert, and pain is 2/10. This fits Acuity 4 (Less urgent): a minor injury requiring one simple resource. Escalation is not needed based on the information provided. If the wound is found to involve deeper structures (tendon, nerve, or vessel), the patient is on anticoagulants, or the bleeding worsens, reassess the category.",
+ "key_factors": [
+  "Minor injury: small hand laceration needing closure, which is one simple resource (laceration repair)",
+  "Bleeding controlled with direct pressure",
+  "Vitals within normal limits: HR 86, SBP 122, RR 14, SpO2 99%, Temp 36.9C",
+  "Alert consciousness, pain 2/10",
+  "No high-risk features listed (no anticoagulant use, no signs of tendon, nerve, or neurovascular compromise, no immunosuppression reported)"
+ ],
+ "trace": []
+}

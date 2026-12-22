@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 1,
+ "repeat": 2,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 6451,
+ "wall_ms": 12585,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4436,
+ "cost_usd": 0.001053,
+ "summary": "Simulated acuity Category 1 (Resuscitation). The patient has SpO2 81%, RR 41, severe respiratory distress with inability to speak in sentences, cyanosis, and reduced consciousness (responds to voice). Multiple Resuscitation-level criteria are met, so the case is assigned Category 1 on the first check from the top of the scale. Because this indicates an immediate threat to life, it should be escalated to a human supervisor for immediate clinical review. This is an operational triage categorisation, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (<85 threshold)",
+  "RR 41 (>=35 threshold)",
+  "Severe respiratory distress; cannot speak in sentences",
+  "Cyanosis (blue lips)",
+  "Reduced consciousness (responds to voice only)"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "SpO2 81% is below the Resuscitation threshold of <85. RR 41 meets the Resuscitation threshold of >=35. HR 150 is at the upper boundary (the criterion is >150, so it does not strictly meet it). BP 100 systolic is above the <80 threshold. Temp 37.0C and pain 8/10 are not discriminating for Category 1. Consciousness is 'voice' (responds to voice, not fully alert), which is not the 'pain only' or unresponsive criterion but is a concerning sign."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Severe difficulty breathing with inability to speak in sentences indicates severe respiratory distress. Cyanosis (blue lips) indicates severe hypoxaemia. Together these are high-risk features that independently point to immediate threat to life."
+  },
+  {
+   "step": "(3) Top-down category check",
+   "finding": "Category 1 (Resuscitation) criteria are met first: SpO2 <85 (81%), RR >=35 (41), and severe respiratory distress are all present. Scanning from the top of the scale stops at Category 1, so lower categories do not need to be assessed."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 1 (Resuscitation). Immediate life threat from severe hypoxaemia and respiratory distress. Requires immediate clinical review and escalation to a human supervisor."
+  }
+ ]
+}

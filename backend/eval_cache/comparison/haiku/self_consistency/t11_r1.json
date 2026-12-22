@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 11,
+ "repeat": 1,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 8767,
+ "wall_ms": 522779,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23745,
+ "cost_usd": 0.004151,
+ "summary": "Patient aged 39 with persistent vomiting, dizziness, and 24 hours of being unable to keep fluids down. Vitals are HR 104, BP 110 systolic, RR 17, SpO2 96%, Temp 37.1C, pain 3/10, alert. No Category 1 or 2 criteria are met. Category 3 (Urgent) is met through the dehydration criterion, with tachycardia consistent with it. Assigned acuity 3. Escalation to a human is not required for this triage decision, but reassessment should include vitals and a neurological check for the dizziness. Escalate if stroke signs, new confusion, SBP below 90, HR of 120 or above, or any other Category 2 trigger appears.",
+ "key_factors": [
+  "24 hours of persistent vomiting and inability to keep fluids down, consistent with dehydration (Category 3 criterion)",
+  "HR 104 is tachycardic but below the Category 2 threshold of 120",
+  "SBP 110, SpO2 96%, RR 17 and afebrile: no vital-sign red flags",
+  "Dizziness without documented stroke signs, new confusion, or head injury: no Category 2 trigger, but needs neurological recheck",
+  "Alert with pain 3/10"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "3": 5
+ }
+}

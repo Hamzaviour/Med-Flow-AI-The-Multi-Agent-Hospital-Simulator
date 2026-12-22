@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 8,
+ "repeat": 2,
+ "complaint": "Severe allergic reaction after bee sting",
+ "context": "Throat feels tight, hives spreading.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 9229,
+ "wall_ms": 66063,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5089,
+ "cost_usd": 0.001379,
+ "summary": "Acuity 2 (Emergent). The patient meets the anaphylaxis criterion, and HR 125 and RR 28 also meet Category 2 thresholds. No Category 1 criterion is met on the recorded values; SpO2 94% and SBP 100 are not in the Category 1 or 2 range. Throat tightness and spreading hives indicate airway involvement, so the case is escalated to a human supervisor for immediate clinical assessment. Re-triage to Category 1 if airway compromise progresses, SpO2 falls below 85%, SBP falls below 80%, or the patient becomes unresponsive. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Anaphylaxis (explicit Category 2 criterion) after bee sting",
+  "Throat tightness suggests airway involvement and risk of rapid deterioration",
+  "HR 125 (>= 120) and RR 28 (>= 28) meet Category 2 vital-sign thresholds",
+  "SpO2 94% and SBP 100 do not reach Category 1 or 2 thresholds",
+  "Age 82 increases vulnerability; patient currently alert"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "HR 125 meets the Category 2 threshold (HR >= 120) but not Category 1 (HR > 150). BP 100 systolic is above the Category 2 cutoff (< 90) and far above Category 1 (< 80). RR 28 meets the Category 2 threshold (RR >= 28) but not Category 1 (RR >= 35). SpO2 94% falls in the Category 3 band (92-95) and does not reach Category 2 (< 92) or Category 1 (< 85). Temp 37.0 is not a flag. Pain 6/10 is in the Category 3 band (5-7)."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Severe allergic reaction after a bee sting with throat tightness and spreading hives. Anaphylaxis is explicitly a Category 2 criterion. Airway involvement (throat tightness) raises concern for rapid deterioration. Age 82 is not a scale criterion but increases vulnerability. The patient is alert, which is not consistent with unresponsiveness."
+  },
+  {
+   "step": "3. First category whose criteria are met, scanning from the top",
+   "finding": "Category 1: no listed criterion is met. Unresponsiveness, SpO2 < 85, SBP < 80, HR > 150, and RR >= 35 are all absent. Throat tightness could indicate severe respiratory compromise, but the recorded respiratory values (RR 28, SpO2 94%) and alert status do not confirm severe respiratory distress, so Category 1 is not assigned on current data. Category 2: anaphylaxis is met, along with HR >= 120 and RR >= 28. Category 2 is the first category met."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 2 (Emergent). Escalate to a human supervisor and recommend immediate clinical assessment. Re-triage to Category 1 if airway compromise progresses, stridor or voice change appears, SpO2 falls below 92%, SBP falls below 90, or the patient becomes drowsy or unresponsive."
+  }
+ ]
+}

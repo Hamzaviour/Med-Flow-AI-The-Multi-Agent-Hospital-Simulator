@@ -1,0 +1,39 @@
+{
+ "technique": "cot_few_shot",
+ "template": 6,
+ "repeat": 0,
+ "complaint": "Headache after a fall at home",
+ "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 6917,
+ "wall_ms": 25052,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4528,
+ "cost_usd": 0.001096,
+ "summary": "Simulated acuity 2 (Emergent). The patient is stable on vitals and alert, with no Category 1 or other Category 2 vital-sign triggers. The category is assigned because of the head strike while on anticoagulants, with a headache, in a 78-year-old. Flagging for prompt human review given the time-sensitive safety risk. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Head injury from a fall while taking anticoagulant therapy (explicit Category 2 criterion)",
+  "Age 78 with fall and new headache",
+  "No vital-sign red flags: alert, HR 83, BP 140, RR 18, SpO2 97%, Temp 36.9C, pain 4/10"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Resuscitation or Emergent thresholds. HR 83 (not <40 or >150; not >=120), BP 140 systolic (not <80 or <90), RR 18 (not <=8, >=28, or >=35), SpO2 97% (not <85 or <92), Temp 36.9C, pain 4/10 (below the pain >=8 threshold), consciousness alert."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Head strike from a fall on the floor this morning in a 78-year-old taking an anticoagulant. Headache is present. This matches the Category 2 criterion 'head injury while on anticoagulants' exactly. Headache alone is not a listed trigger, but it adds to the concern."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 1: no criteria met (alert, normal SpO2, BP, HR and RR). Category 2: met by head injury while on anticoagulants. Scale evaluation stops here because the most urgent matching category has been found."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 2 (Emergent). Vitals are stable, so the category rests on the anticoagulated head injury, which is a time-sensitive safety risk and needs prompt clinician assessment. This is a simulated triage category, not a diagnosis."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "technique": "zero_shot",
+ "template": 1,
+ "repeat": 1,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 4144,
+ "wall_ms": 11315,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2472,
+ "cost_usd": 0.000354,
+ "summary": "Simulated acuity 1 (Resuscitation). The patient has an immediate threat to life: severe respiratory distress with SpO2 81% and RR 41, cyanosis, inability to speak in sentences, and reduced consciousness (responds to voice). Tachycardia (HR 150) and pain 8/10 add to the concern. Recommend immediate bedside assessment and resuscitation-team activation per local protocol, with human supervisor notification now. This is a triage category only and not a diagnosis.",
+ "key_factors": [
+  "SpO2 81%, below the Resuscitation threshold of <85%",
+  "RR 41, above the Resuscitation threshold of >=35",
+  "Severe respiratory distress: cannot speak in sentences, with cyanotic (blue) lips",
+  "Consciousness reported as responds to voice only, with reduced responsiveness",
+  "HR 150, at the upper limit of the Resuscitation range and well above the Emergent threshold of >=120",
+  "Systolic BP 100 is above the shock threshold but is a borderline value in the context of severe respiratory compromise",
+  "Pain 8/10, which independently meets the Emergent threshold"
+ ],
+ "trace": []
+}

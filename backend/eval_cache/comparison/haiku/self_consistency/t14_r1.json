@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 14,
+ "repeat": 1,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 2,
+ "latency_ms": 14681,
+ "wall_ms": 361620,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 34117,
+ "cost_usd": 0.007059,
+ "summary": "Acuity 2 (Emergent). The patient is a 33-year-old at 30 weeks' gestation with light bleeding and mild abdominal cramping. Vital signs are stable with no Category 1 or 2 vital-sign triggers, and pain is 4/10. The category is driven by the high-risk obstetric context: third-trimester bleeding with cramping needs prompt maternal and fetal assessment for possible placental complications or preterm labour. Category 3 would fit a stable bleed without these features. Escalating to a human supervisor for obstetric review because the assignment rests on clinical judgement about high-risk status.",
+ "key_factors": [
+  "Third-trimester pregnancy (30 weeks) with vaginal bleeding",
+  "Abdominal cramping combined with bleeding raises concern for placental complications or preterm labour",
+  "Vital signs are stable (HR 86, SBP 112, SpO2 98%, pain 4/10), so no Category 1 or vital-sign triggers",
+  "Category 3 'stable pregnancy-related bleeding' wording does not fully fit given the high-risk features"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  }
+ ],
+ "agreement": 0.6,
+ "votes": {
+  "3": 2,
+  "2": 3
+ }
+}

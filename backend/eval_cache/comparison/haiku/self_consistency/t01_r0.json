@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 1,
+ "repeat": 0,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 6501,
+ "wall_ms": 90383,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22297,
+ "cost_usd": 0.003432,
+ "summary": "Simulated acuity 1 (Resuscitation). The patient meets multiple Resuscitation criteria: SpO2 81% (<85), RR 41 (>=35), and severe respiratory distress with cyanosis and reduced consciousness (responds to voice). This is an immediate threat to life. Escalating to a human supervisor for immediate review. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (below 85% Resuscitation threshold)",
+  "RR 41 (at or above 35 Resuscitation threshold)",
+  "Severe respiratory distress; cannot speak in sentences",
+  "Cyanosis (blue lips)",
+  "Reduced consciousness (responds to voice only)"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "1": 5
+ }
+}

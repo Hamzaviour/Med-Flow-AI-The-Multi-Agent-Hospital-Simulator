@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 9,
+ "repeat": 0,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9713,
+ "wall_ms": 122539,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5153,
+ "cost_usd": 0.001032,
+ "summary": "Patient aged 47 with right lower quadrant abdominal pain worsening over 12 hours, mild nausea, and temperature 38.0C. Vitals are stable and no Category 1 or 2 criteria are explicitly met. Pain 6/10 meets the Category 3 (Urgent) band, so the assigned acuity is 3. Because the pain is worsening and the presentation could reflect a condition needing prompt assessment, I recommend escalating to a clinician for in-person review, repeat vitals and pain scoring at short intervals, and re-triage to Category 2 if pain reaches 8 or higher, temperature reaches 38.3C or higher, or vitals deteriorate. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pain 6/10 falls in the Category 3 band (5-7)",
+  "Vitals are stable: HR 99, BP 129 systolic, RR 18, SpO2 97%",
+  "Temp 38.0C is below the 38.3C fever threshold",
+  "Pain worsening over 12 hours with mild nausea warrants reassessment",
+  "No documented immunosuppression, anticoagulation, or other Category 2 high-risk feature"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 99 (below 120 and 150). BP 129 systolic (above 90 and 80). RR 18 (below 28 and 35). SpO2 97% (above 92 and 85). Temp 38.0C is a low-grade fever, below the 38.3C Category 3 threshold. Pain 6/10 is in the Category 3 band (5-7) and below the Category 2 threshold of 8. Consciousness is alert."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Right lower quadrant abdominal pain that has worsened over 12 hours, with mild nausea and a temperature of 38.0C. No immunosuppression, anticoagulation, cardiac history, pregnancy, or trauma is documented. The worsening trend and fever are noted for reassessment, but none of the listed Category 2 high-risk criteria are explicitly documented. The scale does not specify a cause, and I am not making a diagnosis."
+  },
+  {
+   "step": "(3) First category whose criteria are met, scanning from the top",
+   "finding": "Category 1: not met. Category 2: no explicit criterion met (pain below 8, no marked vital derangement, no immunosuppression, no stroke, cardiac, anaphylaxis, or head-injury features). Category 3: met by pain 6/10, which falls in the 5-7 band. Fever of 38.0C does not meet the 38.3C threshold on its own."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 3 (Urgent). Stable vitals with pain in the 5-7 band and likely need for several resources. Recommend repeat vitals and pain score on a short interval. Re-triage to Category 2 if pain reaches 8 or higher, temperature reaches 38.3C or higher, or any vital sign deteriorates. Escalate to a clinician for prompt in-person review because the pain is worsening and the presentation could reflect a condition needing urgent assessment."
+  }
+ ]
+}

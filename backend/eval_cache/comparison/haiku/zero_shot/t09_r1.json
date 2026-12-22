@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 9,
+ "repeat": 1,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 6118,
+ "wall_ms": 62428,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2848,
+ "cost_usd": 0.00054,
+ "summary": "Simulated acuity category 3 (Urgent). The patient is alert and hemodynamically stable on the listed vitals, and no category 1 or 2 criteria are met. Pain of 6/10 and a 12-hour worsening right lower quadrant pain with nausea and a temperature of 38.0C (below the 38.3C threshold) fit the Urgent category. Because the presentation could reflect a surgical abdominal process and is trending in the wrong direction, I recommend prompt human clinical review and reassessment of vitals and pain, with a low threshold to upgrade. This is a triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pain 6/10 falls in the 5-7 range for Urgent (category 3)",
+  "Temp 38.0C is just below the 38.3C fever threshold for Urgent, so it does not raise the category",
+  "HR 99, SBP 129, RR 18, SpO2 97%, alert: no Emergent (category 2) or Resuscitation (category 1) vital-sign criteria met",
+  "Right lower quadrant pain worsening over 12 hours with nausea and low-grade fever: pattern that may reflect a surgical abdominal condition and warrants prompt clinical evaluation, but this is not a diagnosis",
+  "Borderline case: a deterioration in pain, fever, or heart rate could move the patient to category 2"
+ ],
+ "trace": []
+}

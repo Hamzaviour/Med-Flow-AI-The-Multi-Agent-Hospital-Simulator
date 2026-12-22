@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 22,
+ "repeat": 0,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 3219,
+ "wall_ms": 97327,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2709,
+ "cost_usd": 0.000297,
+ "summary": "Simulated acuity 5 (Non-urgent). A 44-year-old presenting for a check-up after a minor cold, with normal vital signs, pain 1/10, and alert consciousness, and no red-flag features documented. No urgent resources appear necessary. Supervisor review is not required unless additional symptoms are reported.",
+ "key_factors": [
+  "Presenting complaint is a minor complaint (common cold) with a request for a routine check-up",
+  "All vital signs within normal range: HR 71, BP 124 systolic, RR 13, SpO2 99%, Temp 36.6C",
+  "Pain 1/10",
+  "Alert consciousness, no red-flag symptoms documented",
+  "No resources appear to be needed beyond routine review"
+ ],
+ "trace": []
+}

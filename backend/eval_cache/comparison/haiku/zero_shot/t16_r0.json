@@ -1,0 +1,23 @@
+{
+ "technique": "zero_shot",
+ "template": 16,
+ "repeat": 0,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 2860,
+ "wall_ms": 32039,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2269,
+ "cost_usd": 0.000395,
+ "summary": "Simulated acuity ESI-style category 4 (less urgent). A 40-year-old with a small hand cut that needs closure. Bleeding is controlled with pressure, vitals are normal, the patient is alert, and pain is 2/10. The case needs one simple resource (wound repair). No escalation needed. Re-triage if bleeding recurs, the wound involves tendon, nerve, or joint function, or vitals change.",
+ "key_factors": [
+  "Minor hand laceration needing closure, a single simple resource (laceration repair)",
+  "Bleeding controlled with direct pressure",
+  "Vitals within normal limits: HR 86, SBP 122, RR 14, SpO2 99%, afebrile at 36.9C",
+  "Alert, pain 2/10, no high-risk features or red flags in the provided information"
+ ],
+ "trace": []
+}

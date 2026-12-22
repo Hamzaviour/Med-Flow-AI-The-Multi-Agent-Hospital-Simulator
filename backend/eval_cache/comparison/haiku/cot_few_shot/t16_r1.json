@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 16,
+ "repeat": 1,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 5344,
+ "wall_ms": 25251,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4221,
+ "cost_usd": 0.000946,
+ "summary": "Simulated acuity Category 4 (Less urgent). The patient, 40, has a small hand cut that needs closure. Vital signs are normal, pain is 2/10, the patient is alert, and bleeding is controlled. This is a minor injury needing one simple resource. No Category 1-3 criteria are met. The triage assessment should be confirmed by a supervisor if the wound turns out to be deep, contaminated, or affects tendon or nerve function.",
+ "key_factors": [
+  "Minor laceration needing one simple resource (wound closure)",
+  "Normal vital signs: HR 86, BP 122, RR 14, SpO2 99%, afebrile",
+  "Pain 2/10, patient alert",
+  "Bleeding controlled with pressure",
+  "No documented high-risk features (anticoagulants, immunosuppression, deep or tendon involvement)"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 86 (not <40 or >150), BP 122 systolic (not <80), RR 14 (not <=8 or >=35), SpO2 99% (not <85), temp 36.9C, pain 2/10. No Category 1 or 2 vital-sign thresholds are met."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. Simple cut on the hand, patient alert, bleeding controlled with pressure. No anticoagulant use, immunosuppression, head injury, chest pain, stroke signs, or anaphylaxis is reported. Wound is not described as deep, contaminated, or involving tendon or nerve function, which would need clinician confirmation."
+  },
+  {
+   "step": "(3) First matching category from the top of the scale",
+   "finding": "Categories 1 and 2 are not met. Category 3 criteria (pain 5-7, fever >= 38.3, suspected fracture, dehydration, moderate breathing symptoms, pregnancy-related bleeding) are not met. Category 4 matches: a minor injury needing one simple resource (wound closure)."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 4 (Less urgent). Single simple resource needed for wound closure. Bleeding is controlled, so no escalation is indicated based on the information given."
+  }
+ ]
+}

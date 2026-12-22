@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 1,
+ "repeat": 0,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 7966,
+ "wall_ms": 41900,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4724,
+ "cost_usd": 0.000819,
+ "summary": "Simulated triage: acuity 1 (Resuscitation). This patient meets Resuscitation criteria on several counts: SpO2 81% (<85), RR 41 (>=35), and severe respiratory distress with cyanosis. Reduced responsiveness adds to the concern. Because this is an immediate threat to life, escalate to a human supervisor now for immediate bedside assessment. This is an operational categorisation only and not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (below the <85 Resuscitation threshold)",
+  "RR 41 (at or above the >=35 threshold) with severe respiratory distress, unable to speak in sentences",
+  "Cyanosis (blue lips) indicating marked hypoxaemia",
+  "Reduced responsiveness (responds to voice only)",
+  "HR 150 at the upper limit; SBP 100 above critical thresholds but noted for monitoring"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "SpO2 81% is below the Resuscitation threshold of <85. RR 41 is at or above the threshold of >=35. HR 150 is at the upper limit but does not exceed the >150 threshold. SBP 100 is above the <80 threshold and the <90 Emergent threshold. Temp 37.0C and pain 8/10 are not independent Resuscitation triggers. Consciousness is 'voice' (reduced), which does not strictly meet the 'responds only to pain' criterion."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Severe difficulty breathing with inability to speak in sentences indicates severe respiratory distress. Cyanosis (blue lips) indicates marked hypoxaemia. Reduced responsiveness (responds to voice only) is a sign of compromised neurological status. Pain 8/10 meets the Emergent pain threshold (>=8)."
+  },
+  {
+   "step": "3. First category criteria met, checking from the top of the scale",
+   "finding": "Category 1 (Resuscitation) is met first. Criteria met: SpO2 81% (<85), RR 41 (>=35), and severe respiratory distress. Only one criterion is needed, and three are present. Category 2 criteria are also present but are not reached because the scale is checked from the top."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 1 (Resuscitation). Immediate threat to life from severe hypoxaemia and respiratory distress with reduced responsiveness. Recommend immediate clinical escalation to a supervisor and immediate bedside assessment. This is a simulated operational triage, not a diagnosis."
+  }
+ ]
+}

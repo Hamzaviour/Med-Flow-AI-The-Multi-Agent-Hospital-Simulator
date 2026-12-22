@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 16,
+ "repeat": 2,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 5561,
+ "wall_ms": 122692,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3051,
+ "cost_usd": 0.000556,
+ "summary": "40-year-old with a small hand cut needing closure. Bleeding is controlled, vitals are normal, pain is 2/10, and the patient is alert and afebrile. No red flags or high-risk features were found, so the patient is assigned acuity 4 (Less urgent). Treating clinicians should still assess for deeper structure involvement, which could warrant re-triage.",
+ "key_factors": [
+  "Minor hand laceration needing one simple resource (wound closure)",
+  "Bleeding controlled with pressure",
+  "All vital signs within normal limits",
+  "Pain 2/10, alert, afebrile",
+  "No high-risk features such as anticoagulants, immunosuppression, or suspected fracture"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None. HR 86 (threshold <40 or >150), SBP 122 (threshold <80 or <90), RR 14 (threshold <=8 or >=35, or >=28), SpO2 99% (threshold <85 or <92), temp 36.9C (no fever threshold met), pain 2/10 (threshold >=8 or 5-7). Alert, so no consciousness concern."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "None. Simple small hand cut, bleeding controlled with pressure. No anticoagulant use, immunosuppression, cardiac symptoms, neurological signs, anaphylaxis, fracture suspicion, or pregnancy noted. Clinician should still check for deeper structures (tendon, nerve, vascular) during wound assessment, which could change acuity if found."
+  },
+  {
+   "step": "3. First category met from top of scale",
+   "finding": "Category 4 (Less urgent). Categories 1, 2 and 3 are not met. Category 4 fits: minor injury requiring one simple resource (wound closure)."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 4 (Less urgent). No escalation to a human supervisor needed for triage purposes."
+  }
+ ]
+}

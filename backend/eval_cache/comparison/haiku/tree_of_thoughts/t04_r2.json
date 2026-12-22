@@ -1,0 +1,75 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 4,
+ "repeat": 2,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 16146,
+ "wall_ms": 141657,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 7726,
+ "cost_usd": 0.002051,
+ "summary": "Assign Category 2 (Emergent). The presentation of sudden unilateral weakness and slurred speech 40 minutes ago meets the explicit stroke-sign criterion for Category 2. No Category 1 criterion is met: the patient is alert, SpO2 95%, SBP 173, HR 100, RR 19, and no severe respiratory distress. Branch 2 is selected as the best reasoning because it applies the governing criterion directly. Branch 1 is rejected because it ignores the stroke sign and would under-triage. Branch 3 reaches the correct category but on weaker grounds. Recommend immediate supervisor review and that the patient not wait in a standard queue. Medication and history checks are urgent. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Sudden one-sided weakness with slurred speech is a stroke sign, an explicit Category 2 criterion.",
+  "Onset 40 minutes ago; time-critical stroke pathway may still be relevant, so no standard queue.",
+  "No Category 1 criteria met: alert, SpO2 95%, SBP 173 (not below 80 or 90), HR 100, RR 19, no severe respiratory distress.",
+  "Vitals do not cross Category 2 thresholds, but the rubric's top-down rule means the stroke-sign criterion governs.",
+  "Anticoagulant or antiplatelet use and prior cardiac or stroke history are not documented and should be checked urgently.",
+  "Age 62 and elevated systolic pressure add to risk but are not independent triggers in this scheme."
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Branch 1: Vital signs (numeric thresholds crossed)",
+   "acuity": 4,
+   "argument": "No category's numeric vital-sign threshold is crossed. HR 100 is below the Category 2 cutoff of 120. SBP 173 is not under 90 or 80. RR 19 is below 28, SpO2 95% is above 92%, and temperature is normal. Pain is 0/10 and the patient is alert. The vitals alone would support Category 4 or lower, so they do not raise acuity. The elevated systolic pressure is noted but is not a listed threshold in this scheme."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "Branch 2: High-risk features (complaint, history, medications, mechanism)",
+   "acuity": 2,
+   "argument": "Sudden one-sided weakness with slurred speech is a stroke sign, and the Category 2 definition lists stroke signs explicitly. Onset was 40 minutes ago, which places the patient inside the window where time-critical stroke treatment may still be possible. Age 62 adds to the risk profile. Medication history, including anticoagulant or antiplatelet use, and any prior stroke or cardiac history are not provided and should be checked urgently, because they change the high-risk assessment."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Branch 3: Stability and resources (resource needs and deterioration risk)",
+   "acuity": 2,
+   "argument": "The patient is currently stable and alert, so this is not Category 1. The likely resource needs are several: emergent neuroimaging, a stroke or neurology team, laboratory work, IV access, and possibly an assessment for reperfusion therapy. Stroke can progress over minutes to hours, and speech or swallowing changes can threaten airway protection. Expected deterioration and the number of resources needed both support Category 2 rather than Category 3, and the patient should not wait in a standard queue."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 1,
+   "flaw": "Ignores the Category 2 stroke-sign criterion. Sudden one-sided weakness with slurred speech is explicitly listed as Category 2, and the rubric applies the most urgent matching category first, so vital-sign reasoning alone cannot justify Category 4. Assigning 4 would under-triage a possible stroke."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 9,
+   "flaw": "Correctly applies the explicit stroke-sign criterion and the top-down rule. Minor overreach: it draws treatment-window conclusions, which go beyond triage scope, though it appropriately flags missing anticoagulant, antiplatelet, and cardiac history for urgent checking."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 6,
+   "flaw": "Reaches the correct category, but its justification rests on resource count and deterioration risk rather than the explicit stroke-sign criterion. Several-resources reasoning alone would fit Category 3, so it is a weaker basis than Branch 2 and does not cite the criterion that actually governs."
+  },
+  {
+   "type": "selection",
+   "branch": 2,
+   "acuity": 2
+  }
+ ],
+ "branches": [
+  4,
+  2,
+  2
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 16,
+ "repeat": 1,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 2713,
+ "wall_ms": 53933,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2649,
+ "cost_usd": 0.000259,
+ "summary": "Simulated acuity 4 (Less urgent). A 40-year-old with a small hand cut that needs closure. Bleeding is controlled with pressure, vital signs are normal, pain is 2/10, and the patient is alert with no high-risk features. This is a minor injury requiring one simple resource. Recommend standard re-triage if bleeding recurs, pain increases, or new symptoms develop. No escalation needed.",
+ "key_factors": [
+  "Minor injury: small hand laceration needing closure",
+  "Bleeding controlled with pressure",
+  "Vitals within normal range: HR 86, BP 122 systolic, RR 14, SpO2 99%, Temp 36.9C",
+  "Pain 2/10, alert, no high-risk features",
+  "Expected to need one simple resource (laceration repair)"
+ ],
+ "trace": []
+}

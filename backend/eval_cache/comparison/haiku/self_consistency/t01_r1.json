@@ -1,0 +1,55 @@
+{
+ "technique": "self_consistency",
+ "template": 1,
+ "repeat": 1,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 7190,
+ "wall_ms": 392373,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22620,
+ "cost_usd": 0.003593,
+ "summary": "Simulated acuity 1 (Resuscitation). The patient meets multiple Category 1 criteria: SpO2 81% (<85), RR 41 (>=35), and severe respiratory distress with cyanosis and inability to speak in sentences. Because Category 1 is the highest tier and is met first from the top of the scale, the final category is 1. Escalation to a human supervisor and immediate clinical review are recommended. This is an operational triage assignment, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (below the <85 threshold)",
+  "RR 41 (at or above the >=35 threshold)",
+  "Severe respiratory distress; cannot speak in sentences",
+  "Cyanosis (blue lips)",
+  "Reduced consciousness to voice-only response",
+  "HR 150 at upper limit; does not independently meet >150"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "1": 5
+ }
+}

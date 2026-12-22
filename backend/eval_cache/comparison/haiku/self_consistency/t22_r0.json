@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 22,
+ "repeat": 0,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 8904,
+ "wall_ms": 231764,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22706,
+ "cost_usd": 0.003683,
+ "summary": "Simulated acuity 5 (Non-urgent). The 44-year-old is alert with normal HR, BP, RR, SpO2, and temperature, reports pain 1/10, and is seeking a routine check-up after a minor cold. No high-risk features or category 1-4 criteria are present, and no resources beyond a routine check are needed. No escalation is required. This is an operational simulation output for supervisor review, not a clinical diagnosis.",
+ "key_factors": [
+  "Normal vital signs across all measured parameters",
+  "Pain 1/10 and alert",
+  "Minor, self-limited complaint (common cold) with no high-risk features",
+  "Request is a routine check-up; no resources needed"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "5": 5
+ }
+}

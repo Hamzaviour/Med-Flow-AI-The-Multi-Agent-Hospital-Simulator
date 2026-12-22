@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 16,
+ "repeat": 2,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 7631,
+ "wall_ms": 37829,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 21374,
+ "cost_usd": 0.002978,
+ "summary": "Simulated 40-year-old with a small hand cut needing closure. Vitals are normal, pain is 2/10, the patient is alert and afebrile, and bleeding is controlled with pressure. No high-risk features are present. The patient meets Category 4 (minor injury needing one simple resource). Category 5 is excluded because wound closure is a resource. Final acuity: 4 (Less urgent). No escalation required.",
+ "key_factors": [
+  "Minor isolated hand laceration needing one simple resource (wound closure)",
+  "Vital signs all within normal limits; alert",
+  "Pain 2/10, afebrile",
+  "Bleeding controlled with pressure; no anticoagulant or immunosuppression reported",
+  "Not Category 5, because a procedural resource is needed"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "4": 5
+ }
+}

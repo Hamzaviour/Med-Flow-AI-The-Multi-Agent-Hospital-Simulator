@@ -1,0 +1,23 @@
+{
+ "technique": "few_shot",
+ "template": 20,
+ "repeat": 2,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 3211,
+ "wall_ms": 95037,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2679,
+ "cost_usd": 0.000284,
+ "summary": "Simulated acuity 4 (Less urgent). A 31-year-old with a mild sore throat for one day, pain 1/10, normal vital signs, afebrile, and alert with no red-flag features. This fits a simple infection that needs one simple resource. No escalation needed. This is a simulated operational category, not a clinical diagnosis.",
+ "key_factors": [
+  "Mild sore throat for one day, pain 1/10",
+  "Vitals normal: HR 76, BP 115 systolic, RR 16, SpO2 100%, afebrile at 36.8C",
+  "Alert, no reported red flags",
+  "Likely a simple infection needing one simple resource (e.g., throat swab or analgesic)"
+ ],
+ "trace": []
+}

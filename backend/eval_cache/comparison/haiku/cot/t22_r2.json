@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 22,
+ "repeat": 2,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 5718,
+ "wall_ms": 12157,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3140,
+ "cost_usd": 0.000981,
+ "summary": "Simulated acuity Category 5 (Non-urgent). The patient is 44, alert, with normal vital signs and pain 1/10. The complaint is a routine check-up after a minor cold, with no high-risk features and no resources clearly needed. Categories 1 through 4 are not supported by the data provided. This is a simulated operational triage category, not a diagnosis, and it is submitted for supervisor review.",
+ "key_factors": [
+  "All vital signs within normal limits (HR 71, SBP 124, RR 13, SpO2 99%, Temp 36.6C)",
+  "Pain 1/10 and patient alert",
+  "Presenting complaint is a routine check-up after a minor cold",
+  "No high-risk features (no chest pain, stroke signs, immunosuppression, anticoagulation, pregnancy, or confusion reported)",
+  "No resources beyond routine assessment appear to be needed"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 71 (criteria: <40 or >150 for R1; >=120 for E2), SBP 124 (R1 <80; E2 <90), RR 13 (R1 <=8 or >=35; E2 >=28), SpO2 99% (R1 <85; E2 <92), Temp 36.6C (no fever threshold met). All within normal range."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. Complaint is a request for a check-up after a minor cold. No chest pain, stroke signs, anaphylaxis, immunosuppression, anticoagulant head injury, new confusion, or pregnancy-related concern is reported. Pain 1/10 (below the pain >=8 and 5-7 thresholds). Patient is alert."
+  },
+  {
+   "step": "(3) First category criteria met, scanning from the top",
+   "finding": "Categories 1 and 2 not met. Category 3 not met (no pain 5-7, fever >=38.3, suspected fracture, dehydration, SpO2 92-95, or pregnancy-related issue). Category 4 requires one simple resource for a minor injury, simple infection, or mild pain; a routine check after a minor cold with no treatment need fits Category 5 better. Category 5 criteria met: routine check, minor complaint, no resources needed."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 5 (Non-urgent). Escalation to a human supervisor is not required for triage acuity; standard non-urgent routing applies."
+  }
+ ]
+}

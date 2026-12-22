@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 22,
+ "repeat": 2,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 9024,
+ "wall_ms": 551004,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23413,
+ "cost_usd": 0.004036,
+ "summary": "Simulated acuity 5 (Non-urgent) for a 44-year-old wanting a check-up after a minor cold. Vitals are normal (HR 71, BP 124, RR 13, SpO2 99%, Temp 36.6C, pain 1/10, alert), and no high-risk features are reported. Categories 1 to 4 are not met, and the routine-check request needs no resources. Reassign to 4 only if a clinician judges the cold to need a treatment resource. No escalation needed.",
+ "key_factors": [
+  "All vital signs within normal limits; no red flags",
+  "Minor cold with a request for a routine check-up, no treatment requested",
+  "No high-risk features in complaint or context",
+  "Pain 1/10, afebrile, alert"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "5": 5
+ }
+}

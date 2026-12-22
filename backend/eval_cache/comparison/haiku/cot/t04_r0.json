@@ -1,0 +1,40 @@
+{
+ "technique": "cot",
+ "template": 4,
+ "repeat": 0,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 7375,
+ "wall_ms": 74131,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3501,
+ "cost_usd": 0.000777,
+ "summary": "62-year-old with sudden one-sided weakness and slurred speech starting 40 minutes ago. Vitals do not meet Resuscitation (Category 1) thresholds: patient is alert, SpO2 95%, SBP 173, HR 100, RR 19, afebrile, pain 0. The stroke signs meet the Emergent (Category 2) criteria, which is the first category satisfied from the top of the scale. Assigned acuity 2 and flagged for human supervisor review so the time-critical stroke pathway can be confirmed promptly. This is a simulated triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Sudden unilateral weakness and slurred speech (stroke signs, Category 2 criterion)",
+  "Onset 40 minutes ago, so the presentation is time-critical",
+  "No Category 1 criteria met: alert, SpO2 95%, SBP 173, HR 100, RR 19, afebrile",
+  "Elevated SBP 173 noted but below all scale thresholds"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 100 (not <40 or >150; below the >=120 Cat 2 line). SBP 173 (not <80 or <90; elevated but not a derangement under the scale's criteria). RR 19 (not <=8 or >=35; below the >=28 Cat 2 line). SpO2 95% (not <85 or <92). Temp 37.0C (no fever). Pain 0/10. Alert, so not unresponsive."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Sudden unilateral weakness plus slurred speech with onset 40 minutes ago. These are stroke signs, a named Category 2 criterion and a time-critical presentation. No Category 1 features (no airway compromise, no respiratory distress, no shock, no altered consciousness)."
+  },
+  {
+   "step": "3. First category met, checking from the top of the scale",
+   "finding": "Category 1: not met (no unresponsiveness, no vital-sign thresholds crossed). Category 2: met via stroke signs (sudden unilateral weakness and slurred speech). Category 2 is therefore the first category whose criteria are satisfied."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 2 (Emergent). Escalate to a human supervisor because the onset is recent and the presentation is time-critical, so the local stroke pathway should be confirmed promptly. This is an operational triage recommendation, not a diagnosis."
+  }
+ ]
+}

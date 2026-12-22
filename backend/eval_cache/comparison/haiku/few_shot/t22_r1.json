@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 22,
+ "repeat": 1,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 3707,
+ "wall_ms": 94798,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2787,
+ "cost_usd": 0.000336,
+ "summary": "Simulated acuity 5 (Non-urgent). A 44-year-old alert patient with normal vital signs and pain 1/10 is requesting a check-up after a minor cold. No red-flag symptoms are reported and no urgent resources appear necessary. Routing to a routine or standard queue is appropriate. Escalation to a human is not needed based on the information given. This is a simulated operational categorisation, not a clinical diagnosis.",
+ "key_factors": [
+  "Presenting complaint is a routine check-up after a minor cold, which is a minor complaint with no acute threat",
+  "All vital signs are within normal range: HR 71, BP 124 systolic, RR 13, SpO2 99%, Temp 36.6C",
+  "Pain is 1/10 and the patient is alert",
+  "No red-flag features reported (no breathing difficulty, chest pain, confusion, or high fever)",
+  "Likely needs no resources beyond routine assessment or reassurance, which matches category 5"
+ ],
+ "trace": []
+}

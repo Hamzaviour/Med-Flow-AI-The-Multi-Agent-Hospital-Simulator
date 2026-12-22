@@ -1,0 +1,25 @@
+{
+ "technique": "zero_shot",
+ "template": 17,
+ "repeat": 1,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 4010,
+ "wall_ms": 34448,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2450,
+ "cost_usd": 0.000353,
+ "summary": "Simulated acuity 4 (Less urgent). The patient is a 66-year-old with ear pain (3/10) and a mild fever of 37.9C, which is below the 38.3C Urgent threshold. Vital signs are stable and the patient is alert, with no red-flag features reported. This presentation most likely needs one simple resource, such as an ear examination and simple treatment for a probable infection. Re-triage if the fever rises to 38.3C or higher, pain increases, or new neurological, respiratory, or hemodynamic changes appear. This is a simulated operational recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Age 66, a higher-risk age group but no stated high-risk history",
+  "Ear pain with mild fever (37.9C), below the Urgent threshold of 38.3C",
+  "Pain 3/10, well below the Urgent (5-7) and Emergent (8+) ranges",
+  "Vitals within normal limits: HR 82, SBP 113, RR 15, SpO2 98%",
+  "Alert consciousness, no red-flag features reported",
+  "Likely needs one simple resource (e.g., ear examination and possible simple treatment for an ear infection)"
+ ],
+ "trace": []
+}

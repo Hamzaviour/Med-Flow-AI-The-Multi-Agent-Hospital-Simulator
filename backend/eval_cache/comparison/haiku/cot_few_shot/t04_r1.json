@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 4,
+ "repeat": 1,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 6234,
+ "wall_ms": 121429,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4438,
+ "cost_usd": 0.000673,
+ "summary": "Acuity 2 (Emergent). The patient has sudden one-sided weakness and slurred speech, which meet the stroke-signs criterion for Category 2. Onset was 40 minutes ago, so the case is time-sensitive. No Category 1 criteria are met: the patient is alert and no vital sign is in the resuscitation range. Escalation to a human supervisor is recommended so the time-critical stroke pathway can be activated promptly. This is a triage category only and not a diagnosis.",
+ "key_factors": [
+  "Sudden unilateral weakness and slurred speech (stroke signs), Category 2 criterion",
+  "Onset 40 minutes ago, so time-sensitive",
+  "No Category 1 criteria met: alert, no vital sign in the resuscitation range",
+  "Vitals otherwise stable: SpO2 95%, HR 100, RR 19; BP 173 systolic is elevated but not a red flag"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 vital-sign thresholds. HR 100 (below 120 and 150). BP 173 systolic (above 90 and 80). RR 19 (below 28 and 35). SpO2 95% (above 92 and 85). Temp 37.0C is normal. Pain 0/10. Consciousness is alert. Blood pressure is elevated but does not meet a red-flag threshold."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Sudden one-sided weakness and slurred speech are stroke signs, which is a Category 2 criterion. Onset was 40 minutes ago, so the time window is short and time-sensitive. No other high-risk features are documented."
+  },
+  {
+   "step": "(3) Top-down category check",
+   "finding": "Category 1 criteria are not met: the patient is alert, not unresponsive or responding only to pain, and no vital sign crosses a Category 1 threshold. Category 2 criteria are met on stroke signs. Category 2 is the first category whose criteria are met."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 2 (Emergent). Stroke signs are present with a short time since onset. Vitals are not in the resuscitation range."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "technique": "zero_shot",
+ "template": 13,
+ "repeat": 1,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4845,
+ "wall_ms": 75614,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2657,
+ "cost_usd": 0.000456,
+ "summary": "Simulated acuity 3 (Urgent). The patient is alert and haemodynamically stable, with SBP 129, HR 102, and pain 4/10. Fever of 38.6C and SpO2 94% with RR 24 place them in the Urgent category, which fits several resources. The vitals do not meet any Emergent threshold. Reassess promptly if SpO2 falls below 92%, RR reaches 28 or more, HR reaches 120 or more, or if the patient is found to be immunosuppressed, since any of these would change the category to 2.",
+ "key_factors": [
+  "Fever 38.6C meets the Urgent threshold (>= 38.3)",
+  "SpO2 94% with RR 24 is a moderate breathing symptom in the 92-95% band, which is Urgent",
+  "Not Emergent: SpO2 is above 92%, RR is below 28, HR is below 120, and SBP is 129",
+  "Not Resuscitation: no SpO2 < 85, RR <= 8 or >= 35, HR > 150, or SBP < 80; alert consciousness",
+  "Four days of productive cough with fever is consistent with a simple infection needing several resources, but this is not a diagnosis",
+  "No immunosuppression reported. If the patient is immunosuppressed, the infection criterion would raise acuity to Emergent (2)"
+ ],
+ "trace": []
+}

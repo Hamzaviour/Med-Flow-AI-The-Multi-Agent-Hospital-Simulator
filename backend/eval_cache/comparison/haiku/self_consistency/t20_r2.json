@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 20,
+ "repeat": 2,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 8589,
+ "wall_ms": 536593,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23436,
+ "cost_usd": 0.004055,
+ "summary": "Simulated patient aged 31 with a mild one-day sore throat, pain 1/10, alert, and all vital signs within normal limits (afebrile, SpO2 100%). No red flags or high-risk features were identified. No category 1 to 3 criteria are met. Assigned acuity 5 (Non-urgent). Flagged as borderline with category 4 if a single simple resource such as a rapid strep test is expected. This is an operational recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Stable vital signs: HR 76, SBP 115, RR 16, SpO2 100%, afebrile at 36.8C",
+  "Mild, one-day sore throat with pain 1/10",
+  "No high-risk features, alert, no red-flag symptoms documented",
+  "Borderline with category 4 only if a simple resource (such as a rapid strep test) is needed"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  }
+ ],
+ "agreement": 0.6,
+ "votes": {
+  "4": 2,
+  "5": 3
+ }
+}

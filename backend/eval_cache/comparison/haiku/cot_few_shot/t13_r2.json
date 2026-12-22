@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 13,
+ "repeat": 2,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 7805,
+ "wall_ms": 26588,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4774,
+ "cost_usd": 0.001228,
+ "summary": "Simulated acuity Category 3 (Urgent). The patient is alert and haemodynamically stable with no Category 1 or 2 thresholds met on the documented data. Category 3 criteria are met by fever of 38.6C and moderate breathing symptoms with SpO2 94% and RR 24 alongside a productive cough. Not escalated to a human at this stage, but reassess promptly if SpO2 drops below 92%, RR reaches 28 or more, HR reaches 120 or more, confusion develops, or immunosuppression is identified, as any of these would raise acuity to Category 2. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Fever 38.6C with 4 days of productive cough",
+  "SpO2 94% with RR 24 (moderate breathing symptoms, Category 3 band)",
+  "Haemodynamically stable: SBP 129, HR 102, alert",
+  "No Category 2 criteria documented; immunosuppression status unknown and worth confirming",
+  "Vitals near escalation thresholds (SpO2 94, RR 24, HR 102) warrant reassessment"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "No Category 1 or 2 thresholds met. SpO2 94% (above 92 and 85), SBP 129 (above 90 and 80), HR 102 (below 120, 150 and 40), RR 24 (below 28 and 35), consciousness alert. Borderline values to watch: SpO2 94, RR 24 and HR 102 are all near escalation thresholds."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Fever 38.6C (meets the fever of 38.3 or more criterion) with 4 days of productive cough. No chest pain, confusion, stroke signs, anaphylaxis or head injury reported. Immunosuppression is not documented, so the Category 2 immunosuppressed-infection criterion cannot be confirmed from the information given. Pain 4/10 is below the 8 threshold."
+  },
+  {
+   "step": "3. First category whose criteria are met (scanning from top)",
+   "finding": "Category 1: not met. Category 2: not met on the documented data. Category 3 is met on two counts: fever of 38.6C (at least 38.3) and moderate breathing symptoms with SpO2 92-95% (94%, with RR 24 and productive cough)."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 3 (Urgent): stable, but likely needs several resources. Not escalated, but reassess if SpO2 falls below 92, RR reaches 28 or more, HR reaches 120 or more, confusion develops, or immunosuppression is confirmed (which would move the case to Category 2)."
+  }
+ ]
+}

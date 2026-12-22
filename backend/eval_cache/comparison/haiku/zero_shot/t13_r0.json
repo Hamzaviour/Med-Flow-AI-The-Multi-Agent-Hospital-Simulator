@@ -1,0 +1,26 @@
+{
+ "technique": "zero_shot",
+ "template": 13,
+ "repeat": 0,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4266,
+ "wall_ms": 31704,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2548,
+ "cost_usd": 0.00054,
+ "summary": "Simulated acuity 3 (Urgent). The patient is alert and hemodynamically stable, with fever 38.6C, SpO2 94%, RR 24, HR 102, and SBP 129. No Emergent (2) or Resuscitation (1) criteria are met. The SpO2 and RR are the closest to escalation thresholds, so the patient should be reassessed promptly if SpO2 falls below 92%, RR reaches 28 or more, HR reaches 120 or more, or mental status changes. Escalation to a human is not required on current data.",
+ "key_factors": [
+  "Fever 38.6C meets the Urgent threshold (>=38.3)",
+  "SpO2 94% falls in the moderate breathing band (92-95%) for Urgent",
+  "RR 24 is elevated but below the Emergent threshold (>=28)",
+  "HR 102 is below the Emergent threshold (>=120)",
+  "Systolic BP 129 is not hypotensive; no Emergent threshold met",
+  "Alert consciousness, pain 4/10 (below the pain >=8 Emergent threshold)",
+  "Four days of productive cough and fever suggests a simple infection needing multiple resources, but no immunosuppression is reported"
+ ],
+ "trace": []
+}

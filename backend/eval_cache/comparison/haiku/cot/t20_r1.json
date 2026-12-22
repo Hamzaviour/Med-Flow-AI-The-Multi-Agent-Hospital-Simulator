@@ -1,0 +1,40 @@
+{
+ "technique": "cot",
+ "template": 20,
+ "repeat": 1,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 6987,
+ "wall_ms": 13523,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3389,
+ "cost_usd": 0.001106,
+ "summary": "Simulated acuity Category 4 (Less urgent). The 31-year-old has normal vital signs, pain 1/10, is alert, and reports a mild one-day sore throat with no documented high-risk features. Categories 1 to 3 are not met, and Category 4 is the first met on the top-down scan (simple infection, mild pain, one simple resource). No escalation is needed, but re-triage if airway symptoms, drooling, stridor, trouble swallowing, fever, immunosuppression, or worsening pain are reported. This is an operational triage category, not a diagnosis.",
+ "key_factors": [
+  "Normal vital signs across all measured parameters",
+  "Pain 1/10 and patient alert",
+  "Mild sore throat of one day, consistent with a simple infection-type complaint",
+  "No documented high-risk features; intake is limited, so re-triage if airway or immunosuppression details emerge"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None. HR 76 (not <40 or >150), SBP 115 (not <80), RR 16 (not <=8 or >=35), SpO2 100% (not <85), Temp 36.8C (not >=38.3), pain 1/10, patient alert. No Category 1 or 2 vital-sign thresholds are crossed."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "None documented. Mild sore throat for one day. No stated airway compromise, stridor, drooling, trouble swallowing, immunosuppression, anticoagulation, chest pain, neurological signs, or pregnancy. These fields are not in the intake, so the screen is limited to what was provided."
+  },
+  {
+   "step": "3. First category met, scanning from the top",
+   "finding": "Categories 1, 2 and 3 are not met (no life threat, no high-risk feature, no pain 5-7 or fever >=38.3). Category 4 is the first met: a simple infection-type complaint (sore throat) with mild pain, needing about one simple resource."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 4 (Less urgent). No escalation needed. Re-triage if airway symptoms, drooling, stridor, difficulty swallowing, fever, immunosuppression, or worsening pain are reported."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "technique": "few_shot",
+ "template": 13,
+ "repeat": 0,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4731,
+ "wall_ms": 22398,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 3070,
+ "cost_usd": 0.000479,
+ "summary": "54-year-old with four days of fever and productive cough. Vitals: HR 102, SBP 129, RR 24, SpO2 94%, T 38.6C, pain 4/10, alert. Assigned acuity 3 (Urgent) under the simulation criteria, based on fever >= 38.3 and SpO2 in the 92-95% band with moderate breathing symptoms. No Emergent criteria are met (SpO2 >= 92, RR < 28, HR < 120, SBP > 90). Recommend reassessment and escalation to Emergent if SpO2 falls below 92%, RR reaches 28 or more, HR reaches 120 or more, or the patient is found to be immunosuppressed. Immunosuppression status was not provided and should be confirmed.",
+ "key_factors": [
+  "Fever 38.6C meets the Urgent threshold (>= 38.3)",
+  "SpO2 94% falls in the 92-95% band for moderate breathing symptoms, which is Urgent",
+  "Productive cough for four days is consistent with moderate respiratory symptoms",
+  "Not Emergent: SpO2 is above 92%, RR 24 is below 28, HR 102 is below 120, and SBP 129 is above 90",
+  "Not Resuscitation: no criteria met; alert, SBP well above 80, RR and SpO2 not in life-threatening range",
+  "Immunosuppression status not reported; if present, reassess toward Emergent (infection in an immunosuppressed patient)",
+  "RR 24 is elevated and SpO2 is near the lower Urgent band, so the patient should be reassessed if vitals worsen"
+ ],
+ "trace": []
+}

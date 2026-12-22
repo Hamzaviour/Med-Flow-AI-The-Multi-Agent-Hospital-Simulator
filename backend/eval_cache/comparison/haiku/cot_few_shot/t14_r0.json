@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 14,
+ "repeat": 0,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9027,
+ "wall_ms": 79426,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5124,
+ "cost_usd": 0.001017,
+ "summary": "Simulated acuity 3 (Urgent). The patient is a 33-year-old, 30 weeks pregnant, with light bleeding and mild cramps. Vitals are stable and the patient is alert, with no Category 1 or 2 vital-sign triggers. Category 3 is the first category fully met, based on pregnancy-related bleeding while stable. Because third-trimester bleeding is not explicitly covered by the Category 2 criteria, I recommend supervisor review, with prompt obstetric assessment and re-triage if vitals, pain, or bleeding worsen. This is an operational triage assignment and not a diagnosis.",
+ "key_factors": [
+  "Pregnancy-related bleeding at 30 weeks while haemodynamically stable (matches Category 3)",
+  "Vital signs within all Category 1 and 2 thresholds: HR 86, SBP 112, RR 16, SpO2 98%, afebrile, alert",
+  "Pain 4/10, below the 8/10 Emergent trigger",
+  "Third-trimester bleeding is not explicitly covered by the Category 2 criteria, so supervisor review is advised"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 86 (not <40, >150, or >=120). SBP 112 (not <80 or <90). RR 16 (not <=8, >=28, or >=35). SpO2 98% (not <85 or <92). Temp 36.7C (afebrile, below the 38.3 fever trigger). Pain 4/10 (below the 8/10 Emergent trigger). Consciousness alert. Vitals are stable."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Pregnant at 30 weeks with light vaginal bleeding and mild abdominal cramps. Third-trimester bleeding is a recognised obstetric concern and is not explicitly listed in the Emergent (Category 2) criteria. It is listed under Urgent (Category 3) as pregnancy-related bleeding while stable. No immunosuppression, no anticoagulant use, no stroke, chest pain, or anaphylaxis signs are documented."
+  },
+  {
+   "step": "(3) First category met scanning from the top",
+   "finding": "Category 1: not met (no threat to life; vitals within limits; alert). Category 2: not met on the explicit criteria (no marked derangement, pain <8, no listed high-risk condition; third-trimester bleeding is not itself a Category 2 trigger in this scale). Category 3: met. Pregnancy-related bleeding while stable, with pain 5 or less and normal vitals. Category 3 is the first category whose criteria are fully satisfied."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 3 (Urgent). Stable, but likely needs several resources, such as obstetric assessment, fetal monitoring, and bleeding evaluation. Flag for supervisor review because the scale does not explicitly cover third-trimester bleeding, and any change in vitals, pain, or bleeding volume should prompt upgrade to Category 2 or higher. This is a triage operations recommendation, not a diagnosis."
+  }
+ ]
+}

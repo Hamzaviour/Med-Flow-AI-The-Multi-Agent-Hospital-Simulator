@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 1,
+ "repeat": 2,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 6572,
+ "wall_ms": 490138,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22116,
+ "cost_usd": 0.003341,
+ "summary": "Patient aged 49 is triaged to Acuity 1 (Resuscitation). SpO2 81% and RR 41 each meet Category 1 criteria, and the patient has severe respiratory distress with cyanosis and reduced consciousness (responds to voice). HR 150 sits at the threshold but does not exceed it, and BP is preserved at 100 systolic. This is a simulated triage recommendation, not a diagnosis. Because it is Category 1, I recommend immediate human supervisor review and immediate bedside response.",
+ "key_factors": [
+  "SpO2 81% (below 85%) with cyanosis",
+  "RR 41 (at or above 35) with severe respiratory distress, unable to speak in sentences",
+  "Reduced consciousness (responds to voice only)",
+  "HR 150 at the upper threshold and BP 100 systolic, both approaching the limits"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 1,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "1": 5
+ }
+}

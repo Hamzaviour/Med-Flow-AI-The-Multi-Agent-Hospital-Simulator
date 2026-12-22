@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 20,
+ "repeat": 2,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 4643,
+ "wall_ms": 12361,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2562,
+ "cost_usd": 0.000409,
+ "summary": "31-year-old with a one-day history of mild sore throat (pain 1/10). Vitals are normal (HR 76, SBP 115, RR 16, SpO2 100%, T 36.8C) and the patient is alert. No red-flag features are reported. Assigned simulated acuity 5 (non-urgent). Reassess if the patient develops fever, drooling, stridor, trouble swallowing or breathing, or if a test such as a rapid strep test is ordered, which would make it category 4.",
+ "key_factors": [
+  "Mild sore throat for one day with pain 1/10, which is well below the pain threshold for higher acuity",
+  "Vitals are all within normal limits: HR 76, SBP 115, RR 16, SpO2 100%, afebrile at 36.8C",
+  "Alert consciousness with no reported red-flag symptoms such as breathing difficulty, drooling, stridor, or inability to swallow fluids",
+  "Healthy 31-year-old with no reported comorbidities or immunosuppression",
+  "Likely needs no resources beyond a routine assessment; if a rapid strep test or other single test is ordered, the category would move to 4"
+ ],
+ "trace": []
+}

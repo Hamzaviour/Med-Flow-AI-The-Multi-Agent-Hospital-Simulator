@@ -1,0 +1,25 @@
+{
+ "technique": "zero_shot",
+ "template": 17,
+ "repeat": 0,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 4382,
+ "wall_ms": 11858,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2571,
+ "cost_usd": 0.000552,
+ "summary": "Suggested acuity 4 (less urgent). The 66-year-old presents with ear pain (3/10) and a mild fever (37.9C) with stable vitals (HR 82, SBP 113, RR 15, SpO2 98%) and is alert. No red-flag criteria are met, and the fever is below the urgent threshold. Recommend re-triage and escalation if the fever reaches 38.3C or higher, pain rises to 5 or more, or new symptoms appear such as confusion, facial weakness, severe headache, neck stiffness, swelling or redness behind the ear, drainage with worsening pain, or hearing loss with dizziness. This is an operational category, not a diagnosis.",
+ "key_factors": [
+  "Presenting complaint of ear pain with mild fever is consistent with a simple infection, which fits acuity 4 (one simple resource).",
+  "Temp 37.9C is below the urgent fever threshold of 38.3C.",
+  "Pain 3/10 is mild and below the urgent threshold of 5.",
+  "Vitals are stable: HR 82, SBP 113, RR 15, SpO2 98%.",
+  "Patient is alert with no documented confusion, stroke signs, or respiratory distress.",
+  "Age 66 is a risk-context factor for review, but it does not by itself raise the category under the stated criteria."
+ ],
+ "trace": []
+}

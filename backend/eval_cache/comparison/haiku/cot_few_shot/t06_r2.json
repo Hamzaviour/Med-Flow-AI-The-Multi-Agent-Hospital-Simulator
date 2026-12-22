@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 6,
+ "repeat": 2,
+ "complaint": "Headache after a fall at home",
+ "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 7091,
+ "wall_ms": 53980,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4547,
+ "cost_usd": 0.000726,
+ "summary": "Acuity 2 (Emergent). The patient is alert and has stable vital signs, so no Category 1 criteria are met. Category 2 is met because the patient is 78, is on anticoagulants, and had a head strike with a subsequent headache. That combination is an explicit high-risk feature. Escalating to a human supervisor for prompt clinical review given the potential for delayed intracranial bleeding. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Head injury while on anticoagulant (explicit Category 2 criterion) in a 78-year-old",
+  "Headache following fall, new since injury",
+  "No Category 1 criteria met: alert, vitals within threshold (HR 83, SBP 140, RR 18, SpO2 97%, Temp 36.9C)",
+  "Pain 4/10 does not meet Category 2 pain threshold on its own"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 83, SBP 140, RR 18, SpO2 97%, Temp 36.9C. Patient is alert. Pain 4/10 is in the Category 3 band (5-7) or below, not the Category 2 threshold (8+)."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Head strike on the floor this morning in a 78-year-old on anticoagulant therapy, now with headache. The Category 2 criteria explicitly list 'head injury while on anticoagulants' as a high-risk feature. The headache is new since the fall. No documented confusion, but the patient's mental status was not described in detail beyond 'alert'."
+  },
+  {
+   "step": "(3) First category whose criteria are met, scanning top-down",
+   "finding": "Category 1: not met (no unresponsiveness, no vital-sign threshold breached). Category 2: met, via head injury while on anticoagulants. Scan stops here; Categories 3-5 are not needed to decide."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 2 (Emergent). Rationale: the anticoagulant plus head-injury combination is a high-risk feature under the Category 2 criteria, even though the patient is currently stable and alert. Time-sensitive clinical assessment is warranted. This is a triage recommendation only, not a diagnosis."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "technique": "self_consistency",
+ "template": 17,
+ "repeat": 2,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 8520,
+ "wall_ms": 598208,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22750,
+ "cost_usd": 0.003712,
+ "summary": "Patient aged 66 with ear pain and mild fever (37.9C). Vitals are stable and the patient is alert, with no red flags. Fever is below the Category 3 threshold and pain is 3/10. The presentation fits a simple infection needing one resource, so the assignment is Category 4 (Less urgent). Immunosuppression and anticoagulant status are not documented and should be checked, since either would require reassessment.",
+ "key_factors": [
+  "Simple ear infection pattern with mild fever (37.9C), below the Category 3 fever threshold of 38.3C",
+  "Mild pain (3/10) and all vital signs within stable limits, alert",
+  "No documented immunosuppression or anticoagulant use; confirm these, as either would change the category"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "4": 5
+ }
+}

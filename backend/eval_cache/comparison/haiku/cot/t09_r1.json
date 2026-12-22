@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 9,
+ "repeat": 1,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 8018,
+ "wall_ms": 79483,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3697,
+ "cost_usd": 0.000876,
+ "summary": "Simulated acuity 3 (Urgent). The patient is alert with no life-threatening vital signs: HR 99, SBP 129, RR 18, SpO2 97%. Temp 38.0 C is below the 38.3 C urgent threshold. Pain 6/10 meets the Urgent band, and no Emergent high-risk trigger is present. The worsening right lower abdominal pain with nausea and low-grade fever is not captured by the rule set, so I recommend prompt clinician review and reassessment if vitals or pain change. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pain 6/10 falls in the urgent 5-7 band",
+  "No Resuscitation or Emergent vital-sign thresholds met (HR 99, SBP 129, RR 18, SpO2 97%, alert)",
+  "Temp 38.0 C is below the 38.3 C urgent fever threshold",
+  "Right lower abdominal pain worsening over 12 hours with mild nausea",
+  "Stable patient likely needs several resources"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Resuscitation or Emergent thresholds. HR 99 (below 120 and 150), SBP 129 (above 90 and 80), RR 18 (below 28 and 35), SpO2 97% (above 92), alert consciousness. Temp 38.0 C is below the 38.3 C urgent threshold but is a low-grade fever worth noting. Pain 6/10 falls in the 5-7 band."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "No listed Emergent high-risk trigger is present: no cardiac chest pain, stroke signs, anaphylaxis, immunosuppression, anticoagulant head injury, new confusion, or pain of 8 or more. Context of right lower abdominal pain that worsened over 12 hours, with mild nausea and low-grade fever, is a pattern that needs prompt clinician assessment, though this triage does not diagnose the cause."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 1: not met. Category 2: not met (no listed vital or complaint trigger). Category 3: met, via pain 6/10 (band 5-7) and a stable patient who likely needs several resources (labs, imaging, clinical review)."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 3 (Urgent). Escalate to a human supervisor for prompt clinician review because the worsening trajectory with fever and nausea is not fully captured by the rule set, and reassessment is advised if vitals or pain change."
+  }
+ ]
+}

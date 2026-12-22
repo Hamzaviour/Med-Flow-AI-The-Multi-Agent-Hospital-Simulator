@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 14,
+ "repeat": 2,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4949,
+ "wall_ms": 42791,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 3079,
+ "cost_usd": 0.000471,
+ "summary": "Simulated acuity 3 (Urgent). A 33-year-old at 30 weeks' gestation with light bleeding and mild abdominal cramps (4/10). Vitals are currently stable and the patient is alert. Category 3 follows the pregnancy-related bleeding rule, but third-trimester bleeding should be assessed promptly by obstetrics to rule out serious causes. Recommend human supervisor review and re-triage to category 2 if bleeding increases, pain worsens, or vitals deteriorate. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pregnancy-related bleeding at 30 weeks, which the triage rules place in category 3 (Urgent)",
+  "Abdominal cramping, pain 4/10 (mild, below the pain >= 8 threshold for category 2)",
+  "Vitals within acceptable ranges: HR 86, BP 112 systolic, RR 16, SpO2 98%, Temp 36.7C",
+  "Patient alert and stable on the reported vitals",
+  "Third-trimester bleeding with cramping can indicate a serious obstetric cause (e.g., placental abruption or previa), so the case warrants prompt obstetric review even though it is not a category 2 by the stated rules"
+ ],
+ "trace": []
+}

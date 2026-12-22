@@ -1,0 +1,16 @@
+{
+ "technique": "rules",
+ "template": 20,
+ "repeat": 0,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 0.015,
+ "wall_ms": 0,
+ "steps": 1,
+ "calls": 0,
+ "tokens": 0,
+ "cost_usd": 0.0,
+ "summary": "no abnormal findings"
+}

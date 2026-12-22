@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 16,
+ "repeat": 2,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 5316,
+ "wall_ms": 111808,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4270,
+ "cost_usd": 0.000593,
+ "summary": "Simulated acuity Category 4 (Less urgent). A 40-year-old with a small hand cut that needs closure. Vitals are normal (HR 86, BP 122 systolic, RR 14, SpO2 99%, Temp 36.9C), pain is 2/10, the patient is alert, and bleeding is controlled with pressure. No category 1 or 2 criteria are met, and the presentation does not meet category 3 criteria. It is a minor injury needing one simple resource, consistent with Example 7. No escalation needed.",
+ "key_factors": [
+  "Minor hand laceration requiring one simple resource (wound closure)",
+  "Vital signs all within normal range with no category 1 or 2 thresholds met",
+  "Bleeding controlled with pressure",
+  "Pain 2/10, alert, no high-risk features in complaint or context"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 86 (threshold <40 or >150), BP 122 systolic (threshold <80 for category 1, <90 for category 2), RR 14 (threshold <=8 or >=35; >=28 for category 2), SpO2 99% (threshold <85 for category 1, <92 for category 2), Temp 36.9C, pain 2/10 (category 2 threshold is >=8), consciousness alert. No vital sign meets any category 1 or 2 threshold."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. Small hand cut with bleeding controlled by pressure. No mention of anticoagulants, deep structure involvement, tendon or nerve injury, impaired circulation, foreign body, or contamination. No immunosuppression or cardiac history. The complaint does not match any category 2 high-risk feature."
+  },
+  {
+   "step": "(3) First matching category from the top of the scale",
+   "finding": "Categories 1 and 2 are not met. Category 3 is not met: pain is 2/10 (criteria require 5-7), no fever, no suspected fracture, no dehydration, no breathing symptoms, not pregnancy-related. Category 4 is met: minor injury requiring one simple resource (laceration closure). This matches the pattern of Example 7 (minor injury, one resource)."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 4 (Less urgent). Stable vitals, low pain, controlled bleeding, and a single simple resource need (wound closure)."
+  }
+ ]
+}

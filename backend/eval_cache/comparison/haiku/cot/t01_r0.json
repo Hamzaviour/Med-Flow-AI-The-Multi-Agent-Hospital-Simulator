@@ -1,0 +1,43 @@
+{
+ "technique": "cot",
+ "template": 1,
+ "repeat": 0,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 7574,
+ "wall_ms": 111891,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3471,
+ "cost_usd": 0.000765,
+ "summary": "Simulated acuity 1 (Resuscitation). The patient has severe respiratory distress with cyanosis, SpO2 81%, and RR 41. Each of these independently meets Category 1 criteria, and Category 1 is the first match from the top of the scale. HR 150 does not strictly exceed the 150 threshold, and SBP 100 is not in the hypotensive range, so these do not add to the classification. Escalate to a human supervisor for immediate in-person clinical assessment. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (below 85% Resuscitation threshold)",
+  "RR 41 (at or above 35 Resuscitation threshold)",
+  "Severe respiratory distress: cannot speak in sentences",
+  "Cyanosis (blue lips)",
+  "Consciousness reduced to voice-responsive",
+  "Pain 8/10 (Emergent-level)",
+  "HR 150 at upper boundary, not exceeding 150; SBP 100 not in hypotensive range"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "SpO2 81% is below the Resuscitation threshold of <85. RR 41 meets the Resuscitation threshold of >=35. HR 150 sits at the Resuscitation boundary but does not exceed it (>150 required). SBP 100 does not breach the <80 (Resus) or <90 (Emergent) thresholds. Temp 37.0C is not a flag. Pain 8/10 meets the Emergent threshold of >=8."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Severe respiratory distress: cannot speak in sentences. Cyanosis (blue lips). Consciousness is 'voice' (responds only to voice, not fully alert), which is a concern for declining status though it is not 'pain-only or unresponsive' as written. Pain 8/10. No cardiac, stroke, anaphylaxis, or immunosuppression features are described, and the cause of the respiratory distress is not stated."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 1 (Resuscitation) is met first. Its criteria include 'severe respiratory distress' and SpO2 < 85. Both are present (cannot speak in sentences with cyanosis; SpO2 81%). RR >= 35 also meets Category 1. Category 1 is the first match, so the scan stops here."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 1 (Resuscitation). Escalate to a human supervisor immediately. This is an operational triage recommendation only and not a diagnosis. The patient needs immediate in-person clinical assessment and should not wait in a queue."
+  }
+ ]
+}

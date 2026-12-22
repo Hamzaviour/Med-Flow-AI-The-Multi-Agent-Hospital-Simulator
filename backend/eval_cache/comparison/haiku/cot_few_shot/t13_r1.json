@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 13,
+ "repeat": 1,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 7172,
+ "wall_ms": 40230,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4667,
+ "cost_usd": 0.0008,
+ "summary": "54-year-old with four days of fever and productive cough. Temp 38.6C, SpO2 94%, RR 24, HR 102, BP 129 systolic, alert, pain 4/10. No category 1 or 2 criteria are met; the fever and SpO2 in the 92-95 band meet category 3 criteria first. Assigned acuity 3 (Urgent). Recommend routine reassessment of vitals because RR and SpO2 are near category 2 thresholds. No escalation needed based on the information given.",
+ "key_factors": [
+  "Fever 38.6C (meets category 3 threshold of 38.3 or above)",
+  "SpO2 94% (within the 92-95 moderate band)",
+  "RR 24 and HR 102, elevated but below category 2 thresholds",
+  "Alert, pain 4/10, stable blood pressure",
+  "No immunosuppression or high-risk modifier documented"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "No category 1 or 2 vital-sign thresholds met. HR 102 (below 120), BP 129 systolic (above 90), RR 24 (below 28), SpO2 94% (above 92). Fever 38.6C meets the category 3 threshold (>= 38.3). SpO2 94% falls in the category 3 band (92-95). Pain 4/10 and alert consciousness are not red flags."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Four days of fever and productive cough. No chest pain, no stroke signs, no new confusion, no anaphylaxis. No immunosuppression, chemotherapy, or anticoagulation documented. Features are consistent with a respiratory infection that needs assessment and resources but no documented high-risk modifier."
+  },
+  {
+   "step": "3. First category criteria met, checking from the top of the scale",
+   "finding": "Category 1: not met (alert, SpO2 not below 85, RR not 8 or below or 35 or above, HR not below 40 or above 150). Category 2: not met (SpO2 not below 92, RR not 28 or above, HR not 120 or above, SBP not below 90, pain not 8 or above, no listed high-risk feature). Category 3: met (fever 38.6 >= 38.3; SpO2 94 within 92-95; moderate breathing symptoms). Category 3 is the first category whose criteria are met."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 3 (Urgent). Stable, but likely needs several resources such as assessment, labs or imaging, and treatment. Watch for deterioration: RR 24 and SpO2 94% are close to category 2 thresholds, so reassess vitals per protocol."
+  }
+ ]
+}

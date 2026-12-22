@@ -1,0 +1,74 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 14,
+ "repeat": 1,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 2,
+ "latency_ms": 18332,
+ "wall_ms": 220885,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 8371,
+ "cost_usd": 0.002182,
+ "summary": "Assigned acuity 2 (Emergent). The patient is a 33-year-old at 30 weeks' gestation with light bleeding and mild cramping. Vitals are within normal limits and she is alert, so no numeric category 2 threshold is crossed. However, third-trimester bleeding with abdominal pain is a high-risk situation that can deteriorate quickly, and the rubric's category 2 high-risk criterion is met. This takes precedence over the stable-patient rule that places pregnancy bleeding in category 3. Branch 2 was selected because it captures this. Branch 3 was a reasonable alternative but underweights the high-risk criterion. Branch 1 ignored the pregnancy context. Recommend immediate obstetric review and reassessment. Escalating to a human supervisor because the stable-patient rule and the high-risk criterion conflict on this case and the decision affects maternal and fetal safety.",
+ "key_factors": [
+  "Third-trimester (30 weeks) pregnancy with bleeding and abdominal cramping is a high-risk obstetric combination that needs urgent assessment.",
+  "Vital signs are currently stable: HR 86, SBP 112, RR 16, SpO2 98%, temp 36.7C, alert, pain 4/10. No numeric category 2 threshold is crossed.",
+  "Rubric applied top-down: the high-risk situation criterion for category 2 is met, which takes precedence over the stable-patient rule for category 3.",
+  "Multiple resources are needed (obstetric assessment, fetal monitoring, ultrasound, bloods with group and crossmatch), and deterioration can be rapid.",
+  "No anticoagulants or trauma reported."
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Branch 1: Vital signs - which category's numeric thresholds are crossed",
+   "acuity": 5,
+   "argument": "No vital-sign threshold is crossed. HR 86 (below 120 and 150), SBP 112 (above 90 and 80), RR 16 (between 9 and 27), SpO2 98% (above 95), temp 36.7C (below 38.3), and the patient is alert. Pain 4/10 is below the pain-5 threshold for category 3. The numeric lens alone supports category 5 (no derangement). Vitals are reassuring but do not rule out pregnancy-related bleeding, which the other lenses address."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "Branch 2: High-risk features - complaint, history, medications, mechanism",
+   "acuity": 2,
+   "argument": "The presentation combines cramping with bleeding at 30 weeks. Third-trimester bleeding with abdominal pain is a high-risk combination because it can signal placental abruption, placenta previa, or preterm labour, all of which can deteriorate quickly and threaten mother and fetus. No anticoagulants or trauma are reported. The rubric lists pregnancy bleeding under category 3 only when the patient is stable, so this branch argues for escalation to 2 on the basis of gestational age and symptom combination. Supervisor should confirm whether this overrides the stable-patient rule."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Branch 3: Stability and resources - how many resources needed and how fast deterioration could occur",
+   "acuity": 3,
+   "argument": "The patient is currently stable, but will likely need several resources: obstetric assessment, continuous fetal monitoring, ultrasound, blood tests including group and crossmatch, and possibly admission or a bed for observation. That is more than the single resource of category 4. Deterioration risk is real: abruption or haemorrhage can progress from stable to unstable within minutes to hours, so reassessment should be frequent. This fits category 3 (stable but multi-resource) with a low threshold to upgrade to 2 if bleeding increases, pain escalates, or fetal status changes."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 2,
+   "flaw": "Applies only the numeric vital-sign lens and ignores the pregnancy bleeding at 30 weeks. Normal vitals do not rule out an obstetric emergency, and the rubric's top-down rule requires the high-risk criteria to be weighed too."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 8,
+   "flaw": "Correctly identifies third-trimester bleeding with abdominal pain as a high-risk situation under category 2, which the rubric reaches before the stable-patient rule for category 3. It does not cite the rubric's category 2 wording directly, and it leaves the stable-patient question to the supervisor when the top-down rule already answers it."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 5,
+   "flaw": "Accurately describes the patient as stable and multi-resource, but applies the stable-patient rule for category 3 without checking category 2's 'high-risk situation' criterion first. It also acknowledges that deterioration could occur within minutes yet still assigns a lower category."
+  },
+  {
+   "type": "selection",
+   "branch": 2,
+   "acuity": 2
+  }
+ ],
+ "branches": [
+  5,
+  2,
+  3
+ ]
+}

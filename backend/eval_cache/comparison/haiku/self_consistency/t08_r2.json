@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 8,
+ "repeat": 2,
+ "complaint": "Severe allergic reaction after bee sting",
+ "context": "Throat feels tight, hives spreading.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 8727,
+ "wall_ms": 266323,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 24037,
+ "cost_usd": 0.004302,
+ "summary": "Simulated acuity 2 (Emergent). The 82-year-old has a severe allergic reaction after a bee sting, with throat tightness, spreading hives, HR 125, and RR 28. Anaphylaxis, HR >=120, and RR >=28 meet category 2 criteria. No category 1 threshold is met, and the patient is alert. Because of the possible airway involvement and risk of rapid deterioration, escalate to a human supervisor for prompt review and frequent reassessment. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Anaphylaxis (severe allergic reaction with throat tightness and spreading hives) is a category 2 criterion",
+  "HR 125 meets the category 2 threshold (>=120)",
+  "RR 28 meets the category 2 threshold (>=28)",
+  "Throat tightness suggests possible airway involvement, which can deteriorate quickly",
+  "No category 1 vital-sign thresholds are met; patient is alert"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "2": 5
+ }
+}

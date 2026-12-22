@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 4,
+ "repeat": 2,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 8463,
+ "wall_ms": 311149,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23267,
+ "cost_usd": 0.003902,
+ "summary": "Acuity 2 (Emergent). The 62-year-old has sudden one-sided weakness and slurred speech that began 40 minutes ago, which are stroke signs under the Category 2 criteria. They are alert and no Category 1 life-threat thresholds are crossed (SpO2 95%, SBP 173, HR 100, RR 19). Because the symptoms are time-sensitive, I recommend immediate human supervisor and clinical review. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Sudden unilateral weakness and slurred speech (stroke signs, named Category 2 criterion)",
+  "Onset 40 minutes ago, so time-sensitive",
+  "Alert, no reduced consciousness",
+  "No Category 1 vital-sign thresholds met (SpO2 95, SBP 173, HR 100, RR 19)",
+  "SBP 173 is elevated but not scored by the scale"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "2": 5
+ }
+}

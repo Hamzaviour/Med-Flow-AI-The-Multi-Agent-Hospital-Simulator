@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 14,
+ "repeat": 1,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9034,
+ "wall_ms": 71831,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3892,
+ "cost_usd": 0.000973,
+ "summary": "Simulated acuity Category 3 (Urgent). No vital-sign red flags and the patient is alert. Pregnancy-related bleeding while stable meets the Category 3 criterion first on the top-down scan. Escalation to a human supervisor is recommended because bleeding at 30 weeks with cramping is clinically time-sensitive, and the scale may under-represent it. This is a triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pregnant at 30 weeks with light bleeding, which is an explicit Category 3 criterion",
+  "Vital signs all within non-urgent ranges: HR 86, SBP 112, RR 16, SpO2 98%, afebrile, alert",
+  "Pain 4/10, below the Emergent threshold of 8",
+  "Mild abdominal cramps without listed high-risk features",
+  "Late-pregnancy bleeding is clinically time-sensitive, so supervisor review is recommended despite stable vitals"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 86 (threshold for Resus or Emergent is <40 or >150, or >=120). SBP 112 (threshold is <80 for Resus, <90 for Emergent). RR 16 (threshold is <=8 or >=35 for Resus, >=28 for Emergent). SpO2 98% (threshold is <85 for Resus, <92 for Emergent). Temp 36.7C (no fever). Alert, so no altered consciousness."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Pregnant at 30 weeks with light vaginal bleeding and mild abdominal cramps. Bleeding in late pregnancy is a recognized obstetric concern, and the scale places pregnancy-related bleeding under Category 3. Pain is 4/10, below the Emergent threshold of 8. No chest pain, stroke signs, anaphylaxis, immunosuppression, anticoagulant head injury, or new confusion is reported."
+  },
+  {
+   "step": "(3) First category met, scanning from the top",
+   "finding": "Category 1: not met. No vital sign reaches resuscitation thresholds and the patient is alert. Category 2: not met by any listed criterion. Vitals are within Emergent limits, pain is 4 (below 8), and the complaint is not among the listed high-risk presentations. Category 3: met first. Pregnancy-related bleeding while stable is an explicit Category 3 criterion, and the patient is haemodynamically stable."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 3 (Urgent). Stable vitals support this level, but the bleeding at 30 weeks may warrant prompt obstetric assessment. The scale does not list it as Emergent, so this is flagged for supervisor review rather than upgraded here. This is an operational triage recommendation, not a diagnosis."
+  }
+ ]
+}

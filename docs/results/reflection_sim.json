@@ -1,0 +1,42 @@
+{
+ "scenario": "overcrowding",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "policy_before": {
+  "cross_department_wait": 10.0,
+  "overcrowding_queue": 8.0,
+  "ed_capacity_warning": 0.75,
+  "ed_bed_overflow_limit": 0.5
+ },
+ "policy_after": {
+  "cross_department_wait": 10.0,
+  "overcrowding_queue": 6.0,
+  "ed_capacity_warning": 0.75,
+  "ed_bed_overflow_limit": 0.75
+ },
+ "lessons": [
+  "Urgent (acuity 3) patients waited 33.7 min; allow ED-bed overflow earlier.",
+  "Queue peaked at 16.8; detect overcrowding earlier."
+ ],
+ "before": {
+  "avg_wait": 34.3,
+  "avg_wait_critical": 11.56,
+  "avg_care_wait_critical": 2.36,
+  "critical_within_10": 0.79,
+  "peak_queue": 16.8,
+  "seen": 23
+ },
+ "after": {
+  "avg_wait": 34.26,
+  "avg_wait_critical": 11.66,
+  "avg_care_wait_critical": 4.12,
+  "critical_within_10": 0.73,
+  "peak_queue": 16.4,
+  "seen": 22.2
+ }
+}

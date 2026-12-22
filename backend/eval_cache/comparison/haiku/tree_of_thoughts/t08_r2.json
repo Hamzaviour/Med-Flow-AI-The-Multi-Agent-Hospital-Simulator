@@ -1,0 +1,75 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 8,
+ "repeat": 2,
+ "complaint": "Severe allergic reaction after bee sting",
+ "context": "Throat feels tight, hives spreading.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 18606,
+ "wall_ms": 218824,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 8606,
+ "cost_usd": 0.002267,
+ "summary": "Selected Branch 2 (high-risk features). Final acuity Category 2 (Emergent). The patient has anaphylaxis-pattern presentation with throat tightness and spreading urticaria, plus HR 125 and RR 28, which meet Category 2 criteria. No documented Category 1 numeric threshold is met (SpO2 94%, SBP 100, alert). Because throat tightness suggests possible airway compromise that can progress quickly, I recommend immediate clinician review at the bedside and escalation to Category 1 if stridor, voice change, respiratory distress, SpO2 below 92%, SBP below 80%, or reduced consciousness develops. Medication history (including beta-blockers) and prior reaction history are missing and should be obtained now. This is an operational triage recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Anaphylaxis (severe allergic reaction after bee sting) is a Category 2 criterion",
+  "Throat tightness with spreading hives raises concern for airway involvement",
+  "HR 125 meets Category 2 (>= 120) and RR 28 meets Category 2 (>= 28)",
+  "SpO2 94% is in the Category 3 band; SBP 100 and alert consciousness do not meet Category 1 criteria as documented",
+  "Age 82 increases risk of poor reserve and severe reaction",
+  "History and medications (e.g., beta-blockers, prior anaphylaxis) are not documented and need urgent collection"
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Branch 1: Vital signs (numeric thresholds)",
+   "acuity": 2,
+   "argument": "HR 125 meets the Category 2 threshold (HR >= 120) and RR 28 meets the Category 2 threshold (RR >= 28). SpO2 94% falls in the Category 3 band (92-95). SBP 100 does not cross the Category 2 cutoff (< 90) and is above the Category 1 cutoff (< 80). Pain 6/10 is Category 3 (5-7). Consciousness is alert, so no Category 1 trigger. The highest category crossed by any vital sign is Category 2, so the numeric lens supports 2. No vital sign reaches Category 1 thresholds at present, but the trend should be watched."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "Branch 2: High-risk features (complaint, history, medications, mechanism)",
+   "acuity": 2,
+   "argument": "The presenting complaint is a severe allergic reaction with throat tightness and spreading hives after a bee sting. This matches the Category 2 criterion for anaphylaxis, and laryngeal involvement raises concern for airway compromise. Age 82 is an additional risk factor for poor reserve and more severe reactions. History and medications are not provided in the intake, so they cannot be assessed and should be obtained urgently (e.g., beta-blockers, which can blunt response to epinephrine, and any prior anaphylaxis). Mechanism (insect sting) is a recognised trigger, not a trauma mechanism. On high-risk features alone, the category is 2."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Branch 3: Stability and resources (resource needs and deterioration risk)",
+   "acuity": 2,
+   "argument": "Anticipated resources are substantial: immediate intramuscular epinephrine, supplemental oxygen, IV access with fluids for possible hypotension, continuous cardiac and SpO2 monitoring, airway assessment with possible ENT or anaesthesia involvement, and observation for biphasic or delayed reactions. The patient is currently alert with a non-critical BP, which argues against Category 1 at present. However, throat tightness with spreading urticaria in an 82-year-old can progress to airway obstruction or circulatory collapse within minutes, so deterioration risk is high. The category is 2 now, with a low threshold to upgrade to 1 if airway stridor, voice change, falling SpO2 below 92, or SBP below 80 develops."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 5,
+   "flaw": "Numerically accurate (HR 125 and RR 28 meet Cat 2; SpO2 94 is Cat 3; SBP 100 and alert status exclude Cat 1), but it is purely vital-sign based and ignores the anaphylaxis and laryngeal-involvement criteria, which are Cat 2 triggers in their own right. It also does not consider whether throat tightness is a Cat 1 airway threat."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 8,
+   "flaw": "Correctly identifies anaphylaxis with throat tightness as a Cat 2 high-risk feature and flags airway concern, age-related reserve, and missing history/medications (including beta-blockers). Weakness: it does not explicitly test whether the airway concern meets Cat 1 'severe respiratory distress' and does not reconcile its conclusion with the numeric vitals in Branch 1."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 6,
+   "flaw": "Reasonable deterioration reasoning and sensible upgrade triggers (stridor, voice change, SpO2 < 92, SBP < 80), but the rubric's Cat 3 description of 'stable but likely needs several resources' does not fit this patient, and the resource-based lens is not a rubric criterion. It relies on anticipated interventions rather than documented findings."
+  },
+  {
+   "type": "selection",
+   "branch": 2,
+   "acuity": 2
+  }
+ ],
+ "branches": [
+  2,
+  2,
+  2
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 13,
+ "repeat": 1,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 8151,
+ "wall_ms": 584436,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23589,
+ "cost_usd": 0.004129,
+ "summary": "Patient aged 54 with four days of fever and productive cough, alert, HR 102, SBP 129, RR 24, SpO2 94%, Temp 38.6C, pain 4/10. No Category 1 or 2 criteria are met. Category 3 (Urgent) is met first, on fever at or above 38.3C and SpO2 in the 92-95% range. Final acuity: 3 (Urgent). Recommend reassessment if SpO2 falls below 92%, RR reaches 28 or more, or immunosuppression is identified, which would prompt re-triage to a higher category.",
+ "key_factors": [
+  "Fever 38.6C meets the Category 3 threshold (at or above 38.3C)",
+  "Moderate breathing symptoms with SpO2 94% (within 92-95 range)",
+  "Alert, SBP 129, HR 102, RR 24: no Category 1 or 2 vital-sign thresholds crossed",
+  "No high-risk complaint features documented; immunosuppression not documented",
+  "Borderline values (SpO2 94%, RR 24) warrant reassessment"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "3": 5
+ }
+}

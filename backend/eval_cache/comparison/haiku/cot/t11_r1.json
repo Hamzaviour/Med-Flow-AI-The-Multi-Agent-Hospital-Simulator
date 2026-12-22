@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 11,
+ "repeat": 1,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9523,
+ "wall_ms": 60636,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3927,
+ "cost_usd": 0.000992,
+ "summary": "Simulated acuity Category 3 (Urgent). No Category 1 or 2 vital-sign thresholds are met, and the patient is alert. The 24-hour inability to keep fluids down meets the explicit dehydration criterion for Category 3. Dizziness is unexplained, and no stroke signs, confusion, or anticoagulant use is documented, so Category 2 is not met on the information given. Reassess if neurological deficits, orthostatic instability, rising HR, falling BP, or confusion are found, as these would meet Category 2 criteria. This is a simulated operational triage recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Persistent vomiting with inability to keep fluids down for 24 hours (dehydration criterion, Category 3)",
+  "Dizziness without documented neurological signs; stroke screen not recorded",
+  "HR 104 is mildly elevated but below the Category 2 threshold of 120",
+  "Systolic BP 110, SpO2 96%, RR 17, afebrile, alert: no Category 1 or 2 vital-sign derangement",
+  "Pain 3/10"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "No Category 1 or Category 2 vital-sign thresholds are met. HR 104 is elevated but below 120 (and below 150). Systolic BP 110 is above 90 and 80. RR 17 is within range. SpO2 96% is above 92%. Temp 37.1C is afebrile. Pain 3/10 is below 8. Patient is alert. Tachycardia is mild and noted for the record."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Persistent vomiting with inability to keep fluids down for 24 hours indicates a dehydration risk. Dizziness is unexplained. No new confusion, focal neurological deficits, chest pain, anticoagulant use, or immunosuppression is documented. Stroke signs and orthostatic vitals were not recorded, so these cannot be excluded from the information provided."
+  },
+  {
+   "step": "(3) First category met from top of scale",
+   "finding": "Category 1: not met (no life-threatening vitals, patient alert). Category 2: not met (no qualifying vital-sign derangement, no documented stroke signs, new confusion, or other listed high-risk feature). Category 3: met. Dehydration is an explicit Category 3 criterion, supported by 24 hours of inability to keep fluids down, with the patient otherwise stable."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 3 (Urgent): stable, likely needs several resources such as IV fluids, labs, and monitoring. Reassess promptly if neurological signs, orthostatic instability, worsening tachycardia, falling BP, or confusion appear, as any of these would meet Category 2 criteria."
+  }
+ ]
+}

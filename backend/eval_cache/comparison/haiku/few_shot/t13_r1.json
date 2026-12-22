@@ -1,0 +1,26 @@
+{
+ "technique": "few_shot",
+ "template": 13,
+ "repeat": 1,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4831,
+ "wall_ms": 74269,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 3092,
+ "cost_usd": 0.00049,
+ "summary": "54-year-old, alert, with four days of fever and productive cough. Vitals: HR 102, SBP 129, RR 24, SpO2 94%, T 38.6C, pain 4/10. No resuscitation criteria are met. The Urgent category (3) applies because of the fever and the SpO2 in the 92-95% band. Nothing in the record meets Emergent criteria, but immunosuppression is not documented and should be checked, since it would raise the acuity to 2. Reassess if SpO2 drops below 92%, RR reaches 28 or more, HR reaches 120 or more, or new confusion appears. This is an operational triage recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Fever 38.6C meets the Urgent threshold (>= 38.3C).",
+  "SpO2 94% falls in the 92-95% band for moderate breathing symptoms, which is Urgent.",
+  "RR 24 is elevated but below the Emergent threshold of 28.",
+  "HR 102 is below the Emergent threshold of 120; systolic BP 129 is not low.",
+  "Alert, pain 4/10, no resuscitation criteria met (SpO2 not below 85, RR not 8 or below or 35 or above).",
+  "Immunosuppression status is not documented; if present, fever with infection would meet Emergent (Acuity 2) criteria and should be re-triaged.",
+  "Re-triage promptly if SpO2 falls below 92%, RR reaches 28 or more, HR reaches 120 or more, or new confusion develops."
+ ],
+ "trace": []
+}

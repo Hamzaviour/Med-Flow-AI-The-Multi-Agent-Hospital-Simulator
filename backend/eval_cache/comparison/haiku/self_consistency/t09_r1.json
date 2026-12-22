@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 9,
+ "repeat": 1,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9132,
+ "wall_ms": 447026,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 25032,
+ "cost_usd": 0.004792,
+ "summary": "Patient aged 47 with right lower abdominal pain worsening over 12 hours, mild nausea, pain 6/10, temp 38.0C, HR 99, BP 129/-, RR 18, SpO2 97%, alert. No Category 1 or 2 criteria are met. The first criterion met from the top of the scale is pain 5-7, which gives Category 3 (Urgent). This is a rubric-based simulated assignment, not a diagnosis. Because the abdominal presentation is worsening and the rubric does not capture abdominal-specific risk, I recommend prompt clinician review by a supervisor. Upgrade to Category 2 if pain reaches 8 or more, temperature reaches 38.3C or more, or vital signs deteriorate.",
+ "key_factors": [
+  "Pain 6/10 meets the Category 3 pain range (5-7)",
+  "Vitals within Category 1 and 2 limits (HR 99, SBP 129, RR 18, SpO2 97%)",
+  "Temp 38.0C is below the 38.3C fever threshold for Category 3",
+  "Right lower abdominal pain worsening over 12 hours with nausea; not a listed Category 2 criterion, but the course is concerning"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "3": 5
+ }
+}

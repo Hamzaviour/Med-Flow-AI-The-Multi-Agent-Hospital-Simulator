@@ -1,0 +1,23 @@
+{
+ "technique": "zero_shot",
+ "template": 22,
+ "repeat": 0,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 3343,
+ "wall_ms": 21237,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2380,
+ "cost_usd": 0.000455,
+ "summary": "44-year-old patient presenting for a check-up after a minor cold. Vitals are normal, pain is 1/10, and the patient is alert with no reported red flags. Assigned simulated acuity 5 (non-urgent). No escalation needed. Re-triage if new symptoms such as chest pain, breathing difficulty, fever, confusion, or worsening pain appear.",
+ "key_factors": [
+  "Presenting complaint is a request for a check-up after a minor cold, which matches the routine check / minor complaint criteria for category 5.",
+  "All vitals are within normal limits: HR 71, systolic BP 124, RR 13, SpO2 99%, Temp 36.6C.",
+  "Pain is 1/10 and the patient is alert, with no red-flag features reported.",
+  "No immediate or emergent resource need is indicated. Category 4 was considered because a cold is a simple infection, but the stated visit purpose is a routine check-up."
+ ],
+ "trace": []
+}

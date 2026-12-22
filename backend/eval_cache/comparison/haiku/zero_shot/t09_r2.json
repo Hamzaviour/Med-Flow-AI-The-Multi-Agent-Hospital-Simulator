@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 9,
+ "repeat": 2,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 5125,
+ "wall_ms": 34538,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2690,
+ "cost_usd": 0.000461,
+ "summary": "Acuity 3 (Urgent). The patient is alert and hemodynamically stable with no resuscitation or emergent criteria met: HR 99, SBP 129, RR 18, SpO2 97%. Pain is 6/10, which places them in the Urgent band, and temperature of 38.0C is just under the 38.3C fever threshold. The worsening right lower quadrant pain over 12 hours with nausea and low-grade temperature is a pattern that warrants prompt clinician assessment for a possible surgical abdomen. I recommend a supervisor or clinician review and reassessment, since pain and fever are trending upward. This is a triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pain 6/10 falls in the Urgent band (5-7)",
+  "Temp 38.0C is just below the fever threshold of 38.3C, so it does not raise acuity on its own",
+  "Vitals are hemodynamically stable: HR 99 (below 120), SBP 129 (above 90), RR 18, SpO2 97%, alert",
+  "Pain worsened over 12 hours with mild nausea and right lower quadrant location, a pattern that warrants prompt clinician review for a possible surgical abdomen",
+  "No resuscitation or emergent criteria met on the provided data"
+ ],
+ "trace": []
+}

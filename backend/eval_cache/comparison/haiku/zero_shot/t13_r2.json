@@ -1,0 +1,27 @@
+{
+ "technique": "zero_shot",
+ "template": 13,
+ "repeat": 2,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4421,
+ "wall_ms": 47616,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2636,
+ "cost_usd": 0.000446,
+ "summary": "54-year-old with four days of fever and productive cough. Vitals: T 38.6C, HR 102, RR 24, SpO2 94%, SBP 129, pain 4/10, alert. Assigned simulated acuity 3 (Urgent) because of fever >= 38.3C and SpO2 in the 92-95% band. No Emergent criteria are met: SpO2 is above 92, HR is below 120, RR is below 28, SBP is normal, and the patient is alert. Recommend reassessment if SpO2 falls below 92%, RR reaches 28 or more, HR reaches 120 or more, or new confusion develops. Immunosuppression status is not documented and would raise acuity to 2 if present.",
+ "key_factors": [
+  "Fever 38.6C meets the Urgent threshold (>= 38.3C)",
+  "SpO2 94% falls in the 92-95% moderate breathing-symptom band (Urgent)",
+  "RR 24 is elevated but below the Emergent threshold of 28",
+  "HR 102 is below the Emergent threshold of 120",
+  "Systolic BP 129 is within normal range",
+  "Pain 4/10 is mild and does not raise acuity",
+  "Alert consciousness with no documented immunosuppression, chest pain, or confusion",
+  "Four-day productive cough and fever is consistent with a simple infection that likely needs several resources"
+ ],
+ "trace": []
+}

@@ -1,0 +1,8 @@
+assets-src/
+tools/node_modules/
+frontend/node_modules/
+frontend/.next/
+backend/.venv/
+backend/*.db
+__pycache__/
+.playwright-mcp/

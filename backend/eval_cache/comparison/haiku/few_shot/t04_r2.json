@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 4,
+ "repeat": 2,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 3739,
+ "wall_ms": 21558,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2850,
+ "cost_usd": 0.00057,
+ "summary": "Acuity 2 (Emergent). The presentation of sudden one-sided weakness and slurred speech is a stroke sign under the triage rules, and symptom onset was 40 minutes ago, so this is time-critical. Vitals do not meet resuscitation criteria: the patient is alert, SpO2 is 95%, HR 100, RR 19, and SBP 173 is high but above the <80 threshold. Recommend immediate clinician review and activation of the stroke pathway per local protocol. Escalate to a human supervisor now. Re-triage to Acuity 1 if consciousness declines or airway, breathing, or circulation worsens.",
+ "key_factors": [
+  "Stroke signs: sudden one-sided weakness and slurred speech",
+  "Onset 40 minutes ago, so within a time-critical window for stroke assessment",
+  "Systolic BP 173 is markedly elevated but not in the resuscitation range (<80)",
+  "Vitals otherwise not in resuscitation range: HR 100, RR 19, SpO2 95%, alert",
+  "Does not meet Acuity 1 criteria at present"
+ ],
+ "trace": []
+}

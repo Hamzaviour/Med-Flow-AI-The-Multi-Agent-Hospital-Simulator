@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 17,
+ "repeat": 2,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 3595,
+ "wall_ms": 11045,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2796,
+ "cost_usd": 0.000551,
+ "summary": "66-year-old, alert, with ear pain (3/10) and mild fever (37.9C). Vitals are within normal range (HR 82, BP 113 systolic, RR 15, SpO2 98%). Fever is below the 38.3C Urgent threshold and pain is mild, so this fits Acuity 4 (Less urgent), with one simple resource need. Age alone does not raise the category here, but re-triage if fever rises to 38.3C or above, pain increases to 5 or more, or new red flags appear (such as immunosuppression, confusion, or signs of spreading infection). No escalation needed.",
+ "key_factors": [
+  "Ear pain with mild fever (37.9C), below the Urgent fever threshold of 38.3C",
+  "Pain 3/10 is mild, not in the 5-7 Urgent range",
+  "Vitals stable: HR 82, BP 113 systolic, RR 15, SpO2 98%, alert",
+  "No red flags documented: no immunosuppression, anticoagulation, confusion, or respiratory compromise listed",
+  "Likely a single simple resource need (e.g., ear examination and possibly one medication), consistent with a simple infection or minor complaint"
+ ],
+ "trace": []
+}

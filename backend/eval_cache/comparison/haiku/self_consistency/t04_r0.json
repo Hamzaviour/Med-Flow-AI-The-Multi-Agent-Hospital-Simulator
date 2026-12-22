@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 4,
+ "repeat": 0,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 7033,
+ "wall_ms": 340375,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22359,
+ "cost_usd": 0.003448,
+ "summary": "Simulated acuity 2 (Emergent). The patient is alert with no Resuscitation-level vital-sign derangement (HR 100, SBP 173, RR 19, SpO2 95%, afebrile). The complaint of sudden one-sided weakness and slurred speech with 40-minute onset matches the stroke-sign criterion listed under Emergent. Recommend immediate supervisor review so the time-critical stroke pathway can be activated. This is operational triage only and not a diagnosis.",
+ "key_factors": [
+  "Sudden unilateral weakness and slurred speech are stroke signs, which the Emergent (2) criteria explicitly list",
+  "Onset 40 minutes ago, so the time-sensitive window is active",
+  "No Resuscitation (1) vital-sign thresholds are met: alert, SBP 173, HR 100, RR 19, SpO2 95%",
+  "Markedly elevated BP noted but not a listed category threshold"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "2": 5
+ }
+}

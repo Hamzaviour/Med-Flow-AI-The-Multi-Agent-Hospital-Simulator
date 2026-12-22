@@ -1,0 +1,25 @@
+{
+ "technique": "zero_shot",
+ "template": 8,
+ "repeat": 0,
+ "complaint": "Severe allergic reaction after bee sting",
+ "context": "Throat feels tight, hives spreading.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 5245,
+ "wall_ms": 12594,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2723,
+ "cost_usd": 0.000621,
+ "summary": "Assigned acuity 2 (Emergent). The presentation fits anaphylaxis after a bee sting: throat tightness, spreading hives, HR 125, and RR 28 all meet Emergent criteria. SpO2 94% and SBP 100 do not reach Emergent thresholds, and the patient is alert with no Resuscitation criteria met. Because of the possible airway involvement, the patient's age, and the risk of rapid deterioration, I recommend immediate review by a clinician and escalation to the supervisor now rather than waiting in the general queue. This is a simulated operational triage, not a diagnosis; clinical decisions, including any treatment, belong to the treating team.",
+ "key_factors": [
+  "Anaphylaxis signs after bee sting: throat tightness (possible airway involvement) and spreading hives, which the rubric lists as Emergent (category 2).",
+  "HR 125 meets the Emergent threshold (>= 120).",
+  "RR 28 meets the Emergent threshold (>= 28).",
+  "SpO2 94% is in the moderate range (92-95), and the systolic BP of 100 is above the Emergent cutoff (< 90).",
+  "No Resuscitation criteria are met (SBP not < 80, SpO2 not < 85, RR not <= 8 or >= 35, consciousness alert), but the patient is 82 and the picture could worsen quickly.",
+  "Pain 6/10 falls in the Urgent range but does not change the category."
+ ],
+ "trace": []
+}

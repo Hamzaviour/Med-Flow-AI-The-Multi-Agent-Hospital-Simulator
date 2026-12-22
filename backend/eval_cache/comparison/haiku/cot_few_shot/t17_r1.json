@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 17,
+ "repeat": 1,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 6220,
+ "wall_ms": 49909,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4409,
+ "cost_usd": 0.000672,
+ "summary": "Simulated acuity 4 (Less urgent). The 66-year-old has ear pain and a temperature of 37.9C, which is below the 38.3C threshold for Category 3. Pain is 3/10 and vitals are stable, with the patient alert. No Category 1, 2, or 3 criteria are met, so the presentation maps to Category 4 (simple infection, one simple resource). No escalation is needed. This is a simulated triage category, not a diagnosis.",
+ "key_factors": [
+  "Ear pain with low-grade temperature (37.9C), below the Category 3 fever threshold of 38.3C",
+  "Pain 3/10, below the Category 3 range of 5-7",
+  "All vital signs within safe ranges; alert",
+  "No high-risk features (no immunosuppression, cardiac, neurological, or bleeding concerns documented)"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 82 (within 40-150), BP 113 systolic (above 80 and 90), RR 15 (within 9-34), SpO2 98% (above 95), Temp 37.9C (below the 38.3 threshold), pain 3/10 (below 5), alert. No Category 1 or 2 vital-sign thresholds are met."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None listed. Ear pain with mild fever is not chest pain, stroke signs, anaphylaxis, new confusion, head injury on anticoagulants, or immunosuppression. Age 66 is not a scale criterion on its own. No immunosuppression is documented."
+  },
+  {
+   "step": "(3) Top-down category check",
+   "finding": "Category 1: not met. Category 2: not met. Category 3: not met. Fever is 37.9C, below the 38.3C threshold, and pain is 3/10, below the 5-7 range. No bleeding, fracture, or dehydration. The first category whose criteria are met is Category 4 (simple infection, one simple resource)."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 4 (Less urgent). Presentation fits a simple infection needing one resource. Stable vitals and no high-risk features. Routine triage; no escalation needed."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 16,
+ "repeat": 1,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 6299,
+ "wall_ms": 85688,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3202,
+ "cost_usd": 0.000631,
+ "summary": "Simulated acuity 4 (Less urgent). The 40-year-old has normal vital signs, pain 2/10, and is alert. The complaint is a small hand laceration with bleeding controlled by pressure, which needs one simple resource (wound closure). No category 1, 2, or 3 criteria are met, and no high-risk features are documented. No escalation is needed. Confidence is limited to the data provided: the record does not mention anticoagulant use, tendon or nerve involvement, or foreign body, so these should be confirmed at the bedside.",
+ "key_factors": [
+  "Normal vital signs across HR, BP, RR, SpO2, and temperature",
+  "Pain 2/10 and alert",
+  "Minor hand laceration with bleeding controlled by pressure",
+  "Single simple resource need: wound closure",
+  "No anticoagulant use, immunosuppression, or other high-risk features documented"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 86 (not <40 or >150, not >=120), SBP 122 (not <80 or <90), RR 14 (not <=8, >=28, or >=35), SpO2 99% (not <85 or <92), Temp 36.9C (no fever). Pain 2/10 (below the 5 threshold). Alert, so no consciousness concern."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. Simple small hand laceration with bleeding controlled by pressure. No anticoagulant use, immunosuppression, possible tendon or nerve involvement, or foreign body is documented. Not a head injury, chest pain, stroke, or anaphylaxis presentation."
+  },
+  {
+   "step": "(3) Category criteria checked top-down",
+   "finding": "Category 1: not met (no life threat, normal vitals). Category 2: not met (no high-risk feature or marked derangement). Category 3: not met (pain 2/10, afebrile, no fracture, no breathing symptoms, no pregnancy). Category 4: met (minor injury requiring one simple resource, which is wound closure). First matching category is 4."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 4 (Less urgent). Single simple resource need (laceration repair). Hemodynamically stable with controlled bleeding."
+  }
+ ]
+}

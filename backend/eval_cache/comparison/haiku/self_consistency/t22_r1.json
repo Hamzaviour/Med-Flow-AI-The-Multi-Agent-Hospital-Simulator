@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 22,
+ "repeat": 1,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 7927,
+ "wall_ms": 57631,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22788,
+ "cost_usd": 0.003724,
+ "summary": "Simulated acuity Category 5 (Non-urgent). The patient is alert with normal vital signs and pain 1/10, and presents for a routine check-up after a minor cold with no high-risk features and no resource needs identified. Category 4 was considered because a cold can count as a simple infection, but the visit is a routine review rather than treatment of an active problem. Reassess if active symptoms requiring treatment are reported. No escalation needed.",
+ "key_factors": [
+  "Normal vital signs across all measured parameters",
+  "Pain 1/10 and alert",
+  "Presenting complaint is a routine check-up after a minor cold",
+  "No high-risk features or resource needs identified"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "5": 5
+ }
+}

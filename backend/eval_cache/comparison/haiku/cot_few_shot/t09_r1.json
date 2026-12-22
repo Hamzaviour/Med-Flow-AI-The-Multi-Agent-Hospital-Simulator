@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 9,
+ "repeat": 1,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9287,
+ "wall_ms": 69137,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5156,
+ "cost_usd": 0.001033,
+ "summary": "47-year-old, alert, with right lower abdominal pain of 6/10 that has worsened over 12 hours, mild nausea, HR 99, BP 129 systolic, RR 18, SpO2 97%, and temp 38.0C. No Category 1 or 2 criteria are met. Category 3 (Urgent) is the first matching category, based on pain in the 5-7 range. The fever is below the 38.3C threshold. Assigned acuity 3. Because the pain is worsening with fever and nausea, the supervisor should be aware and the patient should be reassessed promptly if pain reaches 8 or above, vitals change, or new signs appear. This is a simulated operational triage, not a diagnosis.",
+ "key_factors": [
+  "Pain 6/10 falls in the Category 3 range (5-7) while vitals are stable",
+  "Vitals do not meet Category 1 or 2 thresholds: HR 99, SpO2 97%, SBP 129, RR 18, alert",
+  "Temp 38.0C is below the 38.3C Category 3 fever threshold",
+  "Worsening right lower abdominal pain over 12 hours with mild nausea is a clinical concern for prompt in-person assessment",
+  "No listed Category 2 high-risk features (no immunosuppression, anticoagulation, cardiac, stroke, anaphylaxis, or head injury)"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "No vital sign meets Category 1 or 2 thresholds. HR 99 (below 120). BP 129 systolic (above 90). RR 18 (below 28). SpO2 97% (above 92). Temp 38.0C is a low-grade fever, below the 38.3C Category 3 threshold. Consciousness is alert. Mild tachycardia is noted but not a red flag."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Right lower quadrant abdominal pain worsening over 12 hours with mild nausea and low-grade fever. Not immunosuppressed, not on anticoagulants, no chest pain, no stroke signs, no anaphylaxis, no head injury, no confusion. Pain 6/10 is below the Category 2 pain threshold of 8. Worsening pain trajectory is a clinical concern that warrants prompt in-person assessment, but no listed Category 2 high-risk criterion is met. This is an operational triage note, not a diagnosis."
+  },
+  {
+   "step": "(3) First matching category from top of scale",
+   "finding": "Category 1: not met. Category 2: not met. Category 3: met via pain 6/10 (within the 5-7 range) while stable. The fever criterion (>=38.3C) is not met, so it is not the basis for Category 3."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 3 (Urgent). Stable vitals with a likely need for several resources. Flagged for supervisor awareness because of worsening pain over 12 hours with fever and nausea. Reassess immediately if pain reaches 8 or above, vitals deteriorate, or new peritoneal or systemic signs appear."
+  }
+ ]
+}

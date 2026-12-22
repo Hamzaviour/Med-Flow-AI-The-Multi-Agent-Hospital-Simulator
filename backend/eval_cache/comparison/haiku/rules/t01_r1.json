@@ -1,0 +1,16 @@
+{
+ "technique": "rules",
+ "template": 1,
+ "repeat": 1,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 0.007,
+ "wall_ms": 0,
+ "steps": 1,
+ "calls": 0,
+ "tokens": 0,
+ "cost_usd": 0.0,
+ "summary": "critical vital signs or reduced consciousness"
+}

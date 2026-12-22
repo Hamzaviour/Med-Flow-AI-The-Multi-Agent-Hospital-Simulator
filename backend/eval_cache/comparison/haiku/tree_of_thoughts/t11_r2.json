@@ -1,0 +1,74 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 11,
+ "repeat": 2,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 20354,
+ "wall_ms": 265606,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 8476,
+ "cost_usd": 0.002244,
+ "summary": "Final category is 3 (Urgent). Branch 2 is selected because it correctly applies the rubric's dehydration criterion, which Branch 1 missed, and explicitly checks the Category 2 red flags, none of which are documented. Branch 3 reaches the same category but does not cite the dehydration criterion and overstates a rising HR. No escalation is needed at triage, but reassessment should include a focal neurological and cardiac screen, orthostatic checks, and repeat vitals to detect deterioration.",
+ "key_factors": [
+  "24 hours of being unable to keep fluids down meets the Category 3 dehydration criterion.",
+  "No Category 1 or 2 numeric threshold is crossed: SpO2 96%, SBP 110, HR 104, RR 17, pain 3/10, and the patient is alert.",
+  "No Category 2 trigger is documented: no stroke signs, new confusion, chest pain, anticoagulant use, or injury. Medication and history details are not provided.",
+  "Persistent vomiting with dizziness warrants a precautionary red-flag screen (focal deficits, cardiac symptoms, orthostatic check) at reassessment, and escalation to Category 2 if any are found.",
+  "Single HR of 104 with ongoing fluid loss justifies reassessment for progression to hypovolaemia; no documented trend is available."
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Vital signs: which category's numeric thresholds are crossed",
+   "acuity": 4,
+   "argument": "No Category 1 or 2 numeric threshold is crossed: SpO2 96% (threshold <92), SBP 110 (threshold <90), HR 104 (threshold >=120), RR 17 (threshold >=28), pain 3/10 (threshold >=8). Temperature 37.1C is normal, and no Category 3 fever or SpO2 92-95 criterion applies. HR 104 is mildly elevated but below every listed cut-off. The vitals alone support Category 4 (mild derangement, one simple resource), not a higher category."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "High-risk features: complaint, history, medications, mechanism of injury",
+   "acuity": 3,
+   "argument": "Persistent vomiting with dizziness needs a precautionary check for red flags such as posterior-circulation stroke or cardiac causes, but no stroke signs, new confusion, chest pain, anticoagulant use or injury are documented, so no Category 2 trigger is confirmed. Twenty-four hours without keeping fluids down matches the Category 3 dehydration criterion. Medication and history details are not provided, so this lens rests on the documented symptoms. It would escalate to Category 2 if a focal neurological deficit, confusion, or cardiac symptoms are found on assessment."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Stability and resources: how many resources the patient will need and how quickly they could deteriorate",
+   "acuity": 3,
+   "argument": "The patient is alert and haemodynamically stable at present, so Category 1 and 2 are not supported. They will likely need several resources: IV fluid rehydration, antiemetics, electrolyte and renal function labs, and possibly orthostatic assessment or imaging to clarify the dizziness. Ongoing fluid loss with a rising HR could progress to hypovolaemia over hours, so reassessment is needed. This pattern fits Category 3 (stable but likely needs several resources)."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 3,
+   "flaw": "Applies only the numeric vital-sign thresholds and ignores the documented history of being unable to keep fluids down for 24 hours. The rubric's Category 3 dehydration criterion is met by that history, so assigning Category 4 misses an applicable criterion. The branch is also wrong to call the vitals 'mild derangement' when HR is 104 and the patient is vomiting."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 8,
+   "flaw": "Correctly applies the Category 3 dehydration criterion and checks each Category 2 trigger against the documented data. Minor weaknesses: it infers dehydration from the 24-hour history without documented fluid or urine output or exam findings, and it defers the stroke and cardiac red-flag screen to later assessment rather than stating it as a required step now."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 7,
+   "flaw": "Reaches the correct category and reasons well about stability and resources, but does not cite the explicit dehydration criterion from the rubric. It also describes HR as 'rising', which is not supported: only a single HR of 104 is documented, with no trend."
+  },
+  {
+   "type": "selection",
+   "branch": 2,
+   "acuity": 3
+  }
+ ],
+ "branches": [
+  4,
+  3,
+  3
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 20,
+ "repeat": 1,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 6473,
+ "wall_ms": 85448,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4428,
+ "cost_usd": 0.000681,
+ "summary": "31-year-old with a one-day mild sore throat, normal vital signs, pain 1/10, alert, and no high-risk features. No criteria for Categories 1-3 are met. Assigned Category 4 (Less urgent) as a simple infection with mild pain needing about one simple resource. Category 5 is the borderline alternative if no resource is required. No escalation needed.",
+ "key_factors": [
+  "Normal vital signs with no red flags",
+  "Mild pain (1/10) and a likely simple infection",
+  "No immunosuppression or high-risk features",
+  "Borderline with Category 5 depending on whether any resource is needed"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None. HR 76 (normal range), SBP 115, RR 16, SpO2 100%, Temp 36.8C, all within the criteria thresholds for Categories 1-2. Pain 1/10 and consciousness alert."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "None recorded. Mild sore throat for one day, no listed immunosuppression, no airway, breathing, or neurological symptoms, no fever, and no anaphylaxis signs."
+  },
+  {
+   "step": "3. First category met from the top of the scale",
+   "finding": "Categories 1, 2, and 3 are not met (no life threat, no high-risk features, no marked derangement, no pain of 5 or more, no fever of 38.3 or more). Category 4 is met: mild pain and a possible simple infection, which needs about one simple resource (for example, a throat swab or a single assessment). Category 5 is the close alternative, but the scale reserves it for complaints needing no resources at all."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 4 (Less urgent). Borderline with Category 5 if no resource is needed. Human supervisor may reassign to 5 if the clinic will manage with no testing."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 14,
+ "repeat": 2,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 5600,
+ "wall_ms": 63001,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2782,
+ "cost_usd": 0.000507,
+ "summary": "33-year-old, 30 weeks pregnant, with light bleeding and mild abdominal cramps. Vitals are stable and she is alert, so the assigned acuity is 3 (Urgent) under the stated scheme. Because third-trimester bleeding can indicate a serious obstetric condition, I recommend a clinician review promptly and ideally obstetric/labour-and-delivery assessment, with fetal monitoring as clinically indicated. Reassess to 2 or higher if bleeding increases, pain escalates, or vitals change. This is a triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pregnant at 30 weeks with light vaginal bleeding and mild abdominal cramps, which the triage scheme places under Urgent (3) for pregnancy-related bleeding while stable",
+  "Vitals currently within normal limits: HR 86, SBP 112, RR 16, SpO2 98%, Temp 36.7C, alert",
+  "Pain 4/10, below the threshold of 8 for Emergent (2)",
+  "Third-trimester bleeding with cramping has a differential that includes serious obstetric emergencies such as placental abruption or placenta previa; this is a clinical assessment that needs an obstetric clinician, not a triage inference",
+  "Escalation is recommended because the presentation carries potential for rapid deterioration in mother and fetus, and the category should be reassessed to Emergent (2) or higher if bleeding increases, pain worsens, uterine rigidity or fetal concerns are reported, or vital signs change"
+ ],
+ "trace": []
+}

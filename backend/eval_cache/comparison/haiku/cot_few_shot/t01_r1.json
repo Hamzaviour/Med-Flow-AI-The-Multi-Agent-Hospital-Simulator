@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 1,
+ "repeat": 1,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 6620,
+ "wall_ms": 124195,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4479,
+ "cost_usd": 0.000696,
+ "summary": "Simulated triage: Acuity 1 (Resuscitation). A 49-year-old with severe difficulty breathing, unable to speak in sentences, cyanosis, SpO2 81%, and RR 41 meets multiple Category 1 criteria at the first level checked. This is an immediate threat to life and should be escalated to a human supervisor for immediate review. This is an operational triage category only and not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (<85 threshold)",
+  "RR 41 (>=35 threshold)",
+  "Severe respiratory distress: cannot speak in sentences",
+  "Cyanosis (blue lips)",
+  "HR 150 and pain 8/10 add further high-acuity signals but are not the deciding criteria"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "SpO2 81% is below the Category 1 threshold of <85. RR 41 is at or above the Category 1 threshold of >=35. HR 150 is at the upper edge of the Category 2 range (>=120) and does not exceed the Category 1 cutoff of >150. BP 100 systolic is above the Category 1 cutoff (<80) and the Category 2 cutoff (<90). Temp and pain (8/10) do not drive the category here beyond Category 2 pain criteria."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Severe difficulty breathing with inability to speak in sentences indicates severe respiratory distress, which is a Category 1 criterion. Blue lips (cyanosis) indicate critical hypoxia. Consciousness is 'voice' (responds to voice, not only to pain), so the 'responds only to pain' Category 1 criterion is not met on consciousness alone."
+  },
+  {
+   "step": "(3) Top-down criteria check",
+   "finding": "Category 1 is checked first and its criteria are met: SpO2 <85 (81%), RR >=35 (41), and severe respiratory distress with cyanosis. Categories 2 through 5 are therefore not evaluated for final assignment."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 1 (Resuscitation). Immediate threat to life from severe respiratory failure with hypoxia. Flagged for immediate human supervisor review."
+  }
+ ]
+}

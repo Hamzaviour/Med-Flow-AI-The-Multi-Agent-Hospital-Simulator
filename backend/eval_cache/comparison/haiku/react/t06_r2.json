@@ -1,0 +1,260 @@
+{
+ "technique": "react",
+ "template": 6,
+ "repeat": 2,
+ "complaint": "Headache after a fall at home",
+ "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 17140,
+ "wall_ms": 412300,
+ "steps": 5,
+ "calls": 5,
+ "tokens": 13922,
+ "cost_usd": 0.002025,
+ "summary": "78-year-old with headache after a fall and head strike this morning while on anticoagulant therapy. Vital signs and numeric red-flag thresholds are within range, but the rubric classifies head injury on anticoagulants as Emergent (category 2), so the recommended acuity is 2. Recommend prompt physician review and supervisor confirmation. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Head strike on the floor this morning in a 78-year-old",
+  "Takes an anticoagulant (rubric criterion: head injury while on anticoagulants = Emergent)",
+  "Presenting complaint: headache after a fall",
+  "Vitals stable: HR 83, SBP 140, RR 18, SpO2 97%, afebrile, alert, pain 4",
+  "No numeric red-flag thresholds crossed"
+ ],
+ "trace": [
+  {
+   "type": "thought",
+   "text": "A 78-year-old with headache after a fall needs objective data before any category. I'll start with the measured vital signs."
+  },
+  {
+   "type": "action",
+   "tool": "get_vital_signs",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "get_vital_signs",
+   "output": {
+    "heart_rate": 83,
+    "systolic_bp": 140,
+    "resp_rate": 18,
+    "spo2": 97,
+    "temperature": 36.9,
+    "pain": 4,
+    "consciousness": "alert"
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals are unremarkable: HR 83, SBP 140, RR 18, SpO2 97%, afebrile, alert, pain 4. The main risk here is a head injury in an older adult, so anticoagulant or antiplatelet use, mechanism, and any other history matter a lot. I'll read the history next."
+  },
+  {
+   "type": "action",
+   "tool": "get_history",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "get_history",
+   "output": {
+    "age": 78,
+    "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning."
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals are stable, but the history matters: a 78-year-old on anticoagulants with a head strike this morning is a high-risk head injury pattern. Vitals alone don't capture that, so I'll check the numeric red flags against the rubric thresholds before weighing the history against the categories."
+  },
+  {
+   "type": "action",
+   "tool": "check_red_flags",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "check_red_flags",
+   "output": {
+    "flags": "no vital-sign thresholds crossed"
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals and red-flag thresholds are clear, but the history (anticoagulant use plus a head strike this morning in a 78-year-old) isn't captured by numeric thresholds. Before choosing between Emergent and Urgent, I need the exact rubric criteria for category 2, since that's where a high-risk head injury on anticoagulation would most likely fall."
+  },
+  {
+   "type": "action",
+   "tool": "lookup_rubric",
+   "input": {
+    "category": 2
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "lookup_rubric",
+   "output": {
+    "criteria": "2 Emergent - high-risk situation or marked vital-sign derangement: possible cardiac chest pain (including mild pain with known heart disease), stroke signs, anaphylaxis, infection in an immunosuppressed patient, head injury while on anticoagulants, new confusion, SpO2 < 92, systolic BP < 90, heart rate >= 120, respiratory rate >= 28, pain >= 8."
+   }
+  },
+  {
+   "type": "thought",
+   "text": "The rubric lists head injury while on anticoagulants as an Emergent (category 2) criterion. This patient is 78, takes an anticoagulant, and struck their head this morning. Vitals are stable and no numeric thresholds were crossed, but the rubric's history-based criterion applies, so I'm assigning category 2 and flagging for human review."
+  },
+  {
+   "type": "action",
+   "tool": "submit_triage",
+   "input": {
+    "acuity": 2,
+    "key_factors": [
+     "Head strike on the floor this morning in a 78-year-old",
+     "Takes an anticoagulant (rubric criterion: head injury while on anticoagulants = Emergent)",
+     "Presenting complaint: headache after a fall",
+     "Vitals stable: HR 83, SBP 140, RR 18, SpO2 97%, afebrile, alert, pain 4",
+     "No numeric red-flag thresholds crossed"
+    ],
+    "escalate_to_human": true,
+    "summary": "78-year-old with headache after a fall and head strike this morning while on anticoagulant therapy. Vital signs and numeric red-flag thresholds are within range, but the rubric classifies head injury on anticoagulants as Emergent (category 2), so the recommended acuity is 2. Recommend prompt physician review and supervisor confirmation. This is an operational triage recommendation, not a diagnosis."
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "submit_triage",
+   "output": {
+    "accepted": true
+   }
+  }
+ ],
+ "tools_used": [
+  "get_vital_signs",
+  "get_history",
+  "check_red_flags",
+  "lookup_rubric",
+  "submit_triage"
+ ],
+ "raw": {
+  "acuity": 2,
+  "summary": "78-year-old with headache after a fall and head strike this morning while on anticoagulant therapy. Vital signs and numeric red-flag thresholds are within range, but the rubric classifies head injury on anticoagulants as Emergent (category 2), so the recommended acuity is 2. Recommend prompt physician review and supervisor confirmation. This is an operational triage recommendation, not a diagnosis.",
+  "key_factors": [
+   "Head strike on the floor this morning in a 78-year-old",
+   "Takes an anticoagulant (rubric criterion: head injury while on anticoagulants = Emergent)",
+   "Presenting complaint: headache after a fall",
+   "Vitals stable: HR 83, SBP 140, RR 18, SpO2 97%, afebrile, alert, pain 4",
+   "No numeric red-flag thresholds crossed"
+  ],
+  "escalate_to_human": true,
+  "latency_ms": 17140,
+  "wall_ms": 412300,
+  "input_tokens": 11783,
+  "output_tokens": 2139,
+  "cost_usd": 0.002025,
+  "calls": 5,
+  "steps": 5,
+  "trace": [
+   {
+    "type": "thought",
+    "text": "A 78-year-old with headache after a fall needs objective data before any category. I'll start with the measured vital signs."
+   },
+   {
+    "type": "action",
+    "tool": "get_vital_signs",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "get_vital_signs",
+    "output": {
+     "heart_rate": 83,
+     "systolic_bp": 140,
+     "resp_rate": 18,
+     "spo2": 97,
+     "temperature": 36.9,
+     "pain": 4,
+     "consciousness": "alert"
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals are unremarkable: HR 83, SBP 140, RR 18, SpO2 97%, afebrile, alert, pain 4. The main risk here is a head injury in an older adult, so anticoagulant or antiplatelet use, mechanism, and any other history matter a lot. I'll read the history next."
+   },
+   {
+    "type": "action",
+    "tool": "get_history",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "get_history",
+    "output": {
+     "age": 78,
+     "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning."
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals are stable, but the history matters: a 78-year-old on anticoagulants with a head strike this morning is a high-risk head injury pattern. Vitals alone don't capture that, so I'll check the numeric red flags against the rubric thresholds before weighing the history against the categories."
+   },
+   {
+    "type": "action",
+    "tool": "check_red_flags",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "check_red_flags",
+    "output": {
+     "flags": "no vital-sign thresholds crossed"
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals and red-flag thresholds are clear, but the history (anticoagulant use plus a head strike this morning in a 78-year-old) isn't captured by numeric thresholds. Before choosing between Emergent and Urgent, I need the exact rubric criteria for category 2, since that's where a high-risk head injury on anticoagulation would most likely fall."
+   },
+   {
+    "type": "action",
+    "tool": "lookup_rubric",
+    "input": {
+     "category": 2
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "lookup_rubric",
+    "output": {
+     "criteria": "2 Emergent - high-risk situation or marked vital-sign derangement: possible cardiac chest pain (including mild pain with known heart disease), stroke signs, anaphylaxis, infection in an immunosuppressed patient, head injury while on anticoagulants, new confusion, SpO2 < 92, systolic BP < 90, heart rate >= 120, respiratory rate >= 28, pain >= 8."
+    }
+   },
+   {
+    "type": "thought",
+    "text": "The rubric lists head injury while on anticoagulants as an Emergent (category 2) criterion. This patient is 78, takes an anticoagulant, and struck their head this morning. Vitals are stable and no numeric thresholds were crossed, but the rubric's history-based criterion applies, so I'm assigning category 2 and flagging for human review."
+   },
+   {
+    "type": "action",
+    "tool": "submit_triage",
+    "input": {
+     "acuity": 2,
+     "key_factors": [
+      "Head strike on the floor this morning in a 78-year-old",
+      "Takes an anticoagulant (rubric criterion: head injury while on anticoagulants = Emergent)",
+      "Presenting complaint: headache after a fall",
+      "Vitals stable: HR 83, SBP 140, RR 18, SpO2 97%, afebrile, alert, pain 4",
+      "No numeric red-flag thresholds crossed"
+     ],
+     "escalate_to_human": true,
+     "summary": "78-year-old with headache after a fall and head strike this morning while on anticoagulant therapy. Vital signs and numeric red-flag thresholds are within range, but the rubric classifies head injury on anticoagulants as Emergent (category 2), so the recommended acuity is 2. Recommend prompt physician review and supervisor confirmation. This is an operational triage recommendation, not a diagnosis."
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "submit_triage",
+    "output": {
+     "accepted": true
+    }
+   }
+  ],
+  "tools_used": [
+   "get_vital_signs",
+   "get_history",
+   "check_red_flags",
+   "lookup_rubric",
+   "submit_triage"
+  ]
+ }
+}

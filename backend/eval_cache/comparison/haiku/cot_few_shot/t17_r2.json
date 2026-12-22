@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 17,
+ "repeat": 2,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 6705,
+ "wall_ms": 81958,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4509,
+ "cost_usd": 0.000722,
+ "summary": "Patient aged 66 with ear pain and mild fever (37.9C), stable vitals (HR 82, BP 113, RR 15, SpO2 98%), pain 3/10, alert. No resuscitation, emergent, or urgent criteria are met. Assigned Acuity 4 (Less urgent) for a simple infection needing one resource. Re-triage if fever reaches 38.3C or higher, pain rises to 5 or more, or new red flags appear.",
+ "key_factors": [
+  "Simple infection pattern (ear pain with mild fever) with no red flags",
+  "Fever 37.9C is below the 38.3C Urgent threshold",
+  "Pain 3/10 and all vital signs within stable ranges",
+  "No documented immunosuppression despite age 66"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 82 (criteria 40-150 range), BP 113 systolic (above 90 and 80 thresholds), RR 15, SpO2 98% (above 95), temp 37.9C (below the 38.3 fever threshold), pain 3/10, alert. No resuscitation or emergent vital-sign thresholds are met."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Ear pain with mild fever in a 66-year-old. No documented immunosuppression, chest pain, stroke signs, anaphylaxis, new confusion, head injury on anticoagulants, or breathing symptoms. Age alone is not a listed Emergent criterion. No high-risk feature identified."
+  },
+  {
+   "step": "(3) First category whose criteria are met, scanning from the top",
+   "finding": "Category 1: not met (no unresponsiveness, no severe vital derangement). Category 2: not met (no high-risk feature, SpO2 and SBP well above thresholds, HR under 120, pain under 8). Category 3: not met (fever 37.9C is below 38.3, pain 3 is below 5, no fracture, dehydration, or breathing symptoms). Category 4: met. Simple infection (ear infection pattern) with mild pain needing one resource."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 4 (Less urgent). Expected resource: one simple intervention such as ear examination and/or a single treatment decision. Escalation to a human supervisor is not required for this case. Re-triage if fever reaches 38.3C or higher, pain rises to 5 or more, or any new confusion, breathing difficulty, or immunosuppression is identified."
+  }
+ ]
+}

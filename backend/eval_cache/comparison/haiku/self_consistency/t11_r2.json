@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 11,
+ "repeat": 2,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9704,
+ "wall_ms": 411004,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 24929,
+ "cost_usd": 0.004743,
+ "summary": "Acuity 3 (Urgent). The patient has no vital-sign red flags meeting Category 1 or 2 thresholds: HR 104 is below 120, SBP 110 is above 90, SpO2 is 96%, RR is 17, and the patient is alert. The first category whose criteria are met, scanning from the top, is Category 3, because 24 hours of vomiting with inability to keep fluids down, plus dizziness and tachycardia, indicates probable dehydration. Re-triage to Category 2 if neurological red flags appear, the patient is orthostatic or unable to stand, HR reaches 120 or more, or SBP falls below 90.",
+ "key_factors": [
+  "24 hours of persistent vomiting with inability to keep fluids down, indicating probable dehydration",
+  "Dizziness with mild tachycardia (HR 104), still below Emergent thresholds",
+  "Alert, with stable BP, SpO2, RR, and temperature",
+  "Neurological red-flag screen needed given dizziness with vomiting; a positive result would prompt upgrade to Category 2"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "3": 5
+ }
+}

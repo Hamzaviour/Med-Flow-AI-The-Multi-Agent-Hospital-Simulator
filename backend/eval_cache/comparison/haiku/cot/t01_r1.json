@@ -1,0 +1,43 @@
+{
+ "technique": "cot",
+ "template": 1,
+ "repeat": 1,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 6529,
+ "wall_ms": 25427,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3318,
+ "cost_usd": 0.000844,
+ "summary": "Simulated acuity category 1 (Resuscitation). SpO2 81% and RR 41 each meet the Resuscitation criteria directly, and the patient has severe respiratory distress with cyanosis and reduced responsiveness (responds to voice only). Category 1 is the first matching category from the top of the scale. Immediate human supervisor escalation is recommended. This is an operational triage simulation output, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (below 85% Resuscitation threshold)",
+  "RR 41 (at or above 35 Resuscitation threshold)",
+  "Severe respiratory distress, unable to speak in sentences",
+  "Cyanosis (blue lips)",
+  "Responds only to voice (reduced consciousness)",
+  "HR 150 at upper boundary of Resuscitation range",
+  "Pain 8/10 (Emergent threshold)"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "SpO2 81% is below the Resuscitation threshold of <85. RR 41 meets the Resuscitation threshold of >=35. HR 150 is at the Resuscitation boundary (criterion is >150, so not strictly met, but it is a marked tachycardia). Systolic BP 100 does not meet the <80 threshold but is above the Emergent threshold of <90 only by a narrow margin. Temp 37.0C is not a flag. Pain 8/10 meets the Emergent threshold of >=8. Consciousness 'voice' means the patient responds only to voice, which is a reduced level of responsiveness; it is not alert."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Severe difficulty breathing with inability to speak in sentences indicates severe respiratory distress. Cyanosis (blue lips) indicates hypoxemia. Combined with reduced responsiveness, this is a picture of impending respiratory failure. The pain score and cause of the complaint are not specified, so cardiac or other causes cannot be assessed from the information given."
+  },
+  {
+   "step": "3. First category met from top of scale",
+   "finding": "Category 1 (Resuscitation) is met first and is checked first. Its criteria are met by SpO2 81% (<85) and RR 41 (>=35), and by severe respiratory distress with responsiveness reduced to voice only. Categories 2 through 5 do not need to be evaluated because the top-most matching category governs."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 1 (Resuscitation). Immediate threat to life. Recommend immediate clinical assessment by a senior clinician and airway/oxygenation review. This is a simulated triage recommendation only and does not constitute a diagnosis. Escalate to a human supervisor now."
+  }
+ ]
+}

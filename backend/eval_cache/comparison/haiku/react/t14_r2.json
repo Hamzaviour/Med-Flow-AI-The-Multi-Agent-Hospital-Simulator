@@ -1,0 +1,278 @@
+{
+ "technique": "react",
+ "template": 14,
+ "repeat": 2,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 2,
+ "latency_ms": 19957,
+ "wall_ms": 468463,
+ "steps": 5,
+ "calls": 5,
+ "tokens": 14894,
+ "cost_usd": 0.002466,
+ "summary": "33-year-old at 30 weeks' gestation with light bleeding and mild abdominal cramps. Vitals are normal and stable, so the numeric Category 2 criteria are not met. Category 2 is assigned because the pregnancy with bleeding is a high-risk situation that needs urgent obstetric assessment, not because of vital-sign derangement. This is an operational triage recommendation, not a diagnosis. Escalating for human clinical review and prompt obstetric evaluation, since the case library had no comparable obstetric precedent and vitals alone would understate the risk.",
+ "key_factors": [
+  "Pregnant at 30 weeks with light vaginal bleeding (high-risk obstetric context)",
+  "Mild abdominal cramps",
+  "Vital signs within normal limits: HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10",
+  "No Category 2 numeric vital-sign thresholds met",
+  "Case library returned no obstetric match; closest match was a cardiac case and was not used as a basis"
+ ],
+ "trace": [
+  {
+   "type": "thought",
+   "text": "New patient, 33 years old, with mild abdominal cramps. Before assigning an acuity category I need the measured vital signs, so I'll start there."
+  },
+  {
+   "type": "action",
+   "tool": "get_vital_signs",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "get_vital_signs",
+   "output": {
+    "heart_rate": 86,
+    "systolic_bp": 112,
+    "resp_rate": 16,
+    "spo2": 98,
+    "temperature": 36.7,
+    "pain": 4,
+    "consciousness": "alert"
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals look stable: HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10. Abdominal cramps can hide significant causes, so I need the patient's history, medications, and context before deciding. Next I'll read the history."
+  },
+  {
+   "type": "action",
+   "tool": "get_history",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "get_history",
+   "output": {
+    "age": 33,
+    "context": "Pregnant, 30 weeks, noticed light bleeding."
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Pulling the Category 2 rubric to compare the pregnancy-with-bleeding context against the emergent criteria."
+  },
+  {
+   "type": "action",
+   "tool": "lookup_rubric",
+   "input": {
+    "category": 2
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "lookup_rubric",
+   "output": {
+    "criteria": "2 Emergent - high-risk situation or marked vital-sign derangement: possible cardiac chest pain (including mild pain with known heart disease), stroke signs, anaphylaxis, infection in an immunosuppressed patient, head injury while on anticoagulants, new confusion, SpO2 < 92, systolic BP < 90, heart rate >= 120, respiratory rate >= 28, pain >= 8."
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals are normal, but the history changes the picture. This is a 33-year-old at 30 weeks' gestation with light bleeding, and abdominal cramps in that setting can signal a serious obstetric problem such as antepartum hemorrhage or placental abruption, even with stable vitals. The Category 2 rubric doesn't name pregnancy bleeding, so I'll check similar past cases before deciding."
+  },
+  {
+   "type": "action",
+   "tool": "search_case_library",
+   "input": {
+    "query": "pregnant 30 weeks light vaginal bleeding mild abdominal cramps"
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "search_case_library",
+   "output": {
+    "similar_cases": [
+     {
+      "complaint": "Mild chest tightness",
+      "context": "Known coronary artery disease, had a stent placed last year; pain started at rest.",
+      "acuity": 2,
+      "key_factor": "chest symptoms at rest in a patient with known coronary disease"
+     }
+    ]
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals are normal (HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10), so none of the numeric Category 2 thresholds are met. The history is the deciding factor: a 33-year-old at 30 weeks' gestation with light bleeding and abdominal cramps is a high-risk obstetric presentation. Category 2 covers high-risk situations, not only vital-sign derangement. The case library gave no obstetric match, so I'm not relying on it. I'm submitting Category 2 and escalating to a human for prompt clinical review, since I'm not able to assess the obstetric risk myself."
+  },
+  {
+   "type": "action",
+   "tool": "submit_triage",
+   "input": {
+    "acuity": 2,
+    "key_factors": [
+     "Pregnant at 30 weeks with light vaginal bleeding (high-risk obstetric context)",
+     "Mild abdominal cramps",
+     "Vital signs within normal limits: HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10",
+     "No Category 2 numeric vital-sign thresholds met",
+     "Case library returned no obstetric match; closest match was a cardiac case and was not used as a basis"
+    ],
+    "escalate_to_human": true,
+    "summary": "33-year-old at 30 weeks' gestation with light bleeding and mild abdominal cramps. Vitals are normal and stable, so the numeric Category 2 criteria are not met. Category 2 is assigned because the pregnancy with bleeding is a high-risk situation that needs urgent obstetric assessment, not because of vital-sign derangement. This is an operational triage recommendation, not a diagnosis. Escalating for human clinical review and prompt obstetric evaluation, since the case library had no comparable obstetric precedent and vitals alone would understate the risk."
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "submit_triage",
+   "output": {
+    "accepted": true
+   }
+  }
+ ],
+ "tools_used": [
+  "get_vital_signs",
+  "get_history",
+  "lookup_rubric",
+  "search_case_library",
+  "submit_triage"
+ ],
+ "raw": {
+  "acuity": 2,
+  "summary": "33-year-old at 30 weeks' gestation with light bleeding and mild abdominal cramps. Vitals are normal and stable, so the numeric Category 2 criteria are not met. Category 2 is assigned because the pregnancy with bleeding is a high-risk situation that needs urgent obstetric assessment, not because of vital-sign derangement. This is an operational triage recommendation, not a diagnosis. Escalating for human clinical review and prompt obstetric evaluation, since the case library had no comparable obstetric precedent and vitals alone would understate the risk.",
+  "key_factors": [
+   "Pregnant at 30 weeks with light vaginal bleeding (high-risk obstetric context)",
+   "Mild abdominal cramps",
+   "Vital signs within normal limits: HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10",
+   "No Category 2 numeric vital-sign thresholds met",
+   "Case library returned no obstetric match; closest match was a cardiac case and was not used as a basis"
+  ],
+  "escalate_to_human": true,
+  "latency_ms": 19957,
+  "wall_ms": 468463,
+  "input_tokens": 11933,
+  "output_tokens": 2961,
+  "cost_usd": 0.002466,
+  "calls": 5,
+  "steps": 5,
+  "trace": [
+   {
+    "type": "thought",
+    "text": "New patient, 33 years old, with mild abdominal cramps. Before assigning an acuity category I need the measured vital signs, so I'll start there."
+   },
+   {
+    "type": "action",
+    "tool": "get_vital_signs",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "get_vital_signs",
+    "output": {
+     "heart_rate": 86,
+     "systolic_bp": 112,
+     "resp_rate": 16,
+     "spo2": 98,
+     "temperature": 36.7,
+     "pain": 4,
+     "consciousness": "alert"
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals look stable: HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10. Abdominal cramps can hide significant causes, so I need the patient's history, medications, and context before deciding. Next I'll read the history."
+   },
+   {
+    "type": "action",
+    "tool": "get_history",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "get_history",
+    "output": {
+     "age": 33,
+     "context": "Pregnant, 30 weeks, noticed light bleeding."
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Pulling the Category 2 rubric to compare the pregnancy-with-bleeding context against the emergent criteria."
+   },
+   {
+    "type": "action",
+    "tool": "lookup_rubric",
+    "input": {
+     "category": 2
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "lookup_rubric",
+    "output": {
+     "criteria": "2 Emergent - high-risk situation or marked vital-sign derangement: possible cardiac chest pain (including mild pain with known heart disease), stroke signs, anaphylaxis, infection in an immunosuppressed patient, head injury while on anticoagulants, new confusion, SpO2 < 92, systolic BP < 90, heart rate >= 120, respiratory rate >= 28, pain >= 8."
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals are normal, but the history changes the picture. This is a 33-year-old at 30 weeks' gestation with light bleeding, and abdominal cramps in that setting can signal a serious obstetric problem such as antepartum hemorrhage or placental abruption, even with stable vitals. The Category 2 rubric doesn't name pregnancy bleeding, so I'll check similar past cases before deciding."
+   },
+   {
+    "type": "action",
+    "tool": "search_case_library",
+    "input": {
+     "query": "pregnant 30 weeks light vaginal bleeding mild abdominal cramps"
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "search_case_library",
+    "output": {
+     "similar_cases": [
+      {
+       "complaint": "Mild chest tightness",
+       "context": "Known coronary artery disease, had a stent placed last year; pain started at rest.",
+       "acuity": 2,
+       "key_factor": "chest symptoms at rest in a patient with known coronary disease"
+      }
+     ]
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals are normal (HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10), so none of the numeric Category 2 thresholds are met. The history is the deciding factor: a 33-year-old at 30 weeks' gestation with light bleeding and abdominal cramps is a high-risk obstetric presentation. Category 2 covers high-risk situations, not only vital-sign derangement. The case library gave no obstetric match, so I'm not relying on it. I'm submitting Category 2 and escalating to a human for prompt clinical review, since I'm not able to assess the obstetric risk myself."
+   },
+   {
+    "type": "action",
+    "tool": "submit_triage",
+    "input": {
+     "acuity": 2,
+     "key_factors": [
+      "Pregnant at 30 weeks with light vaginal bleeding (high-risk obstetric context)",
+      "Mild abdominal cramps",
+      "Vital signs within normal limits: HR 86, SBP 112, RR 16, SpO2 98%, T 36.7, alert, pain 4/10",
+      "No Category 2 numeric vital-sign thresholds met",
+      "Case library returned no obstetric match; closest match was a cardiac case and was not used as a basis"
+     ],
+     "escalate_to_human": true,
+     "summary": "33-year-old at 30 weeks' gestation with light bleeding and mild abdominal cramps. Vitals are normal and stable, so the numeric Category 2 criteria are not met. Category 2 is assigned because the pregnancy with bleeding is a high-risk situation that needs urgent obstetric assessment, not because of vital-sign derangement. This is an operational triage recommendation, not a diagnosis. Escalating for human clinical review and prompt obstetric evaluation, since the case library had no comparable obstetric precedent and vitals alone would understate the risk."
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "submit_triage",
+    "output": {
+     "accepted": true
+    }
+   }
+  ],
+  "tools_used": [
+   "get_vital_signs",
+   "get_history",
+   "lookup_rubric",
+   "search_case_library",
+   "submit_triage"
+  ]
+ }
+}

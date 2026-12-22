@@ -1,0 +1,25 @@
+{
+ "technique": "few_shot",
+ "template": 17,
+ "repeat": 0,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 3166,
+ "wall_ms": 20853,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2692,
+ "cost_usd": 0.00029,
+ "summary": "Simulated acuity 4 (Less urgent). The patient is 66 with ear pain and a mild fever of 37.9C. This presentation fits a simple infection needing one resource. Pain is 3/10, the temperature is below the Category 3 threshold, and all vitals are stable with the patient alert. No escalation is needed based on the information provided. This is a simulated operational category, not a diagnosis.",
+ "key_factors": [
+  "Ear pain with a mild fever (37.9C) suggests a simple infection, which fits Category 4.",
+  "Temperature is below the 38.3C threshold for Category 3.",
+  "Pain is 3/10, below the 5-7 range for Category 3.",
+  "Vitals are within normal limits: HR 82, BP 113 systolic, RR 15, SpO2 98%.",
+  "Alert consciousness with no red-flag features documented.",
+  "Age 66 is a mild consideration but does not change the category on the information given."
+ ],
+ "trace": []
+}

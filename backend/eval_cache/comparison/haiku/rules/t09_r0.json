@@ -1,0 +1,16 @@
+{
+ "technique": "rules",
+ "template": 9,
+ "repeat": 0,
+ "complaint": "Abdominal pain in lower right side",
+ "context": "Pain worsened over 12 hours, mild nausea.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 0.021,
+ "wall_ms": 0,
+ "steps": 1,
+ "calls": 0,
+ "tokens": 0,
+ "cost_usd": 0.0,
+ "summary": "moderate pain, fever or abnormal vitals"
+}

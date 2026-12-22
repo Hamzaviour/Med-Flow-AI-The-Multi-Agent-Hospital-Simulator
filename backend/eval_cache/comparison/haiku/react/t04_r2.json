@@ -1,0 +1,266 @@
+{
+ "technique": "react",
+ "template": 4,
+ "repeat": 2,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 17016,
+ "wall_ms": 479957,
+ "steps": 5,
+ "calls": 5,
+ "tokens": 14313,
+ "cost_usd": 0.002139,
+ "summary": "62-year-old with sudden unilateral weakness and slurred speech, onset 40 minutes ago. Stroke signs are a Category 2 (Emergent) criterion in the rubric, so the patient is assigned acuity 2. Numeric vital-sign flags alone would give only Category 3 (SpO2 95), and the remaining vitals are not flagged. Recommend immediate human review and activation of the stroke pathway given the time-sensitive window. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Sudden unilateral weakness and slurred speech, onset 40 minutes ago (stroke signs, listed as a Category 2 criterion)",
+  "SpO2 95% (meets only Category 3 numeric threshold)",
+  "Other vitals within non-flagged ranges: HR 100, SBP 173, RR 19, T 37.0, pain 0, alert",
+  "Time-critical presentation: onset 40 minutes before triage"
+ ],
+ "trace": [
+  {
+   "type": "thought",
+   "text": "New 62-year-old with sudden unilateral weakness and slurred speech, which raises concern for an acute neurologic emergency. Before assigning acuity I need measured vital signs, so I'll read them first."
+  },
+  {
+   "type": "action",
+   "tool": "get_vital_signs",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "get_vital_signs",
+   "output": {
+    "heart_rate": 100,
+    "systolic_bp": 173,
+    "resp_rate": 19,
+    "spo2": 95,
+    "temperature": 37.0,
+    "pain": 0,
+    "consciousness": "alert"
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals show HR 100, SBP 173, RR 19, SpO2 95%, afebrile, pain 0, alert. The complaint of sudden unilateral weakness and slurred speech is a possible stroke, so the rubric thresholds matter. I'll check the vitals against the numeric red-flag criteria before deciding the category."
+  },
+  {
+   "type": "action",
+   "tool": "check_red_flags",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "check_red_flags",
+   "output": {
+    "flags": [
+     {
+      "category": 3,
+      "criterion": "SpO2 95 in 92-95"
+     }
+    ]
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals are stable apart from SpO2 at 95, which only maps to category 3. The complaint of sudden unilateral weakness and slurred speech is a possible acute stroke, and the numeric red-flag check does not account for that. I need the patient's history, medications, and context before I can judge whether the presentation meets the Category 2 criteria, so I'll read the history next."
+  },
+  {
+   "type": "action",
+   "tool": "get_history",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "get_history",
+   "output": {
+    "age": 62,
+    "context": "Symptoms began 40 minutes ago."
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Vitals are stable apart from SpO2 95, which only flags category 3. History is minimal, but the complaint of sudden unilateral weakness and slurred speech with onset 40 minutes ago is a time-critical possible stroke that the numeric check cannot assess. I need the category 2 criteria to judge whether this presentation qualifies for emergent triage, so I'll look up the rubric for category 2."
+  },
+  {
+   "type": "action",
+   "tool": "lookup_rubric",
+   "input": {
+    "category": 2
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "lookup_rubric",
+   "output": {
+    "criteria": "2 Emergent - high-risk situation or marked vital-sign derangement: possible cardiac chest pain (including mild pain with known heart disease), stroke signs, anaphylaxis, infection in an immunosuppressed patient, head injury while on anticoagulants, new confusion, SpO2 < 92, systolic BP < 90, heart rate >= 120, respiratory rate >= 28, pain >= 8."
+   }
+  },
+  {
+   "type": "thought",
+   "text": "The Category 2 rubric explicitly lists stroke signs as a high-risk situation. This patient has sudden unilateral weakness and slurred speech with onset 40 minutes ago, which meets that criterion. Vitals show SpO2 95 (category 3 only) and no other numeric red flags, but the stroke criterion alone places this patient in category 2. I'll submit acuity 2 and escalate for time-critical stroke pathway review."
+  },
+  {
+   "type": "action",
+   "tool": "submit_triage",
+   "input": {
+    "acuity": 2,
+    "key_factors": [
+     "Sudden unilateral weakness and slurred speech, onset 40 minutes ago (stroke signs, listed as a Category 2 criterion)",
+     "SpO2 95% (meets only Category 3 numeric threshold)",
+     "Other vitals within non-flagged ranges: HR 100, SBP 173, RR 19, T 37.0, pain 0, alert",
+     "Time-critical presentation: onset 40 minutes before triage"
+    ],
+    "escalate_to_human": true,
+    "summary": "62-year-old with sudden unilateral weakness and slurred speech, onset 40 minutes ago. Stroke signs are a Category 2 (Emergent) criterion in the rubric, so the patient is assigned acuity 2. Numeric vital-sign flags alone would give only Category 3 (SpO2 95), and the remaining vitals are not flagged. Recommend immediate human review and activation of the stroke pathway given the time-sensitive window. This is an operational triage recommendation, not a diagnosis."
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "submit_triage",
+   "output": {
+    "accepted": true
+   }
+  }
+ ],
+ "tools_used": [
+  "get_vital_signs",
+  "check_red_flags",
+  "get_history",
+  "lookup_rubric",
+  "submit_triage"
+ ],
+ "raw": {
+  "acuity": 2,
+  "summary": "62-year-old with sudden unilateral weakness and slurred speech, onset 40 minutes ago. Stroke signs are a Category 2 (Emergent) criterion in the rubric, so the patient is assigned acuity 2. Numeric vital-sign flags alone would give only Category 3 (SpO2 95), and the remaining vitals are not flagged. Recommend immediate human review and activation of the stroke pathway given the time-sensitive window. This is an operational triage recommendation, not a diagnosis.",
+  "key_factors": [
+   "Sudden unilateral weakness and slurred speech, onset 40 minutes ago (stroke signs, listed as a Category 2 criterion)",
+   "SpO2 95% (meets only Category 3 numeric threshold)",
+   "Other vitals within non-flagged ranges: HR 100, SBP 173, RR 19, T 37.0, pain 0, alert",
+   "Time-critical presentation: onset 40 minutes before triage"
+  ],
+  "escalate_to_human": true,
+  "latency_ms": 17016,
+  "wall_ms": 479957,
+  "input_tokens": 12049,
+  "output_tokens": 2264,
+  "cost_usd": 0.002139,
+  "calls": 5,
+  "steps": 5,
+  "trace": [
+   {
+    "type": "thought",
+    "text": "New 62-year-old with sudden unilateral weakness and slurred speech, which raises concern for an acute neurologic emergency. Before assigning acuity I need measured vital signs, so I'll read them first."
+   },
+   {
+    "type": "action",
+    "tool": "get_vital_signs",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "get_vital_signs",
+    "output": {
+     "heart_rate": 100,
+     "systolic_bp": 173,
+     "resp_rate": 19,
+     "spo2": 95,
+     "temperature": 37.0,
+     "pain": 0,
+     "consciousness": "alert"
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals show HR 100, SBP 173, RR 19, SpO2 95%, afebrile, pain 0, alert. The complaint of sudden unilateral weakness and slurred speech is a possible stroke, so the rubric thresholds matter. I'll check the vitals against the numeric red-flag criteria before deciding the category."
+   },
+   {
+    "type": "action",
+    "tool": "check_red_flags",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "check_red_flags",
+    "output": {
+     "flags": [
+      {
+       "category": 3,
+       "criterion": "SpO2 95 in 92-95"
+      }
+     ]
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals are stable apart from SpO2 at 95, which only maps to category 3. The complaint of sudden unilateral weakness and slurred speech is a possible acute stroke, and the numeric red-flag check does not account for that. I need the patient's history, medications, and context before I can judge whether the presentation meets the Category 2 criteria, so I'll read the history next."
+   },
+   {
+    "type": "action",
+    "tool": "get_history",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "get_history",
+    "output": {
+     "age": 62,
+     "context": "Symptoms began 40 minutes ago."
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Vitals are stable apart from SpO2 95, which only flags category 3. History is minimal, but the complaint of sudden unilateral weakness and slurred speech with onset 40 minutes ago is a time-critical possible stroke that the numeric check cannot assess. I need the category 2 criteria to judge whether this presentation qualifies for emergent triage, so I'll look up the rubric for category 2."
+   },
+   {
+    "type": "action",
+    "tool": "lookup_rubric",
+    "input": {
+     "category": 2
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "lookup_rubric",
+    "output": {
+     "criteria": "2 Emergent - high-risk situation or marked vital-sign derangement: possible cardiac chest pain (including mild pain with known heart disease), stroke signs, anaphylaxis, infection in an immunosuppressed patient, head injury while on anticoagulants, new confusion, SpO2 < 92, systolic BP < 90, heart rate >= 120, respiratory rate >= 28, pain >= 8."
+    }
+   },
+   {
+    "type": "thought",
+    "text": "The Category 2 rubric explicitly lists stroke signs as a high-risk situation. This patient has sudden unilateral weakness and slurred speech with onset 40 minutes ago, which meets that criterion. Vitals show SpO2 95 (category 3 only) and no other numeric red flags, but the stroke criterion alone places this patient in category 2. I'll submit acuity 2 and escalate for time-critical stroke pathway review."
+   },
+   {
+    "type": "action",
+    "tool": "submit_triage",
+    "input": {
+     "acuity": 2,
+     "key_factors": [
+      "Sudden unilateral weakness and slurred speech, onset 40 minutes ago (stroke signs, listed as a Category 2 criterion)",
+      "SpO2 95% (meets only Category 3 numeric threshold)",
+      "Other vitals within non-flagged ranges: HR 100, SBP 173, RR 19, T 37.0, pain 0, alert",
+      "Time-critical presentation: onset 40 minutes before triage"
+     ],
+     "escalate_to_human": true,
+     "summary": "62-year-old with sudden unilateral weakness and slurred speech, onset 40 minutes ago. Stroke signs are a Category 2 (Emergent) criterion in the rubric, so the patient is assigned acuity 2. Numeric vital-sign flags alone would give only Category 3 (SpO2 95), and the remaining vitals are not flagged. Recommend immediate human review and activation of the stroke pathway given the time-sensitive window. This is an operational triage recommendation, not a diagnosis."
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "submit_triage",
+    "output": {
+     "accepted": true
+    }
+   }
+  ],
+  "tools_used": [
+   "get_vital_signs",
+   "check_red_flags",
+   "get_history",
+   "lookup_rubric",
+   "submit_triage"
+  ]
+ }
+}

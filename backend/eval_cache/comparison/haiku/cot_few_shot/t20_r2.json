@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 20,
+ "repeat": 2,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 10313,
+ "wall_ms": 102086,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5292,
+ "cost_usd": 0.001113,
+ "summary": "Patient aged 31 with a mild sore throat for one day. Vitals are normal and the patient is alert, with pain 1/10 and no high-risk features. No Category 1, 2, or 3 criteria are met. Category 4 is the first matching category because the criteria explicitly include mild pain and simple infection. Assigned acuity 4 (Less urgent). Category 5 is the alternative if no resources are needed. No escalation required. This is an operational triage recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Stable vital signs with no red flags (HR 76, SBP 115, RR 16, SpO2 100%, afebrile, alert)",
+  "Mild pain 1/10 and a possible simple infection (sore throat for one day) match Category 4 criteria",
+  "No Category 2 or 3 features: no chest pain, breathing symptoms, high fever, or high pain",
+  "Category 5 is the alternative if no resource is needed; supervisor may confirm"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None. HR 76 (normal range), SBP 115, RR 16, SpO2 100%, Temp 36.8C (no fever). No Category 1 thresholds met (SpO2 < 85, SBP < 80, HR < 40 or > 150, RR <= 8 or >= 35). No Category 2 thresholds met (SpO2 < 92, SBP < 90, HR >= 120, RR >= 28, pain >= 8)."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "None identified. Mild sore throat for one day, pain 1/10, alert, no breathing difficulty, drooling, stridor, or airway symptoms recorded, no immunosuppression or anticoagulation recorded, no chest pain or stroke signs. Category 3 features absent: pain is not 5-7, temperature is below 38.3, and no fracture, dehydration, or breathing symptoms are described."
+  },
+  {
+   "step": "3. First category criteria met from the top of the scale",
+   "finding": "Categories 1, 2, and 3 are not met. Category 4 is the first met: its criteria include 'mild pain' and 'simple infection' (one simple resource). Pain 1/10 fits 'mild pain', and a sore throat is a plausible simple infection. Category 5 would require a minor complaint with no resources needed, which is less literal here because the complaint carries mild pain and may need a simple test or treatment. Final assignment depends on whether any resource is needed."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 4 (Less urgent). Stable vitals and no high-risk features. If the supervisor determines that no resources are needed (advice only), Category 5 would be the alternative. No escalation needed."
+  }
+ ]
+}

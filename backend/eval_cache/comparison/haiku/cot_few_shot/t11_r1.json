@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 11,
+ "repeat": 1,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 7674,
+ "wall_ms": 14022,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4732,
+ "cost_usd": 0.0012,
+ "summary": "Patient aged 39 with persistent vomiting, dizziness, and 24 hours of inability to keep fluids down. Vital signs are alert, HR 104, BP 110 systolic, RR 17, SpO2 96%, afebrile, pain 3/10, with no category 1 or 2 threshold breached. Dehydration meets the category 3 criterion, and no higher category criteria are met. Recommended acuity is 3 (Urgent). No escalation is needed on current data, but the patient should be reassessed promptly if heart rate rises to 120 or above, systolic BP falls below 90, mental status changes, or SpO2 drops below 92%. This is a simulated operational recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Persistent vomiting with inability to keep fluids down for 24 hours (dehydration, category 3 criterion)",
+  "Heart rate 104: tachycardic but below the category 2 threshold of 120",
+  "Alert, SpO2 96%, systolic BP 110, RR 17, afebrile: no category 1 or 2 vital-sign triggers",
+  "Dizziness reported; not a listed category 2 trigger on its own, but warrants reassessment if it worsens"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "HR 104 (below the category 2 threshold of 120 and the category 1 threshold of 150). BP 110 systolic (above the category 2 threshold of 90 and the category 1 threshold of 80). RR 17 (normal range). SpO2 96% (above the category 2 threshold of 92). Temp 37.1C (afebrile). Pain 3/10. Alert. No vital-sign criterion from category 1 or 2 is met. Tachycardia is present but mild relative to the thresholds."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Persistent vomiting with dizziness for an unspecified duration, and inability to keep fluids down for 24 hours. This is consistent with the category 3 criterion of dehydration. Dizziness is not listed as a category 2 trigger, and no new confusion, stroke signs, chest pain, anaphylaxis, or immunosuppression is reported. The tachycardia with 24 hours of no oral intake is a reason to reassess for worsening volume status, but it does not by itself meet an emergent criterion."
+  },
+  {
+   "step": "(3) First category whose criteria are met, scanning from the top",
+   "finding": "Category 1: not met (no unresponsiveness, no severe respiratory distress, no threshold vital sign breached). Category 2: not met (no threshold vital sign breached, no high-risk diagnosis or feature listed). Category 3: met (dehydration, from inability to keep fluids down for 24 hours with persistent vomiting)."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 3 (Urgent): stable, alert, with vital signs within emergent thresholds, but likely needs several resources (for example IV fluids, antiemetics, and assessment of volume status and orthostatic symptoms)."
+  }
+ ]
+}

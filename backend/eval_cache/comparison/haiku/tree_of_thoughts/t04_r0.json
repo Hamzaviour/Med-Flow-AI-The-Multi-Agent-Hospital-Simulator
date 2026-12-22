@@ -1,0 +1,75 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 4,
+ "repeat": 0,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 17252,
+ "wall_ms": 186769,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 7885,
+ "cost_usd": 0.001955,
+ "summary": "Selected Branch 2 and assigned acuity 2 (Emergent). Sudden one-sided weakness with slurred speech meets the category 2 stroke-signs criterion, and the 40-minute onset makes it time-sensitive. The patient is alert with SpO2 95%, SBP 173 and RR 19, so no category 1 resuscitation threshold is met. Branch 1 misses the non-vital stroke criterion and is therefore wrong to place the case at category 4. Branch 3 reaches the right category but leans on speculative deterioration rather than the explicit criterion. Escalation to a human supervisor is recommended because of the time-critical neurological presentation and the unknown anticoagulant status. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Sudden one-sided weakness and slurred speech match the category 2 'stroke signs' criterion",
+  "Onset 40 minutes ago, so the case is time-sensitive",
+  "Alert, SpO2 95%, SBP 173, RR 19: no category 1 resuscitation threshold is met",
+  "No category 1 or 2 vital-sign threshold is crossed; the category 2 basis is the neurological complaint, not the vitals",
+  "Anticoagulant and bleeding-risk status is unknown and should be confirmed",
+  "Triage category only; this is not a diagnosis, and stroke pathway activation is a clinical decision"
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Branch 1: Vital signs. Which category's numeric thresholds are crossed?",
+   "acuity": 4,
+   "argument": "No numeric threshold is crossed for categories 1 to 3. HR 100 is below the 120 cutoff for category 2. SystolicBP 173 is not below 90 or 80. SpO2 95% is above 92. RR 19 is below 28. Temp 37.0 is below 38.3. Pain is 0 and the patient is alert. Vitals alone therefore support category 4 at most, mainly for the mild tachycardia and hypertension, and they give no reassurance about the neurological picture. This lens cannot see the deficit."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "Branch 2: High-risk features. Complaint, history, medications, mechanism.",
+   "acuity": 2,
+   "argument": "Sudden one-sided weakness with slurred speech matches the category 2 definition of stroke signs. Onset was 40 minutes ago, so the case is time-sensitive. The category 2 list also includes new confusion and possible cardiac causes, which this complaint does not establish. History and medications were not provided, so anticoagulant or other bleeding-risk status is unknown and should be confirmed. The high-risk complaint alone supports category 2 regardless of normal vitals."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Branch 3: Stability and resources. How many resources are needed and how fast could the patient deteriorate?",
+   "acuity": 2,
+   "argument": "The patient is currently stable, which on its own would point toward category 3. Resource needs are high, though: emergency imaging, possible vascular imaging, labs, neurology or stroke-team review, and possibly time-critical treatment decisions. Deterioration is plausible in the short term, since neurological deficits can progress, and that risk is what raises the case to category 2. Airway or consciousness changes would move it to category 1. Current stability does not justify a lower category, given the time window."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 2,
+   "flaw": "Applies only the numeric vital-sign thresholds and so misses the non-vital category 2 criterion for stroke signs, which the complaint clearly meets. Concluding 'category 4 at most' and treating the vitals as reassurance is a material error for a time-sensitive neurological presentation. The branch's own note that it 'cannot see the deficit' confirms it is the wrong lens to decide the category."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 9,
+   "flaw": "Minor: it names stroke signs correctly and flags the unknown anticoagulant status, but it does not explicitly confirm that the resuscitation criteria were checked and not met (alert, SpO2 95%, SBP 173). It also does not state that the 40-minute onset is inside the window that makes the case time-critical. Neither omission changes the category."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 7,
+   "flaw": "Reaches the correct category, but partly rests on speculative deterioration risk ('plausible in the short term') rather than the rubric's explicit stroke-sign criterion. Its 'stability and resources' lens is therefore a supporting argument, not the criterion that decides the category. It also does not check the resuscitation thresholds explicitly."
+  },
+  {
+   "type": "selection",
+   "branch": 2,
+   "acuity": 2
+  }
+ ],
+ "branches": [
+  4,
+  2,
+  2
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "technique": "zero_shot",
+ "template": 1,
+ "repeat": 0,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 4488,
+ "wall_ms": 22688,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2497,
+ "cost_usd": 0.000508,
+ "summary": "Simulated acuity 1 (Resuscitation). The patient has an immediate threat to life: SpO2 81% (<85%), RR 41 (>=35), cyanosis, inability to speak in sentences, and reduced consciousness (responds to voice only). HR 150 and pain 8/10 would each independently be Emergent, and SBP 100 is currently above the hypotension threshold but should be watched closely. This case needs immediate clinical attention and should be escalated to a human supervisor now. This is an operational triage category, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81%, below the Resuscitation threshold of <85%",
+  "RR 41, at or above the Resuscitation threshold of >=35",
+  "Cyanosis (blue lips) and inability to speak in sentences indicate severe respiratory distress",
+  "Responds only to voice, with reduced consciousness, which is a concern for airway and breathing compromise",
+  "HR 150 is at the upper edge of the Emergent range and close to the Resuscitation threshold (>150); SBP 100 is not yet hypotensive but needs monitoring",
+  "Pain 8/10 is in the Emergent range and adds to the overall burden"
+ ],
+ "trace": []
+}

@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 20,
+ "repeat": 0,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 8877,
+ "wall_ms": 326988,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23026,
+ "cost_usd": 0.00385,
+ "summary": "31-year-old with a one-day mild sore throat, pain 1/10, and normal vital signs (HR 76, SBP 115, RR 16, SpO2 100%, T 36.8C), alert. No red flags on vitals or in the complaint. Categories 1-3 are not met. Category 5 (non-urgent, minor complaint) is assigned. Recheck to Category 4 if a simple resource such as a throat swab is needed. Airway red flags (stridor, drooling, trouble swallowing saliva) were not documented and are worth a quick confirmation. This is an operational triage suggestion for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Stable vitals: HR 76, SBP 115, RR 16, SpO2 100%, afebrile at 36.8C",
+  "Mild sore throat, pain 1/10, alert, no documented airway or high-risk features",
+  "Minor complaint with no resource need stated; would move to 4 if a simple test or treatment is needed"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  }
+ ],
+ "agreement": 0.6,
+ "votes": {
+  "5": 3,
+  "4": 2
+ }
+}

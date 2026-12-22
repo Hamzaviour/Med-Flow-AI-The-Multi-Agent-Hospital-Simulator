@@ -1,0 +1,40 @@
+{
+ "technique": "cot",
+ "template": 14,
+ "repeat": 0,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 2,
+ "latency_ms": 9140,
+ "wall_ms": 86703,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3864,
+ "cost_usd": 0.000959,
+ "summary": "33-year-old at 30 weeks gestation with light bleeding and mild abdominal cramps. Vitals are normal and the patient is alert, so no Resuscitation-level criteria are met. Third-trimester bleeding with abdominal pain is a high-risk obstetric situation that could indicate abruption or preterm labor, so the case is assigned Acuity 2 (Emergent) rather than 3, despite current stability. Recommend immediate obstetric assessment with fetal monitoring and close re-triage if vitals, bleeding, or pain worsen. This is an operational triage suggestion for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "30 weeks pregnant with light vaginal bleeding",
+  "Abdominal cramping in third trimester (possible abruption or preterm labor, cannot be excluded at triage)",
+  "Vital signs within normal limits; alert; pain 4/10",
+  "Stable now, but bleeding with pain at this gestation warrants urgent obstetric review"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 86 (not <40 or >150, not >=120), SBP 112 (not <80 or <90), RR 16 (not <=8 or >=28/35), SpO2 98% (not <92 or <85), Temp 36.7C, alert. No Resuscitation or Emergent vital-sign thresholds met."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Yes. 30-week pregnancy with light vaginal bleeding plus abdominal cramping. In the third trimester this combination can signal placental abruption or preterm labor, which can deteriorate quickly and threaten both mother and fetus. Pain 4/10 is below the pain >=8 threshold. The patient is currently stable."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 1: not met (no life-threatening vitals, patient alert). Category 2: met under the 'high-risk situation' criterion. Third-trimester bleeding with abdominal cramping is a high-risk obstetric presentation. Category 3 also lists 'pregnancy-related bleeding while stable', which fits the current stability, but the abdominal pain combined with bleeding at 30 weeks moves the case up to Emergent because the cause cannot be excluded at triage."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 2 (Emergent). Immediate obstetric assessment with fetal monitoring is recommended. Re-triage upward if vitals change, bleeding increases, pain escalates, or signs of fetal compromise appear. If a clinician confirms a stable, non-high-risk cause, the case could be downgraded to 3. Escalate to a human supervisor for review."
+  }
+ ]
+}

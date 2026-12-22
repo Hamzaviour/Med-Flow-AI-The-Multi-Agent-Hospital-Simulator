@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 16,
+ "repeat": 0,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 6085,
+ "wall_ms": 279634,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 21622,
+ "cost_usd": 0.003102,
+ "summary": "The patient is a 40-year-old with a small hand cut that needs closing. Bleeding is controlled, vital signs are normal, and the patient is alert with pain 2/10. No red flags or high-risk features are present, and the case needs only one simple resource. Assigned Category 4 (Less urgent). This is a simulated triage recommendation for supervisor review, not a diagnosis.",
+ "key_factors": [
+  "Minor laceration to the hand",
+  "Bleeding controlled with pressure",
+  "Normal vital signs with pain 2/10",
+  "Needs one simple resource (wound closure)"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "4": 5
+ }
+}

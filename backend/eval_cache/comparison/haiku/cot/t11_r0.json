@@ -1,0 +1,40 @@
+{
+ "technique": "cot",
+ "template": 11,
+ "repeat": 0,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 7420,
+ "wall_ms": 56647,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3522,
+ "cost_usd": 0.000789,
+ "summary": "Patient is a 39-year-old, alert, with HR 104, SBP 110, RR 17, SpO2 96%, afebrile, and pain 3/10. No vital-sign thresholds for Category 1 or 2 are met. The complaint of persistent vomiting with 24 hours of inability to keep fluids down and dizziness indicates probable dehydration, which is an explicit Category 3 criterion, and it is the first category met from the top of the scale. Final category: 3 (Urgent). Re-triage to Category 2 if stroke signs, new confusion, hypotension, or worsening tachycardia appear, since dizziness with vomiting should be screened for neurological causes.",
+ "key_factors": [
+  "24 hours of persistent vomiting with inability to keep fluids down, indicating probable dehydration (explicit Category 3 criterion)",
+  "Dizziness with vomiting, which warrants screening for neurological signs",
+  "Mild tachycardia (HR 104) with normal BP, SpO2, RR, and temperature",
+  "No Category 1 or 2 vital-sign thresholds met; patient alert and pain 3/10"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 104 is below 120 and 150. Systolic BP 110 is above 90 and 80. SpO2 96% is above 92%. RR 17 is within range. Temp 37.1C is afebrile. Pain 3/10. Alert. HR 104 is mildly elevated and may reflect volume depletion, but it does not meet a threshold."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Persistent vomiting with inability to keep fluids down for 24 hours, plus dizziness. These point to probable dehydration and possible volume depletion. Dizziness with vomiting is not a Category 2 criterion by itself, but no stroke signs, new confusion, chest pain, or head injury on anticoagulants are documented. Those were not reported, so they cannot be ruled out from this record."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 1: not met. Category 2: no criterion met on the documented data. Category 3: met, because dehydration is explicitly listed and the patient has 24 hours of intake failure with dizziness and mild tachycardia."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 3 (Urgent): stable, alert, with vital signs in range, but likely needs several resources such as IV fluids, labs, and antiemetics."
+  }
+ ]
+}

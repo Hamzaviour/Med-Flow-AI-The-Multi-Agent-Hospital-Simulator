@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 20,
+ "repeat": 0,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 4154,
+ "wall_ms": 33863,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2532,
+ "cost_usd": 0.000532,
+ "summary": "31-year-old with a one-day mild sore throat, pain 1/10, and normal vital signs (HR 76, SBP 115, RR 16, SpO2 100%, T 36.8C), alert. No red-flag features. Assigned simulated acuity 4 (Less urgent) for a simple infection needing one resource. Low risk; no escalation needed.",
+ "key_factors": [
+  "Mild sore throat for one day, pain 1/10, consistent with a simple infection or minor complaint",
+  "Vitals within normal limits: HR 76, SBP 115, RR 16, SpO2 100%, afebrile at 36.8C",
+  "Alert consciousness, no documented red-flag features",
+  "Likely needs one simple resource (e.g., point-of-care strep test or basic exam), so Less urgent rather than Non-urgent",
+  "Could be re-scored as 5 if no testing is required and the complaint is handled as a routine minor complaint"
+ ],
+ "trace": []
+}

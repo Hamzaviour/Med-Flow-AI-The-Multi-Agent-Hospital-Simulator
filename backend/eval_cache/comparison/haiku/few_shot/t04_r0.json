@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 4,
+ "repeat": 0,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 3416,
+ "wall_ms": 44588,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2791,
+ "cost_usd": 0.000326,
+ "summary": "62-year-old with sudden one-sided weakness and slurred speech starting 40 minutes ago. These are stroke signs, so the simulated acuity is 2 (Emergent). Vitals show marked hypertension (SBP 173) but no immediate life threat: patient is alert, SpO2 95%, HR 100, RR 19. Recommend immediate clinical review and stroke pathway activation per local protocol. Escalating to a human supervisor because the time-critical stroke signs need prompt clinical attention; this triage is a simulated operational category, not a diagnosis.",
+ "key_factors": [
+  "Sudden unilateral weakness and slurred speech are stroke signs, which meet the Emergent (2) criteria.",
+  "Symptom onset about 40 minutes ago, so this is within a time-sensitive window for stroke assessment.",
+  "Systolic BP 173 is markedly elevated but not in the resuscitation range (<80).",
+  "Vitals otherwise stable: HR 100, RR 19, SpO2 95%, afebrile, alert, no pain.",
+  "Not Resuscitation (1): consciousness is alert, SpO2 is above 85, and no other life-threatening vital-sign derangement is recorded."
+ ],
+ "trace": []
+}

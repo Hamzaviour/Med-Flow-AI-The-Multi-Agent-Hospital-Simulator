@@ -1,0 +1,23 @@
+[
+ {
+  "technique": "reflection",
+  "metrics": {
+   "base_technique": "few_shot",
+   "train_errors": 2,
+   "lessons": [
+    "Separate level 4 from level 5 by resource need: level 4 requires one simple resource (for example, a single test, prescription, or procedure). If a stable complaint needs only reassurance or self-care advice, it is level 5.",
+    "Mild, self-limited complaints with no red flags (for example, a sore throat of about one day, or a stable rash with no systemic symptoms) should default to level 5 unless a specific criterion for a higher level is present.",
+    "Before assigning a level, check each red-flag criterion explicitly (vital signs, pain score, systemic symptoms, immunosuppression, anticoagulation, cardiac history). If none apply, do not raise the level based on the complaint alone.",
+    "When context fields are empty, do not assume a higher-acuity explanation. Note the missing information and, if it could change the level, flag the case for human review rather than defaulting upward.",
+    "Review batches for systematic over-triage of mild complaints. Repeated one-level overestimates in the same low-acuity category should prompt a calibration check against the level 4 and 5 definitions."
+   ],
+   "accuracy_before": 1.0,
+   "accuracy_after": 1.0,
+   "undertriage_before": 0.0,
+   "undertriage_after": 0.0,
+   "reflection_improvement": 0.0,
+   "avg_latency_ms": 4951,
+   "avg_tokens": 3381
+  }
+ }
+]

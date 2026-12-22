@@ -1,0 +1,75 @@
+{
+ "technique": "tree_of_thoughts",
+ "template": 11,
+ "repeat": 1,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 19810,
+ "wall_ms": 172418,
+ "steps": 7,
+ "calls": 2,
+ "tokens": 8595,
+ "cost_usd": 0.002429,
+ "summary": "Assigned Category 3 (Urgent). The patient is alert and haemodynamically stable on the documented values, with no Category 2 trigger present. The clinical picture of persistent vomiting and 24 hours without oral intake meets the rubric's Category 3 dehydration criterion. Branch 2 was selected (score 8) because it applies the rubric top-down and cites the criterion directly. Branch 1 (score 3) under-triaged to Category 4 by ignoring dehydration. Branch 3 (score 7) reached the right category but relied on resource counting and an unsupported 'rising heart rate' claim. Recommend a neuro screen for central signs, medication and anticoagulant history, and pregnancy status. Upgrade to Category 2 if any neuro sign, new confusion, worsening HR or BP, or pregnancy-related concern is found. Escalation to a human supervisor is not required at this stage; this is a simulated routing decision, not a diagnosis.",
+ "key_factors": [
+  "Persistent vomiting with inability to keep fluids down for 24 hours meets the Category 3 dehydration criterion",
+  "No Category 2 trigger documented: HR 104 (below 120), SBP 110 (above 90), RR 17, SpO2 96%, afebrile, alert, pain 3/10",
+  "No documented stroke signs, new confusion, anticoagulant use, head injury, chest pain, or anaphylaxis",
+  "Dizziness with vomiting could reflect a central cause; neuro screen is needed to confirm none is present",
+  "Medication history, anticoagulant use, and pregnancy status are not provided and could change the category",
+  "Branch 1 ignored the dehydration criterion and under-triaged to Category 4"
+ ],
+ "trace": [
+  {
+   "type": "branch",
+   "branch": 1,
+   "perspective": "Branch 1: vital signs (numeric thresholds)",
+   "acuity": 4,
+   "argument": "No vital sign crosses a Category 1 or 2 threshold. HR 104 is below 120 and 150, SBP 110 is above 90 and 80, RR 17 is below 28, SpO2 96% is above 92, and temperature is 37.1C, which is not febrile. Pain 3/10 is below 5 and the patient is alert. No Category 3 numeric trigger is met either (no SpO2 92-95, no fever, pain under 5). The vitals alone therefore support a low category, with Category 4 as the lowest level consistent with the mild tachycardia and the need for at least one simple resource. Category 5 is not supported because the complaint is not routine."
+  },
+  {
+   "type": "branch",
+   "branch": 2,
+   "perspective": "Branch 2: high-risk features (complaint, history, medications, mechanism)",
+   "acuity": 3,
+   "argument": "The complaint of persistent vomiting with dizziness and 24 hours of being unable to keep fluids down is a dehydration picture, which is a Category 3 criterion. No documented Category 2 high-risk feature is present: no stated stroke signs, no new confusion, no documented anticoagulant use, no head injury, no chest pain, and no anaphylaxis. Dizziness with vomiting can occasionally reflect a central cause, so neuro signs (facial droop, limb weakness, speech change, gait ataxia, diplopia, severe headache) should be checked. Medication history, anticoagulant use, and pregnancy status are not provided and could change the category. If any neuro sign or pregnancy-related concern is found, escalate to Category 2."
+  },
+  {
+   "type": "branch",
+   "branch": 3,
+   "perspective": "Branch 3: stability and resources (resources needed, deterioration risk)",
+   "acuity": 3,
+   "argument": "The patient is currently stable but will likely need several resources: IV fluid rehydration, antiemetic medication, electrolyte and renal function labs, and possibly a neurological or vestibular assessment and imaging if central causes are not excluded. That is more than the single simple resource of Category 4. Deterioration risk is real: 24 hours without oral intake can progress to significant hypovolemia, electrolyte disturbance, and orthostatic collapse, and the rising heart rate and dizziness are early signs. Current stability and a normal temperature keep this from Category 2, so Category 3 is supported, with a low threshold for reassessment if HR or BP trends worse."
+  },
+  {
+   "type": "evaluation",
+   "branch": 1,
+   "score": 3,
+   "flaw": "Applies only the numeric vital-sign thresholds and ignores the rubric's Category 3 criterion for dehydration. The complaint of persistent vomiting with 24 hours of being unable to keep fluids down meets that criterion, so the branch's Category 4 is too low. It also treats Category 4 as the floor because of the mild tachycardia, which the rubric does not support."
+  },
+  {
+   "type": "evaluation",
+   "branch": 2,
+   "score": 8,
+   "flaw": "Correctly applies top-down logic: it confirms no Category 2 high-risk feature is documented and assigns Category 3 from the dehydration criterion. Minor weakness: it calls this a 'dehydration picture' without objective hydration markers (orthostatics, urine output, mucous membranes), and it does not say explicitly that the missing data (medications, anticoagulants, pregnancy status, neuro exam) are unverified rather than negative."
+  },
+  {
+   "type": "evaluation",
+   "branch": 3,
+   "score": 7,
+   "flaw": "Reaches the correct Category 3 but justifies it by counting anticipated resources rather than by the rubric's named criteria, and never explicitly invokes the dehydration criterion. It also describes the heart rate as 'rising', but the data contain a single HR of 104 with no trend, so that deterioration claim is unsupported."
+  },
+  {
+   "type": "selection",
+   "branch": 2,
+   "acuity": 3
+  }
+ ],
+ "branches": [
+  4,
+  3,
+  3
+ ]
+}

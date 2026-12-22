@@ -1,0 +1,42 @@
+{
+ "technique": "cot",
+ "template": 13,
+ "repeat": 0,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 7951,
+ "wall_ms": 104765,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3654,
+ "cost_usd": 0.000866,
+ "summary": "Simulated acuity Category 3 (Urgent). No resuscitation criteria are met. No Category 2 vital-sign thresholds are crossed (SpO2 94%, RR 24, HR 102, SBP 129). Category 3 is met by fever of 38.6 C and SpO2 in the 92-95 band with a four-day productive cough. Immunosuppression status is not documented and should be checked. Reassess and upgrade to Category 2 if SpO2 falls below 92, RR reaches 28 or more, HR reaches 120 or more, or immunosuppression is confirmed. This is an operational triage category only, not a diagnosis.",
+ "key_factors": [
+  "Fever 38.6 C (meets Category 3 threshold of 38.3 or higher)",
+  "SpO2 94% (in the 92-95 band with respiratory symptoms, Category 3)",
+  "RR 24 and HR 102, both below Category 2 thresholds",
+  "Four-day productive cough and fever in a 54-year-old",
+  "Immunosuppression status not documented; confirmation would raise acuity to Category 2",
+  "Alert, hemodynamically stable, pain 4/10"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "No resuscitation-level derangement. HR 102 (below 120 and 150 thresholds). Systolic BP 129 (above 90 and 80). RR 24 (below 28 and 35). SpO2 94% falls in the 92-95 band (moderate breathing symptoms, Category 3), not below 92. Temp 38.6 C meets the fever threshold of 38.3 or higher (Category 3). Pain 4/10 is mild (Category 4). Alert, so no altered consciousness."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Four-day fever with productive cough in a 54-year-old. No immunosuppression, chest pain, stroke signs, anaphylaxis, new confusion, or anticoagulant-related head injury is documented. Immunosuppression status is not recorded and should be checked, because it would move the case to Category 2."
+  },
+  {
+   "step": "3. First category whose criteria are met, scanning from the top",
+   "finding": "Category 1: not met (no unresponsiveness, SpO2 above 85, SBP above 80, HR and RR within range). Category 2: not met on documented data (SpO2 not below 92, RR not 28 or higher, HR not 120 or higher, SBP not below 90, no listed high-risk feature; immunosuppression unknown). Category 3: met, by fever of 38.3 C or higher and SpO2 92-95 with respiratory symptoms."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 3 (Urgent): stable, needs several resources. Reassess promptly if SpO2 falls below 92, RR reaches 28 or more, HR reaches 120 or more, or immunosuppression is confirmed, since any of these would move the patient to Category 2."
+  }
+ ]
+}

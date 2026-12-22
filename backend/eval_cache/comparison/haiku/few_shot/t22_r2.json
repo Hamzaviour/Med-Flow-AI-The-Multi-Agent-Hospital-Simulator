@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 22,
+ "repeat": 2,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 3936,
+ "wall_ms": 84579,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2877,
+ "cost_usd": 0.000591,
+ "summary": "Simulated acuity 5 (Non-urgent). A 44-year-old wanting a check-up after a minor cold has normal vital signs, pain 1/10, and is alert, with no red flags and no acute resource need. This is a simulated triage recommendation for supervisor review, not a diagnosis. Reassess to 4 if the patient requests active treatment for the cold.",
+ "key_factors": [
+  "Vitals are all within normal range: HR 71, BP 124 systolic, RR 13, SpO2 99%, Temp 36.6C.",
+  "Pain is 1/10 and the patient is alert.",
+  "No red-flag symptoms are reported.",
+  "The request is a routine check-up for a minor cold, with no specific treatment or acute intervention named.",
+  "Borderline: if the patient needs an active treatment for the cold, such as a symptomatic medication, the category would move to 4 (simple infection, one simple resource)."
+ ],
+ "trace": []
+}

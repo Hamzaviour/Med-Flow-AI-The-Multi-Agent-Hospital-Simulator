@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 16,
+ "repeat": 0,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 5202,
+ "wall_ms": 11719,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 2979,
+ "cost_usd": 0.000896,
+ "summary": "40-year-old with a small hand cut needing closure. Vitals are normal, pain is 2/10, the patient is alert, and bleeding is controlled with pressure. No high-risk features are present. Assigned simulated acuity 4 (Less urgent), since the case needs one simple resource (wound closure). No escalation needed. This is a simulated triage category, not a clinical diagnosis.",
+ "key_factors": [
+  "Stable vital signs across all measured parameters",
+  "Minor hand laceration with bleeding controlled by pressure",
+  "Low pain (2/10) and patient alert",
+  "Single simple resource required (wound closure)",
+  "No anticoagulants, immunosuppression, or other high-risk features documented"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None. HR 86 (within 40-150), BP 122 systolic (above 80 and 90), RR 14 (within 9-34), SpO2 99% (above 95), Temp 36.9C (no fever), pain 2/10, alert. No resuscitation or emergent vital-sign thresholds met."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "None identified. Small hand cut with bleeding controlled by pressure. No anticoagulant use, immunosuppression, cardiac symptoms, neurological signs, or anaphylaxis documented. Patient is alert and pain is low. Wound closure requires one simple resource, but no high-risk features are present."
+  },
+  {
+   "step": "3. First category met from top of scale",
+   "finding": "Categories 1, 2 and 3 are not met (no life-threat, no emergent criteria, no urgent criteria such as fracture, pain 5-7, or fever). Category 4 is met: minor injury requiring one simple resource (laceration closure). Category 5 is not the best fit because wound closure is a resource need, not a no-resource routine check."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 4 (Less urgent). Escalation to a human supervisor not required."
+  }
+ ]
+}

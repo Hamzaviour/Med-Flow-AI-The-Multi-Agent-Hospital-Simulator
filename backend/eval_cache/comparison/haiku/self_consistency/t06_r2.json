@@ -1,0 +1,52 @@
+{
+ "technique": "self_consistency",
+ "template": 6,
+ "repeat": 2,
+ "complaint": "Headache after a fall at home",
+ "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 10072,
+ "wall_ms": 141726,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22959,
+ "cost_usd": 0.003743,
+ "summary": "Simulated acuity 2 (Emergent). The patient is 78, hit their head in a fall this morning, is on anticoagulants, and now has a headache. The category 2 criterion 'head injury while on anticoagulants' is met. No category 1 criteria are met: the patient is alert, and vitals are within non-critical ranges. Stable vitals do not downgrade the category. This is an operational assignment for supervisor review, not a diagnosis; the patient needs prompt clinical reassessment.",
+ "key_factors": [
+  "Head injury from a fall while on anticoagulant therapy (category 2 criterion)",
+  "Age 78 with a new headache after head strike",
+  "Vitals stable: HR 83, BP 140 systolic, RR 18, SpO2 97%, alert, no category 1 or other category 2 vital-sign thresholds breached"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 2,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "2": 5
+ }
+}

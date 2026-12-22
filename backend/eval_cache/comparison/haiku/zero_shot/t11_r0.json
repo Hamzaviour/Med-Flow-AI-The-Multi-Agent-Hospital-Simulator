@@ -1,0 +1,25 @@
+{
+ "technique": "zero_shot",
+ "template": 11,
+ "repeat": 0,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 4902,
+ "wall_ms": 12028,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2729,
+ "cost_usd": 0.000624,
+ "summary": "Simulated acuity Category 3 (Urgent). The 39-year-old presents with persistent vomiting, dizziness, and 24 hours of inability to keep fluids down, which fits dehydration and likely needs several resources (IV fluids, antiemetics, labs, clinician assessment). Vitals are stable: SBP 110, HR 104, RR 17, SpO2 96%, afebrile, pain 3/10, alert. No Resuscitation or Emergent criteria are met. Recommend re-triage to Category 2 if SBP drops below 90, HR reaches 120 or more, SpO2 falls below 92%, new confusion or altered consciousness appears, or the patient becomes unable to stand or shows signs of severe dehydration. Escalation to a human is not required for acuity, though the supervisor may want to confirm the dizziness is assessed promptly given the fluid loss.",
+ "key_factors": [
+  "Persistent vomiting with inability to keep fluids down for 24 hours, consistent with dehydration (explicit Urgent criterion)",
+  "Dizziness with mild tachycardia (HR 104), suggesting possible volume depletion",
+  "Hemodynamically stable: SBP 110 (above the <90 Emergent threshold), HR below 120, no hypotension",
+  "Respiratory status normal: RR 17, SpO2 96%",
+  "Afebrile (37.1C), pain 3/10, alert with no documented new confusion",
+  "No Resuscitation or Emergent criteria met"
+ ],
+ "trace": []
+}

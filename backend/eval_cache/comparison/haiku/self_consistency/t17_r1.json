@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 17,
+ "repeat": 1,
+ "complaint": "Ear pain and mild fever",
+ "context": "",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 6859,
+ "wall_ms": 294315,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 22452,
+ "cost_usd": 0.003563,
+ "summary": "Simulated acuity 4 (Less urgent). The 66-year-old has ear pain and a mild fever (37.9C) with normal vitals, is alert, and has pain 3/10. This fits a simple infection needing one resource. No category 1, 2, or 3 criteria are met. Not escalated. Recheck if temperature reaches 38.3C or above, immune suppression is identified, or new red flags appear.",
+ "key_factors": [
+  "Ear pain with mild fever suggests a simple infection needing one resource",
+  "All vitals within normal limits, alert, pain 3/10",
+  "Temperature 37.9C is below the 38.3C threshold for category 3",
+  "Immune status not documented; immunosuppression would require reassessment"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "4": 5
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 16,
+ "repeat": 0,
+ "complaint": "Small cut on hand that needs closing",
+ "context": "Bleeding controlled with pressure.",
+ "truth": 4,
+ "predicted": 4,
+ "latency_ms": 6309,
+ "wall_ms": 94854,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4413,
+ "cost_usd": 0.000665,
+ "summary": "Simulated acuity 4 (Less urgent). The patient is a 40-year-old with a small hand cut that needs closing. Vitals are within normal limits, pain is 2/10, the patient is alert, and bleeding is controlled. No category 1\u20133 criteria are met, and the case fits category 4 with one simple resource. No escalation is needed. Re-triage if bleeding recurs, anticoagulant use is reported, or deeper structures are involved.",
+ "key_factors": [
+  "Minor hand laceration needing one simple resource (wound closure)",
+  "Stable vitals: HR 86, SBP 122, RR 14, SpO2 99%, afebrile, alert",
+  "Pain 2/10 with bleeding controlled by pressure",
+  "No high-risk features documented"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 86 (not <40 or >150, not >=120), SBP 122 (not <80 or <90), RR 14 (not <=8, >=28, or >=35), SpO2 99% (not <85 or <92), Temp 36.9C (no fever), pain 2/10 (below the 5+ threshold), alert."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. Small hand laceration with bleeding controlled by pressure. No anticoagulant use, immunosuppression, head injury, chest symptoms, stroke signs, or pregnancy is documented. The only resource implied is wound closure."
+  },
+  {
+   "step": "(3) Category criteria met first from top of scale",
+   "finding": "Categories 1, 2 and 3 are not met. Category 3 requires pain 5-7, fever >=38.3, suspected fracture, dehydration, moderate breathing symptoms or pregnancy-related issues, none of which apply. Category 4 (minor injury needing one simple resource) is the first category whose criteria are met. Category 5 would be too low because wound closure is a resource need."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 4 (Less urgent): minor laceration with stable vitals, controlled bleeding and one simple resource (wound closure). Escalation to a human is not needed for triage. Re-triage if bleeding recurs, anticoagulant use is reported, or the wound involves tendon, nerve or deep structures."
+  }
+ ]
+}

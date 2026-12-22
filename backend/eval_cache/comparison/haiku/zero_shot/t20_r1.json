@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 20,
+ "repeat": 1,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 5672,
+ "wall_ms": 47930,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2753,
+ "cost_usd": 0.000505,
+ "summary": "Simulated acuity 5 (non-urgent). A 31-year-old with a one-day mild sore throat (pain 1/10) has normal vital signs and is alert, with no documented red-flag symptoms. Re-triage to 4 if a clinician orders a simple test such as a throat swab, or upgrade promptly if new stridor, drooling, trouble swallowing or breathing, fever, or worsening pain develops.",
+ "key_factors": [
+  "Mild sore throat for one day, pain 1/10",
+  "Vitals within normal limits: HR 76, SBP 115, RR 16, SpO2 100%, Temp 36.8C",
+  "Alert with no reported red-flag features (no breathing difficulty, drooling, stridor, or confusion documented)",
+  "No high-risk history documented (immunosuppression, anticoagulants, cardiac history)",
+  "Minor complaint expected to need no resources beyond routine assessment"
+ ],
+ "trace": []
+}

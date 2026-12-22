@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 20,
+ "repeat": 0,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 6850,
+ "wall_ms": 61574,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4517,
+ "cost_usd": 0.0011,
+ "summary": "Simulated acuity 4 (Less urgent). The 31-year-old has a mild one-day sore throat with normal vital signs, pain 1/10, no fever, and alert consciousness. No emergent or urgent criteria are met. Category 4 fits a simple infection needing one resource. Category 5 is a reasonable alternative if the supervisor treats this as a minor complaint needing no resources. No escalation is needed.",
+ "key_factors": [
+  "All vital signs within normal ranges with no red-flag thresholds crossed",
+  "Pain 1/10 and afebrile",
+  "Mild, one-day sore throat with no airway, swallowing, or immunosuppression concerns",
+  "Likely simple infection needing one simple resource"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 76 (within 40-150), BP 115 systolic (above 80 and 90), RR 16 (within 8-35), SpO2 100% (above 95), Temp 36.8C (no fever, below 38.3). Pain 1/10. Alert. No resuscitation or emergent vital-sign thresholds are met."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None documented. Mild sore throat for one day with no reported breathing difficulty, drooling, stridor, voice change, inability to swallow, neck swelling, immunosuppression, or anticoagulant use. No emergent criteria are met."
+  },
+  {
+   "step": "(3) First category met from the top of the scale",
+   "finding": "Category 4 (Less urgent) is the first category whose criteria fit. It covers a simple infection or mild pain needing one simple resource. Category 1, 2 and 3 criteria are not met. Category 3 requires pain 5-7 or fever of 38.3 or more, and the patient has pain 1/10 and afebrile temperature."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 4 (Less urgent). Likely a simple, self-limiting throat infection that needs one simple resource such as a clinician examination or a swab. Category 5 is a reasonable alternative if the supervisor judges that no resources are needed for a minor complaint. Routine supervisor review is sufficient; no escalation needed."
+  }
+ ]
+}

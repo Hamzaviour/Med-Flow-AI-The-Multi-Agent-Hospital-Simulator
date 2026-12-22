@@ -1,0 +1,270 @@
+{
+ "technique": "react",
+ "template": 1,
+ "repeat": 1,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 15304,
+ "wall_ms": 339831,
+ "steps": 4,
+ "calls": 4,
+ "tokens": 11516,
+ "cost_usd": 0.001948,
+ "summary": "49-year-old with severe difficulty breathing, unable to speak in sentences. Measured SpO2 81% and RR 41 meet Category 1 (immediate threat to life) criteria on two independent numeric thresholds. Also tachycardic (HR 150), BP 100 systolic, temperature 37.0, pain 8/10, and consciousness reduced to voice-only. Recommend immediate resuscitation-level response and human supervisor review. This is an operational acuity recommendation, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81% (rubric threshold < 85)",
+  "Respiratory rate 41/min (rubric threshold >= 35)",
+  "Severe respiratory distress; cannot speak in sentences",
+  "Consciousness reduced to voice only (new confusion flag)",
+  "Heart rate 150/min (Category 2 flag, >= 120)",
+  "Pain 8/10"
+ ],
+ "trace": [
+  {
+   "type": "thought",
+   "text": "Presenting complaint is severe respiratory distress with inability to speak in sentences. Before assigning acuity I need measured vitals (SpO2, respiratory rate, heart rate, BP, consciousness) to check against the rubric. Starting with get_vital_signs."
+  },
+  {
+   "type": "action",
+   "tool": "get_vital_signs",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "get_vital_signs",
+   "output": {
+    "heart_rate": 150,
+    "systolic_bp": 100,
+    "resp_rate": 41,
+    "spo2": 81,
+    "temperature": 37.0,
+    "pain": 8,
+    "consciousness": "voice"
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Pulling the category 1 criteria to compare against the measured vitals."
+  },
+  {
+   "type": "action",
+   "tool": "lookup_rubric",
+   "input": {
+    "category": 1
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "lookup_rubric",
+   "output": {
+    "criteria": "1 Resuscitation - immediate threat to life: unresponsive or responds only to pain, severe respiratory distress, SpO2 < 85, systolic BP < 80, heart rate < 40 or > 150, respiratory rate <= 8 or >= 35."
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Measured vitals show SpO2 81% (below the Category 1 threshold of 85) and respiratory rate 41 (at or above 35), with severe respiratory distress per the complaint. Those already meet Category 1 criteria. Before submitting, I'll run check_red_flags to confirm the numeric thresholds against the rubric."
+  },
+  {
+   "type": "action",
+   "tool": "check_red_flags",
+   "input": {}
+  },
+  {
+   "type": "observation",
+   "tool": "check_red_flags",
+   "output": {
+    "flags": [
+     {
+      "category": 1,
+      "criterion": "SpO2 81 < 85"
+     },
+     {
+      "category": 1,
+      "criterion": "respiratory rate 41 outside 9-34"
+     },
+     {
+      "category": 2,
+      "criterion": "responds only to voice (new confusion)"
+     },
+     {
+      "category": 2,
+      "criterion": "heart rate 150 >= 120"
+     },
+     {
+      "category": 2,
+      "criterion": "pain 8/10 >= 8"
+     }
+    ]
+   }
+  },
+  {
+   "type": "thought",
+   "text": "Measured vitals meet Category 1 criteria on two independent numeric thresholds: SpO2 81% (below 85) and respiratory rate 41 (at or above 35), with severe respiratory distress per the complaint. check_red_flags confirms both. Category 2 flags (HR 150, new voice-only consciousness, pain 8) are supporting but don't change the decision. Submitting Category 1 with escalation to a human supervisor."
+  },
+  {
+   "type": "action",
+   "tool": "submit_triage",
+   "input": {
+    "acuity": 1,
+    "key_factors": [
+     "SpO2 81% (rubric threshold < 85)",
+     "Respiratory rate 41/min (rubric threshold >= 35)",
+     "Severe respiratory distress; cannot speak in sentences",
+     "Consciousness reduced to voice only (new confusion flag)",
+     "Heart rate 150/min (Category 2 flag, >= 120)",
+     "Pain 8/10"
+    ],
+    "escalate_to_human": true,
+    "summary": "49-year-old with severe difficulty breathing, unable to speak in sentences. Measured SpO2 81% and RR 41 meet Category 1 (immediate threat to life) criteria on two independent numeric thresholds. Also tachycardic (HR 150), BP 100 systolic, temperature 37.0, pain 8/10, and consciousness reduced to voice-only. Recommend immediate resuscitation-level response and human supervisor review. This is an operational acuity recommendation, not a diagnosis."
+   }
+  },
+  {
+   "type": "observation",
+   "tool": "submit_triage",
+   "output": {
+    "accepted": true
+   }
+  }
+ ],
+ "tools_used": [
+  "get_vital_signs",
+  "lookup_rubric",
+  "check_red_flags",
+  "submit_triage"
+ ],
+ "raw": {
+  "acuity": 1,
+  "summary": "49-year-old with severe difficulty breathing, unable to speak in sentences. Measured SpO2 81% and RR 41 meet Category 1 (immediate threat to life) criteria on two independent numeric thresholds. Also tachycardic (HR 150), BP 100 systolic, temperature 37.0, pain 8/10, and consciousness reduced to voice-only. Recommend immediate resuscitation-level response and human supervisor review. This is an operational acuity recommendation, not a diagnosis.",
+  "key_factors": [
+   "SpO2 81% (rubric threshold < 85)",
+   "Respiratory rate 41/min (rubric threshold >= 35)",
+   "Severe respiratory distress; cannot speak in sentences",
+   "Consciousness reduced to voice only (new confusion flag)",
+   "Heart rate 150/min (Category 2 flag, >= 120)",
+   "Pain 8/10"
+  ],
+  "escalate_to_human": true,
+  "latency_ms": 15304,
+  "wall_ms": 339831,
+  "input_tokens": 9322,
+  "output_tokens": 2194,
+  "cost_usd": 0.001948,
+  "calls": 4,
+  "steps": 4,
+  "trace": [
+   {
+    "type": "thought",
+    "text": "Presenting complaint is severe respiratory distress with inability to speak in sentences. Before assigning acuity I need measured vitals (SpO2, respiratory rate, heart rate, BP, consciousness) to check against the rubric. Starting with get_vital_signs."
+   },
+   {
+    "type": "action",
+    "tool": "get_vital_signs",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "get_vital_signs",
+    "output": {
+     "heart_rate": 150,
+     "systolic_bp": 100,
+     "resp_rate": 41,
+     "spo2": 81,
+     "temperature": 37.0,
+     "pain": 8,
+     "consciousness": "voice"
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Pulling the category 1 criteria to compare against the measured vitals."
+   },
+   {
+    "type": "action",
+    "tool": "lookup_rubric",
+    "input": {
+     "category": 1
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "lookup_rubric",
+    "output": {
+     "criteria": "1 Resuscitation - immediate threat to life: unresponsive or responds only to pain, severe respiratory distress, SpO2 < 85, systolic BP < 80, heart rate < 40 or > 150, respiratory rate <= 8 or >= 35."
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Measured vitals show SpO2 81% (below the Category 1 threshold of 85) and respiratory rate 41 (at or above 35), with severe respiratory distress per the complaint. Those already meet Category 1 criteria. Before submitting, I'll run check_red_flags to confirm the numeric thresholds against the rubric."
+   },
+   {
+    "type": "action",
+    "tool": "check_red_flags",
+    "input": {}
+   },
+   {
+    "type": "observation",
+    "tool": "check_red_flags",
+    "output": {
+     "flags": [
+      {
+       "category": 1,
+       "criterion": "SpO2 81 < 85"
+      },
+      {
+       "category": 1,
+       "criterion": "respiratory rate 41 outside 9-34"
+      },
+      {
+       "category": 2,
+       "criterion": "responds only to voice (new confusion)"
+      },
+      {
+       "category": 2,
+       "criterion": "heart rate 150 >= 120"
+      },
+      {
+       "category": 2,
+       "criterion": "pain 8/10 >= 8"
+      }
+     ]
+    }
+   },
+   {
+    "type": "thought",
+    "text": "Measured vitals meet Category 1 criteria on two independent numeric thresholds: SpO2 81% (below 85) and respiratory rate 41 (at or above 35), with severe respiratory distress per the complaint. check_red_flags confirms both. Category 2 flags (HR 150, new voice-only consciousness, pain 8) are supporting but don't change the decision. Submitting Category 1 with escalation to a human supervisor."
+   },
+   {
+    "type": "action",
+    "tool": "submit_triage",
+    "input": {
+     "acuity": 1,
+     "key_factors": [
+      "SpO2 81% (rubric threshold < 85)",
+      "Respiratory rate 41/min (rubric threshold >= 35)",
+      "Severe respiratory distress; cannot speak in sentences",
+      "Consciousness reduced to voice only (new confusion flag)",
+      "Heart rate 150/min (Category 2 flag, >= 120)",
+      "Pain 8/10"
+     ],
+     "escalate_to_human": true,
+     "summary": "49-year-old with severe difficulty breathing, unable to speak in sentences. Measured SpO2 81% and RR 41 meet Category 1 (immediate threat to life) criteria on two independent numeric thresholds. Also tachycardic (HR 150), BP 100 systolic, temperature 37.0, pain 8/10, and consciousness reduced to voice-only. Recommend immediate resuscitation-level response and human supervisor review. This is an operational acuity recommendation, not a diagnosis."
+    }
+   },
+   {
+    "type": "observation",
+    "tool": "submit_triage",
+    "output": {
+     "accepted": true
+    }
+   }
+  ],
+  "tools_used": [
+   "get_vital_signs",
+   "lookup_rubric",
+   "check_red_flags",
+   "submit_triage"
+  ]
+ }
+}

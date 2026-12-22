@@ -1,0 +1,24 @@
+{
+ "technique": "zero_shot",
+ "template": 4,
+ "repeat": 1,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 4153,
+ "wall_ms": 24610,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2529,
+ "cost_usd": 0.000379,
+ "summary": "62-year-old with sudden one-sided weakness and slurred speech, onset 40 minutes ago. Assigned simulated acuity 2 (Emergent) on the basis of stroke signs. Not 1, since the patient is alert with SpO2 95%, SBP 173, and HR 100. Recommend immediate notification of the supervising clinician and activation of the local stroke pathway for rapid evaluation, with last-known-well time documented. Systolic BP of 173 should be flagged to the treating team. This is a triage recommendation only, not a diagnosis; clinical confirmation is required.",
+ "key_factors": [
+  "Sudden one-sided weakness and slurred speech are stroke signs, which meet the Emergent (2) criteria in the triage rubric.",
+  "Onset 40 minutes ago, so the patient is inside the time window where rapid stroke assessment matters most.",
+  "Alert consciousness, SpO2 95%, HR 100, and temperature 37.0C do not meet Resuscitation (1) thresholds.",
+  "Systolic BP 173 is markedly elevated but above the Resuscitation threshold of <80; it is a relevant flag for the treating team, not a triage-level driver here.",
+  "Pain 0/10 does not drive acuity; the neurological presentation does."
+ ],
+ "trace": []
+}

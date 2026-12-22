@@ -1,0 +1,23 @@
+{
+ "technique": "few_shot",
+ "template": 20,
+ "repeat": 0,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 3974,
+ "wall_ms": 31378,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2847,
+ "cost_usd": 0.000577,
+ "summary": "31-year-old with a mild sore throat for one day. Pain is 1/10, vital signs are normal, and the patient is alert with no red flags in the information provided. Assigned acuity 4 (Less urgent), as the presentation fits a simple infection or mild complaint needing one simple resource. Not escalated. Reassess if fever, breathing or swallowing difficulty, drooling, voice change, or worsening pain develops.",
+ "key_factors": [
+  "Mild sore throat for one day, pain 1/10, which fits the mild-pain or simple-infection category",
+  "Vitals are normal: HR 76, BP 115 systolic, RR 16, SpO2 100%, Temp 36.8C",
+  "Alert consciousness with no high-risk features listed (no fever >= 38.3, breathing difficulty, or airway concern)",
+  "Likely needs one simple resource, such as a rapid test or swab, which places it at category 4 rather than 5"
+ ],
+ "trace": []
+}

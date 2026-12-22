@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MedFlow AI: Assignment 3 Report</title>
+<style>
+:root{
+  --navy:#1b365d; --navy2:#2a4b7c; --red:#d8352a; --ink:#16202c; --muted:#5b6675;
+  --line:#c9d1dc; --soft:#f2f5f9; --soft2:#e8edf4; --ok:#1d7a46; --bad:#b42318;
+}
+@page{
+  size:A4; margin:20mm 17mm 18mm 17mm;
+  @top-left{content:"MedFlow AI: Multi-Agent System for Hospital Patient Flow"; font:8pt 'Segoe UI',Arial,sans-serif; color:#5b6675; vertical-align:bottom; padding-bottom:3mm; border-bottom:0.5pt solid #c9d1dc;}
+  @top-right{content:"Agent Based Modeling · Assignment 3"; font:8pt 'Segoe UI',Arial,sans-serif; color:#5b6675; vertical-align:bottom; padding-bottom:3mm; border-bottom:0.5pt solid #c9d1dc;}
+  @bottom-left{content:"University of Central Punjab · Faculty of IT & CS"; font:8pt 'Segoe UI',Arial,sans-serif; color:#5b6675;}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages); font:8pt 'Segoe UI',Arial,sans-serif; color:#5b6675;}
+}
+@page :first{
+  margin:14mm 16mm;
+  @top-left{content:none; border:0} @top-right{content:none; border:0}
+  @bottom-left{content:none} @bottom-right{content:none}
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+body{margin:0; font-family:'Segoe UI',Calibri,Arial,sans-serif; font-size:10pt; line-height:1.5; color:var(--ink); background:#fff;}
+p{margin:0 0 7pt; text-align:justify; hyphens:auto}
+ul,ol{margin:2pt 0 8pt 16pt; padding:0} li{margin:0 0 2.5pt}
+code{font-family:Consolas,'Cascadia Mono',monospace; font-size:8.6pt; background:var(--soft); border:0.4pt solid #dde3ea; border-radius:2pt; padding:0 2.5pt; color:#0f2a4a}
+pre{font-family:Consolas,'Cascadia Mono',monospace; font-size:7.6pt; line-height:1.4; background:#f6f8fb; border:0.5pt solid var(--line); border-left:2.5pt solid var(--navy); border-radius:2pt; padding:6pt 8pt; margin:4pt 0 10pt; white-space:pre-wrap; word-break:break-word; break-inside:avoid}
+pre code{background:none; border:0; padding:0; font-size:inherit}
+strong{font-weight:600}
+a{color:var(--navy2); text-decoration:none}
+
+/* ---------- cover ---------- */
+.cover{height:263mm; overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center; border:1.2pt solid var(--navy); padding:12mm 14mm 10mm; position:relative; break-after:page}
+.cover::before{content:""; position:absolute; inset:2.2mm; border:0.5pt solid var(--navy); pointer-events:none}
+.cover .logo{width:36mm; height:auto; margin:0 0 4mm}
+.cover .uni{font-family:'Old English Text MT','Cambria',serif; font-size:25pt; color:var(--navy); margin:0; line-height:1.15}
+.cover .fac{font-family:'Old English Text MT','Cambria',serif; font-size:16pt; color:var(--navy); margin:2pt 0 0}
+.cover .dept{font-family:'Old English Text MT','Cambria',serif; font-size:15pt; color:var(--navy); margin:2pt 0 0}
+.cover .rule{width:62%; height:2pt; background:var(--red); margin:5mm auto 5mm; border-radius:1pt}
+.cover .subj{font-size:11pt; letter-spacing:2.5pt; text-transform:uppercase; color:var(--muted); margin:0}
+.cover .subj2{font-size:15pt; font-weight:600; color:var(--navy); margin:1pt 0 5mm}
+.cover .badge{display:inline-block; background:var(--navy); color:#fff; font-size:10pt; font-weight:600; letter-spacing:1.5pt; padding:4pt 14pt; border-radius:2pt; text-transform:uppercase}
+.cover h1{font-size:23pt; line-height:1.18; color:var(--ink); margin:5mm 0 2mm; font-weight:700}
+.cover .sub{font-size:11pt; color:var(--muted); margin:0 auto 6mm; max-width:150mm; text-align:center}
+.cover table{width:150mm; margin:0 auto 5mm; font-size:9.5pt}
+.cover td{text-align:left}
+.cover .meta td:first-child{width:38%; font-weight:600; background:var(--soft); color:var(--navy)}
+.cover .grow{flex:1}
+.cover .note{font-size:8pt; color:var(--muted); max-width:150mm; margin:0 auto}
+
+/* ---------- headings ---------- */
+h1.sec{font-size:17pt; color:var(--navy); margin:0 0 8pt; padding:0 0 5pt; border-bottom:2pt solid var(--navy); break-after:avoid; font-weight:700}
+h1.sec .n{color:var(--red); margin-right:6pt}
+section.chap{break-before:page}
+h2{font-size:12.5pt; color:var(--navy); margin:13pt 0 5pt; break-after:avoid; font-weight:600}
+h3{font-size:10.8pt; color:var(--navy2); margin:10pt 0 4pt; break-after:avoid; font-weight:600}
+h2+p,h3+p{margin-top:0}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse; width:100%; margin:4pt 0 10pt; font-size:8.8pt; line-height:1.38; break-inside:avoid}
+table.split{break-inside:auto} table.split tr{break-inside:avoid}
+th{background:var(--navy); color:#fff; font-weight:600; text-align:left; padding:4pt 6pt; border:0.5pt solid var(--navy)}
+td{padding:3.5pt 6pt; border:0.5pt solid var(--line); vertical-align:top}
+tbody tr:nth-child(even) td{background:#f7f9fc}
+td.c, th.c{text-align:center} td.r, th.r{text-align:right}
+tr.hl td{background:#fff6e0 !important; font-weight:600}
+.cap{font-size:8.5pt; color:var(--muted); margin:-5pt 0 11pt; font-style:italic; text-align:left}
+.tick{color:var(--ok); font-weight:700} .cross{color:var(--bad); font-weight:700}
+
+/* ---------- figures ---------- */
+figure{margin:4pt 0 12pt; break-inside:avoid; text-align:center}
+figure img{max-width:100%; border:0.5pt solid var(--line); border-radius:2pt; display:block; margin:0 auto}
+figure.noborder img{border:0}
+figcaption{font-size:8.5pt; color:var(--muted); margin-top:4pt; text-align:left; line-height:1.4}
+figcaption b{color:var(--navy); font-style:normal}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:8pt 10pt; margin:4pt 0 10pt}
+.grid2 figure{margin:0}
+
+/* ---------- callouts ---------- */
+.box{border:0.6pt solid var(--line); border-left:3pt solid var(--navy); background:var(--soft); padding:7pt 10pt; margin:6pt 0 11pt; break-inside:avoid; border-radius:2pt}
+.box.red{border-left-color:var(--red); background:#fdf3f2}
+.box.green{border-left-color:var(--ok); background:#f0f8f3}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box .t{font-weight:700; color:var(--navy); margin-bottom:3pt; font-size:9.5pt}
+.box.red .t{color:var(--red)} .box.green .t{color:var(--ok)}
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:6pt; margin:6pt 0 12pt; break-inside:avoid}
+.kpi{border:0.6pt solid var(--line); border-top:2.5pt solid var(--navy); padding:6pt 7pt; border-radius:2pt}
+.kpi b{display:block; font-size:15pt; color:var(--navy); line-height:1.1}
+.kpi span{font-size:8pt; color:var(--muted)}
+
+/* ---------- TOC ---------- */
+.toc{break-after:page}
+.toc h1{font-size:17pt; color:var(--navy); border-bottom:2pt solid var(--navy); padding-bottom:5pt; margin:0 0 10pt}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc li{display:flex; align-items:baseline; margin:0; padding:1.9pt 0; font-size:10pt}
+.toc li.l1{font-weight:600; color:var(--navy); margin-top:5pt}
+.toc li.l2{padding-left:16pt; font-size:9.3pt; color:#2b3644}
+.toc li .dots{flex:1; border-bottom:0.8pt dotted #9aa6b5; margin:0 5pt; transform:translateY(-3pt)}
+.toc li .pg{min-width:16pt; text-align:right}
+.toc h2{font-size:11pt; margin-top:10pt}
+.tech{border:0.6pt solid var(--line); border-radius:2pt; padding:6pt 9pt 2pt; margin:0 0 7pt; background:#fbfcfe}
+.tech .th{font-weight:700; color:var(--navy); font-size:10pt; margin-bottom:3pt}
+.tech .tn{display:inline-block; min-width:14pt; height:14pt; line-height:14pt; text-align:center; background:var(--navy); color:#fff; border-radius:7pt; font-size:8pt; margin-right:6pt}
+.tech p{margin-bottom:4pt}
+.avoid{break-inside:avoid}
+.pb{break-before:page}
+@page wide{size:A4 landscape; margin:16mm 14mm 14mm}
+.wide{page:wide; break-before:page; break-after:page}
+.wide img{width:100%; max-height:160mm; object-fit:contain; border:0}
+</style>
+</head>
+<body>
+
+<!-- =============================== COVER =============================== -->
+<div class="cover">
+  <img class="logo" src="assets/ucp-logo.png" alt="University of Central Punjab logo">
+  <p class="uni">University of Central Punjab</p>
+  <p class="fac">Faculty of IT &amp; CS</p>
+  <p class="dept">Department of Applied Computing &amp; Technologies</p>
+  <div class="rule"></div>
+  <p class="subj">Subject</p>
+  <p class="subj2">Agent Based Modeling</p>
+  <span class="badge">Assignment #3 · Technical Report</span>
+  <h1>MedFlow AI<br>A Multi-Agent System for Hospital Patient Flow</h1>
+  <p class="sub">Communication, observation, adaptation, reasoning (IO, CoT, Few-Shot, Self-Consistency, ToT, ReAct), memory and reflection in a simulated emergency department</p>
+
+  <table>
+    <thead><tr><th>Group member</th><th>Registration no.</th></tr></thead>
+    <tbody>
+      <tr><td>Ch Hamza Younas</td><td>L1F23BSAI0089</td></tr>
+      <tr><td>Rida</td><td>L1F23BSAI0091</td></tr>
+      <tr><td>Muhammad Abdullah</td><td>L1F23BSAI0063</td></tr>
+    </tbody>
+  </table>
+  <div class="grow"></div>
+  <p class="note">All patients in this project are synthetic and every acuity label is a simulation rule. MedFlow AI is a teaching model of hospital operations. It does not diagnose and is not medical advice.</p>
+</div>
+
+<!-- =============================== TOC =============================== -->
+<div class="toc">
+  <h1>Contents</h1>
+  <ol>
+    <li class="l1"><span>Deliverables at a glance</span><span class="dots"></span><span class="pg">{{p:deliv}}</span></li>
+    <li class="l1"><span>1. Problem and use case</span><span class="dots"></span><span class="pg">{{p:s1}}</span></li>
+    <li class="l1"><span>2. System architecture</span><span class="dots"></span><span class="pg">{{p:s2}}</span></li>
+    <li class="l2"><span>2.1 Architecture diagram</span><span class="dots"></span><span class="pg">{{p:s2}}</span></li>
+    <li class="l2"><span>Figure 1 (full page, landscape)</span><span class="dots"></span><span class="pg">{{p:s2w}}</span></li>
+    <li class="l2"><span>2.2 Agents, roles and decisions</span><span class="dots"></span><span class="pg">{{p:s22}}</span></li>
+    <li class="l2"><span>2.3 Environment and technology</span><span class="dots"></span><span class="pg">{{p:s22}}</span></li>
+    <li class="l1"><span>3. Communication, observation and adaptation</span><span class="dots"></span><span class="pg">{{p:s3}}</span></li>
+    <li class="l1"><span>4. Reasoning loops and stopping conditions</span><span class="dots"></span><span class="pg">{{p:s4}}</span></li>
+    <li class="l1"><span>5. Reasoning techniques</span><span class="dots"></span><span class="pg">{{p:s5}}</span></li>
+    <li class="l2"><span>5.1 How each technique works, step by step</span><span class="dots"></span><span class="pg">{{p:s51}}</span></li>
+    <li class="l1"><span>6. Memory mechanisms</span><span class="dots"></span><span class="pg">{{p:s6}}</span></li>
+    <li class="l1"><span>7. Practical demonstration</span><span class="dots"></span><span class="pg">{{p:s7}}</span></li>
+    <li class="l1"><span>8. Reflection, feedback and improvement</span><span class="dots"></span><span class="pg">{{p:s8}}</span></li>
+    <li class="l1"><span>9. Experimental comparison of reasoning techniques</span><span class="dots"></span><span class="pg">{{p:s9}}</span></li>
+    <li class="l2"><span>9.1 Setup and evaluation criteria</span><span class="dots"></span><span class="pg">{{p:s9}}</span></li>
+    <li class="l2"><span>9.2 Results (assignment comparison table)</span><span class="dots"></span><span class="pg">{{p:s92}}</span></li>
+    <li class="l2"><span>9.3 Interpretation</span><span class="dots"></span><span class="pg">{{p:s93}}</span></li>
+    <li class="l2"><span>9.4 Reflection across cases</span><span class="dots"></span><span class="pg">{{p:s94}}</span></li>
+    <li class="l2"><span>9.5 Allocation planning (ToT and ReAct)</span><span class="dots"></span><span class="pg">{{p:s95}}</span></li>
+    <li class="l2"><span>9.6 Reflection across episodes</span><span class="dots"></span><span class="pg">{{p:s96}}</span></li>
+    <li class="l1"><span>10. Self-consistency vs reflection vs adaptation</span><span class="dots"></span><span class="pg">{{p:s10}}</span></li>
+    <li class="l1"><span>11. Implementation and source code</span><span class="dots"></span><span class="pg">{{p:s11}}</span></li>
+    <li class="l2"><span>11.4 Autoplay in the 3D hospital</span><span class="dots"></span><span class="pg">{{p:s114}}</span></li>
+    <li class="l2"><span>11.5 Remote supervision through Zaheen</span><span class="dots"></span><span class="pg">{{p:s115}}</span></li>
+    <li class="l1"><span>12. Live demonstration guide</span><span class="dots"></span><span class="pg">{{p:s12}}</span></li>
+    <li class="l1"><span>13. Limitations and conclusion</span><span class="dots"></span><span class="pg">{{p:s13}}</span></li>
+    <li class="l1"><span>Appendix A. Screenshots</span><span class="dots"></span><span class="pg">{{p:apA}}</span></li>
+    <li class="l1"><span>Appendix B. Execution logs</span><span class="dots"></span><span class="pg">{{p:apB}}</span></li>
+    <li class="l1"><span>Appendix C. Requirement and assessment mapping</span><span class="dots"></span><span class="pg">{{p:apC}}</span></li>
+  </ol>
+  <h2>List of figures</h2>
+  <ol>
+    <li class="l2"><span>Figure 1. MedFlow AI architecture</span><span class="dots"></span><span class="pg">{{p:s2}}</span></li>
+    <li class="l2"><span>Figures 2–8. Practical demonstration screenshots</span><span class="dots"></span><span class="pg">{{p:s7f}}</span></li>
+    <li class="l2"><span>Figures 9–17. Environment, dashboard, evaluation, autoplay and Zaheen screenshots</span><span class="dots"></span><span class="pg">{{p:apA}}</span></li>
+  </ol>
+</div>
+
+<!-- =============================== DELIVERABLES =============================== -->
+<section>
+<h1 class="sec" id="deliv">Deliverables at a glance</h1>
+<p>Section 6 of the assignment lists six deliverables. Every one of them is part of this submission. The table shows where each one is, inside this report and in the project folder.</p>
+<table>
+  <thead><tr><th style="width:32%">Deliverable (assignment §6)</th><th style="width:38%">Where in this report</th><th>Where in the project</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Executable source code</strong> with all required agent components</td><td>§11 Implementation and source code (module map, line counts, how to run)</td><td><code>backend/medflow/</code> (Python, 4,932 lines), <code>frontend/src/</code> (Next.js, 4,325 lines)</td></tr>
+    <tr><td><strong>2. System architecture diagram</strong> showing agents, communication, reasoning, memory and feedback loops</td><td>§2.1, Figure 1</td><td><code>docs/architecture.svg</code>, <code>docs/architecture.png</code></td></tr>
+    <tr><td><strong>3. Technical report</strong> on design, techniques and findings</td><td>This document, §1–§13</td><td><code>docs/MedFlow_AI_Assignment3_Report.pdf</code>, <code>docs/REPORT.md</code></td></tr>
+    <tr><td><strong>4. Screenshots or execution logs</strong> of communication, observation, adaptation, memory and reflection</td><td>§7 (Figures 2–8), Appendix A (Figures 9–15), Appendix B (logs)</td><td><code>docs/screenshots/</code> (14 images), <code>docs/logs/</code>, <code>docs/results/run_log.txt</code></td></tr>
+    <tr><td><strong>5. Comparison tables</strong> with interpretation</td><td>§9.2 (assignment table), §9.3–§9.6, §10</td><td><code>docs/results/*.json</code>; <code>/evaluation</code> page</td></tr>
+    <tr><td><strong>6. Live demonstration</strong> and explanation of major components</td><td>§12 Live demonstration guide (script, timings, what each step proves)</td><td><code>/demo</code>, <code>/demo/3d</code>, <code>/dashboard</code>, <code>/evaluation</code> pages</td></tr>
+  </tbody>
+</table>
+
+<h2>Headline results</h2>
+<div class="kpis">
+  <div class="kpi"><b>5 agents</b><span>Triage, Emergency, Allocation, Resource, Supervisor</span></div>
+  <div class="kpi"><b>3 channels</b><span>direct messaging, request–response, shared state</span></div>
+  <div class="kpi"><b>9 methods</b><span>rules + 8 LLM techniques, 12 cases × 3 repeats (324 decisions)</span></div>
+  <div class="kpi"><b>2 memories</b><span>short-term (shift) and episodic (persistent)</span></div>
+</div>
+<ul>
+  <li><strong>Demonstration:</strong> Patient A is under-triaged (level 4 instead of 2). Doctor feedback goes into short-term memory and fixes Patient B in the same shift. The Supervisor's reflection turns it into an episodic rule that fixes Patient C in the next shift, after short-term memory was cleared.</li>
+  <li><strong>Reasoning comparison:</strong> direct Input–Output was already 97.2% correct on this rubric-driven task. Adding reasoning (CoT, self-consistency) did not raise accuracy and cost up to 9× more tokens.</li>
+  <li><strong>Reflection works:</strong> ReAct + Reflection revised 3 of 36 answers, and all 3 revisions fixed a wrong answer (83.3% → 91.7%). Lessons learned on training cases raised few-shot triage from 91.7% to 100% on held-out cases.</li>
+  <li><strong>Honest negative result:</strong> policy reflection across episodes changed agent behaviour but did not improve waiting times (§9.6).</li>
+</ul>
+</section>
+
+<!-- =============================== 1 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s1"><span class="n">1</span>Problem and use case</h1>
+<p>Emergency departments lose time at hand-offs. A patient is registered, triaged, queued, matched to a doctor and a bed, and escalated if something is missing. A different person owns each step, and a mistake early on delays everything after it. Under-triaging a stable-looking patient with heart disease is one example of such a mistake.</p>
+<p><strong>MedFlow AI</strong> models this flow as a multi-agent system (MAS). Five agents, each with its own role, coordinate patients through a simulated hospital. They observe the hospital and exchange messages. They reason, with rules or with an LLM, and act through a validating engine. They remember corrections, and after each shift they reflect and change their own policy. A human administrator approves high-impact actions.</p>
+<h2>Why this problem fits the assignment</h2>
+<table>
+  <thead><tr><th style="width:30%">Assignment need</th><th>How hospital patient flow provides it</th></tr></thead>
+  <tbody>
+    <tr><td>At least three interacting agents with distinct roles</td><td>Triage, emergency coordination, doctor allocation, bed management and supervision are separate jobs in a real ED</td></tr>
+    <tr><td>A changing environment to observe</td><td>Arrivals, vital signs, doctor availability and bed occupancy change every simulated minute</td></tr>
+    <tr><td>Decisions with right and wrong answers</td><td>Triage has ground-truth acuity levels, and allocation has an exhaustive-search optimum, so correctness can be measured</td></tr>
+    <tr><td>Feedback, memory and reflection</td><td>Doctors correct triage, so corrections can be remembered. Shift metrics give the Supervisor something to reflect on</td></tr>
+    <tr><td>A human in the loop</td><td>Calling in an on-call doctor or opening a second triage station needs approval</td></tr>
+  </tbody>
+</table>
+<h2>Scope</h2>
+<ul>
+  <li>Triage uses a written five-level acuity rubric (1 = resuscitation, 5 = non-urgent).</li>
+  <li>The hospital has emergency (ED) and ward beds, doctors in different departments, and nurses who escort patients.</li>
+  <li>Scenarios: <code>normal</code>, <code>overcrowding</code>, <code>doctor_unavailable</code> and <code>bed_shortage</code>, each run with a fixed seed so results can be reproduced.</li>
+</ul>
+</section>
+
+<!-- =============================== 2 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s2"><span class="n">2</span>System architecture</h1>
+<h2>2.1 Architecture diagram</h2>
+<figure class="noborder">
+  <img src="architecture.svg" alt="MedFlow AI architecture diagram">
+  <figcaption><b>Figure 1. MedFlow AI architecture.</b> The environment (hospital simulation engine) sits on top. The orchestrator and message bus route messages between the five agents, which propose actions that the engine validates before running them. Below them is the memory layer: short-term, episodic and policy/decision log. On the right are the human-in-the-loop administrator, the reasoning layer (all prompting techniques and the LLM provider) and the evaluation harness. Solid arrows are messages, observations and actions. Orange arrows are feedback and reflection writes. Dashed blue arrows show memory changing later decisions. Source: <code>docs/architecture.svg</code>.</figcaption>
+</figure>
+<div class="box"><div class="t">Reading the diagram</div>
+<ul>
+  <li><strong>Agents propose, the engine disposes.</strong> No agent changes the hospital directly. Every action is checked (is the doctor free, is the bed free, is the action allowed) before it runs.</li>
+  <li><strong>Three feedback loops:</strong> (1) doctor feedback goes into short-term memory and changes the next triage; (2) Supervisor reflection writes episodic rules that change triage in later shifts; (3) policy updates are read by every agent on every tick.</li>
+</ul></div>
+
+<div class="wide"><figure class="noborder"><img src="architecture.svg" alt="MedFlow AI architecture diagram, full page"><figcaption><b>Figure 1 (full page).</b> The same architecture diagram at landscape size for reading detail: agents, communication channels, reasoning layer, memory, evaluation and the three feedback loops.</figcaption></figure></div>
+<h2 id="s22">2.2 Agents, roles and decisions</h2>
+<table>
+  <thead><tr><th style="width:26%">Agent</th><th style="width:38%">Role and responsibilities</th><th>Decisions it makes</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Patient Triage Agent</strong><br><code>agents/triage.py</code></td><td>Assesses every registered patient and assigns acuity 1–5. Uses rules or any LLM technique. Reads short-term and episodic memory.</td><td>Category and escalation flag; when to trust memory over its own rules</td></tr>
+    <tr><td><strong>2. Emergency Coordination Agent</strong><br><code>agents/emergency.py</code></td><td>Owns every acuity 1–2 patient until care starts. Runs a ReAct-style trace (thought → find doctor → check bed).</td><td>Doctor and bed for the patient; when to escalate to a human (after 5 minutes without resources)</td></tr>
+    <tr><td><strong>3. Doctor Allocation Agent</strong><br><code>agents/allocation.py</code></td><td>Matches waiting patients to free doctors. Greedy rules, or ToT and ReAct planners scored against the exhaustive optimum.</td><td>Which doctor sees which patient, considering department and workload</td></tr>
+    <tr><td><strong>4. Bed &amp; Resource Agent</strong><br><code>agents/resource.py</code></td><td>Tracks ED and ward beds and ED capacity. Adapts when beds go out of service.</td><td>Bed choice; ED overflow for acuity 3; capacity warnings to the Supervisor</td></tr>
+    <tr><td><strong>5. Hospital Supervisor Agent</strong><br><code>agents/supervisor.py</code></td><td>Monitors the whole hospital every 5 ticks and reflects at the end of each shift.</td><td>Overcrowding response, approval requests, lessons, bounded policy changes, consolidating triage corrections into rules</td></tr>
+  </tbody>
+</table>
+
+<h2>2.3 Environment and technology</h2>
+<p>The <strong>environment</strong> is a discrete-time simulation (<code>sim/engine.py</code>). One tick is one simulated minute. It has Poisson arrivals, synthetic vital signs and history, doctors, nurses, ED and ward beds, and scripted scenario events (overcrowding, a doctor going off duty, beds out of service).</p>
+<table>
+  <thead><tr><th style="width:24%">Layer</th><th>Technology</th></tr></thead>
+  <tbody>
+    <tr><td>Backend</td><td>Python 3.12, FastAPI, Pydantic, SQLAlchemy (SQLite by default, PostgreSQL supported), managed with <code>uv</code></td></tr>
+    <tr><td>Frontend</td><td>Next.js with React Three Fiber: 3D hospital, demonstration pages, operations dashboard, evaluation page</td></tr>
+    <tr><td>LLM</td><td>Claude, through the Claude Code CLI in headless mode on the group's Claude Pro subscription (<code>reasoning/llm.py</code>), with the Anthropic API as a drop-in alternative. Every call returns schema-checked JSON; any failure falls back to rules.</td></tr>
+    <tr><td>Human in the loop</td><td>3D HUD approvals, plus WhatsApp approvals through the Zaheen MCP server (<code>mcp_server.py</code>)</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- =============================== 3 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s3"><span class="n">3</span>Communication, observation and adaptation</h1>
+<h2>3.1 Communication: three mechanisms</h2>
+<p>The assignment asks for at least two mechanisms. MedFlow AI uses three.</p>
+<table>
+  <thead><tr><th style="width:19%">Mechanism</th><th style="width:44%">How it works</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Direct messaging</strong></td><td><code>engine.send(sender, recipient, event, payload)</code>. The orchestrator routes each message to the recipient's <code>handle()</code> every tick.</td><td><code>triage_agent → emergency_agent: high_priority_patient {patient_id, priority}</code></td></tr>
+    <tr><td><strong>Request–response</strong></td><td>An agent creates an approval request. The administrator answers it (HUD or WhatsApp through the Zaheen MCP server). The engine runs the action only on "yes".</td><td><code>emergency_agent → human: call_in_doctor D5</code> → approved → doctor on duty</td></tr>
+    <tr><td><strong>Shared state</strong></td><td>All agents read the same engine state (queues, beds, doctors) and the shared policy table in memory.</td><td>The Resource Agent's ED-overflow decision reads the policy value the Supervisor changed</td></tr>
+  </tbody>
+</table>
+<p>In one 90-minute overcrowding episode (seed 3, Appendix B.2) the agents exchanged <strong>229 messages</strong> across 15 event types. They logged <strong>70 decisions</strong> and raised <strong>2 approval requests</strong>.</p>
+<div class="grid2">
+<table>
+  <thead><tr><th>Event type</th><th class="r">Count</th></tr></thead>
+  <tbody>
+    <tr><td><code>patient_arrived</code></td><td class="r">34</td></tr>
+    <tr><td><code>patient_registered</code></td><td class="r">34</td></tr>
+    <tr><td><code>find_available_doctor</code></td><td class="r">28</td></tr>
+    <tr><td><code>check_bed_availability</code></td><td class="r">28</td></tr>
+    <tr><td><code>escort_patient</code></td><td class="r">22</td></tr>
+    <tr><td><code>doctor_released</code></td><td class="r">17</td></tr>
+    <tr><td><code>patient_queued</code></td><td class="r">14</td></tr>
+    <tr><td><code>treatment_complete</code> / <code>escalation</code></td><td class="r">13 / 13</td></tr>
+    <tr><td><code>high_priority_patient</code></td><td class="r">8</td></tr>
+    <tr><td><code>emergency_handled</code> / <code>bed_assigned</code></td><td class="r">7 / 6</td></tr>
+    <tr><td><code>triage_feedback</code> / <code>capacity_warning</code> / <code>staff_added</code></td><td class="r">2 / 2 / 1</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Channel (sender → recipient)</th><th class="r">Count</th></tr></thead>
+  <tbody>
+    <tr><td>environment → reception</td><td class="r">34</td></tr>
+    <tr><td>reception → triage_agent</td><td class="r">34</td></tr>
+    <tr><td>emergency_agent → allocation_agent</td><td class="r">28</td></tr>
+    <tr><td>emergency_agent → resource_agent</td><td class="r">28</td></tr>
+    <tr><td>emergency_agent → supervisor_agent</td><td class="r">20</td></tr>
+    <tr><td>allocation_agent → nurse_agent</td><td class="r">15</td></tr>
+    <tr><td>triage_agent → allocation_agent</td><td class="r">14</td></tr>
+    <tr><td>care_team → supervisor_agent</td><td class="r">13</td></tr>
+    <tr><td>triage_agent → emergency_agent</td><td class="r">8</td></tr>
+    <tr><td>doctors (D3–D5) → allocation_agent</td><td class="r">14</td></tr>
+    <tr><td>resource_agent → supervisor_agent</td><td class="r">2</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="cap">Table 3.2. Message types and channels in the overcrowding episode (<code>docs/logs/simulation_trace.md</code>).</p>
+
+<h2>3.2 Observation</h2>
+<p>On every tick, each agent reads the part of the environment it is responsible for and updates its internal state:</p>
+<table>
+  <thead><tr><th style="width:24%">Agent</th><th style="width:44%">What it observes</th><th>Internal state it updates</th></tr></thead>
+  <tbody>
+    <tr><td>Triage</td><td>Complaint, vital signs, history</td><td>Pending triage queue, short-term corrections</td></tr>
+    <tr><td>Emergency</td><td>Critical patients, free ED doctors and beds (re-checks every 2 ticks)</td><td>Watch-list of acuity 1–2 patients, escalation timers</td></tr>
+    <tr><td>Allocation</td><td>Doctor availability, department and workload</td><td>Waiting queue, cross-department wait timers</td></tr>
+    <tr><td>Resource</td><td>Bed occupancy, beds out of service</td><td>ED occupancy, overflow decisions</td></tr>
+    <tr><td>Supervisor</td><td>Hospital-wide metrics every 5 ticks (queue length, waits, utilisation)</td><td>Overcrowding flag, episode metrics for reflection</td></tr>
+  </tbody>
+</table>
+<p>Environment events also arrive as messages: <code>doctor_unavailable</code>, <code>beds_out_of_service</code>, <code>doctor_released</code>.</p>
+
+<h2>3.3 Adaptation</h2>
+<p>Agents change what they do when observations, conditions or feedback change:</p>
+<ul>
+  <li><strong>Feedback:</strong> when a doctor's assessment differs from triage, it is sent back as <code>triage_feedback</code>. The Triage Agent stores it, and later similar patients get the corrected level (§7).</li>
+  <li><strong>Changing conditions:</strong> when an ED doctor goes off duty, the Allocation Agent lets a general doctor take a critical patient after <code>cross_department_wait</code> minutes. When ED occupancy is low, the Resource Agent lets acuity-3 patients use ED beds.</li>
+  <li><strong>Reflection:</strong> after each shift the Supervisor changes bounded policy parameters, and every agent reads the new values from then on (§8, §9.6).</li>
+</ul>
+</section>
+
+<!-- =============================== 4 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s4"><span class="n">4</span>Reasoning loops and stopping conditions</h1>
+<p>Every iterative loop in the system has an explicit stopping condition, so no agent can loop forever or block the simulation.</p>
+<table class="split">
+  <thead><tr><th style="width:19%">Loop</th><th style="width:19%">Purpose</th><th style="width:31%">Workflow</th><th>Stopping condition</th></tr></thead>
+  <tbody>
+    <tr><td>Simulation loop<br><code>engine.tick</code></td><td>Advance the hospital one minute</td><td>events → arrivals → staff → patients → agents → metrics</td><td>Episode closes when <code>scenario.duration</code> ticks have passed; reflection is triggered once</td></tr>
+    <tr><td>Agent step loop<br><code>orchestrator.step</code></td><td>Let each agent act once per tick</td><td>triage → route messages → emergency → allocation → resource → supervisor</td><td>One pass per tick</td></tr>
+    <tr><td>Emergency re-check</td><td>Keep critical patients moving</td><td>find doctor → check bed → assign or queue → escalate</td><td>Patient leaves <code>WAITING_CARE</code>; escalation after 5 min without resources</td></tr>
+    <tr><td>Triage LLM wait</td><td>Avoid blocking on the model</td><td>async request; poll each tick</td><td>Answer received, or after 6 simulated minutes fall back to rules</td></tr>
+    <tr><td>ReAct loop<br><code>llm.tool_loop</code></td><td>Gather evidence before deciding</td><td>Thought → Action (tool) → Observation, repeated</td><td><code>submit_triage</code> / <code>recommend_allocation</code> called, or <strong>6 turns</strong> (triage) / 8 turns (allocation); the last turn forces a final answer</td></tr>
+    <tr><td>Reflection loop<br><code>_reflect_triage</code></td><td>Check and fix an answer</td><td>critique → keep or revise</td><td>Critic returns "keep", the category stops changing, or <strong>2 rounds</strong></td></tr>
+    <tr><td>Self-consistency sampling</td><td>Reduce variance</td><td>5 independent CoT samples → vote</td><td>Fixed sample count (5)</td></tr>
+    <tr><td>CLI retry loop<br><code>llm._cli_structured</code></td><td>Survive transient failures</td><td>call → retry with back-off</td><td>Success, 3 attempts, or a usage-limit error (no retry)</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- =============================== 5 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s5"><span class="n">5</span>Reasoning techniques</h1>
+<p>All techniques are in <code>reasoning/techniques.py</code>. They solve the same task, triage of a synthetic patient against a written five-level rubric, so they can be compared directly (§9). Every call returns JSON that must match a schema, so outputs can be checked by code. The trace stores short decision summaries, not hidden model reasoning.</p>
+<table class="split">
+  <thead><tr><th style="width:20%">Technique</th><th style="width:56%">Implementation</th><th>Reasoning steps counted as</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Input–Output (zero-shot)</strong></td><td>Rubric + patient → category. No examples and no reasoning instruction. This is the baseline.</td><td>1</td></tr>
+    <tr><td><strong>Few-shot</strong></td><td>The same, plus 3 solved examples (categories 2, 3 and 5)</td><td>1</td></tr>
+    <tr><td><strong>Chain of Thought</strong></td><td>Asks for four explicit steps: vital red flags → high-risk context → first category whose criteria are met → final category</td><td>Number of recorded steps</td></tr>
+    <tr><td><strong>Few-shot CoT</strong></td><td>CoT with 8 worked examples, one or more per category, each showing the key factor</td><td>Number of recorded steps</td></tr>
+    <tr><td><strong>CoT + Self-Consistency</strong></td><td>5 independent few-shot CoT samples and a majority vote. Ties go to the more urgent category, because under-triage is the costlier error.</td><td>Sum of steps across samples</td></tr>
+    <tr><td><strong>Tree of Thought</strong></td><td>Call 1 generates three branches, each reasoning through one lens: vital signs, high-risk context, or stability and resources. Call 2 scores each branch against the rubric (0–10, plus its main flaw), then selects and finalises one.</td><td>Branches + evaluations + selection</td></tr>
+    <tr><td><strong>ReAct</strong></td><td>The agent starts with only age and complaint. Tools: <code>get_vital_signs</code>, <code>get_history</code>, <code>check_red_flags</code> (deterministic thresholds), <code>search_case_library</code> (the same 8 worked examples), <code>lookup_rubric</code>, <code>submit_triage</code>.</td><td>Thought–Action–Observation cycles</td></tr>
+    <tr><td><strong>ReAct + Reflection</strong></td><td>A critic reviews the <em>same</em> ReAct answer together with the evidence it gathered, lists weaknesses, and keeps or revises the category</td><td>ReAct cycles + reflection rounds</td></tr>
+  </tbody>
+</table>
+<h2 id="s51">5.1 How each technique works, step by step</h2>
+<p>Every technique receives the same input: a system prompt that frames the agent as the Patient Triage Agent in a simulation, the written five-level rubric, and the patient record (age, complaint, vital signs, context). Every technique must return the same JSON shape: <code>acuity</code>, <code>key_factors</code>, <code>summary</code> and <code>escalate_to_human</code>. Only the way the answer is reached changes. In the 3D hospital, the <strong>Triage reasoning</strong> menu switches the live Triage Agent between these techniques, so each one can be watched deciding real simulated patients.</p>
+
+<div class="tech avoid"><div class="th"><span class="tn">1</span>Input–Output (zero-shot) — the baseline</div>
+<p><strong>Flow:</strong> rubric + patient → one LLM call → category. <strong>Prompt:</strong> no examples and no instruction to reason. <strong>Steps:</strong> 1. <strong>Calls:</strong> 1.</p>
+<p><strong>Why it exists:</strong> it measures what the model does on its own, so every other technique is compared against it. On this task it scored 97.2%, because most cases map directly onto one rubric line. <code>triage("zero_shot")</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">2</span>Few-shot and multi-shot</div>
+<p><strong>Flow:</strong> solved examples + patient → one call → category. Few-shot shows 3 solved patients (categories 2, 3 and 5); multi-shot shows 10. The examples never appear in the test set.</p>
+<p><strong>What changes:</strong> the model copies the examples' calibration. Few-shot became perfectly consistent (100%) but slightly less accurate (91.7%), because no example showed a mild infection as category 5. <code>triage("few_shot")</code>, <code>triage("multi_shot")</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">3</span>Chain of Thought (CoT)</div>
+<p><strong>Flow:</strong> patient + instruction to reason in four recorded steps → one call → steps + category. The four steps are: (1) vital-sign red flags, (2) high-risk features in complaint and context, (3) the first category from the top of the scale whose criteria are met, (4) the final category.</p>
+<p><strong>Output:</strong> the steps are stored as short findings in the trace, so the decision can be audited. <strong>Steps:</strong> 4. Listing "high-risk features" made the model more cautious on the two borderline cases (83.3%). <code>triage("cot")</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">4</span>Few-shot CoT</div>
+<p><strong>Flow:</strong> 8 worked examples, each with its category <em>and</em> its deciding factor, + patient + the CoT instruction → one call. The examples cover every category, so the model learns both the format of the reasoning and where the category boundaries are (88.9%). <code>triage("cot_few_shot")</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">5</span>CoT + Self-Consistency</div>
+<p><strong>Flow:</strong> the few-shot CoT prompt is sent <strong>5 times in parallel</strong> as independent samples → each sample gives a category → <strong>majority vote</strong>. A tie goes to the more urgent category, because under-triage is the more dangerous error. The patient is escalated to a human if any sample asked for it.</p>
+<p><strong>Recorded:</strong> every sample's category, the vote counts and the agreement rate (for example 4 of 5 = 0.8). <strong>Stops:</strong> after the fixed 5 samples. <strong>Cost:</strong> 5 calls. Voting removed random noise but could not fix a bias shared by most samples. <code>_self_consistency()</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">6</span>Tree of Thought (ToT)</div>
+<p><strong>Call 1, generate:</strong> three branches, each reasoning through one lens only: (a) vital-sign thresholds, (b) high-risk features (history, medicines, mechanism of injury), (c) stability and resources. Each branch proposes its own category with an argument.</p>
+<p><strong>Call 2, evaluate and select:</strong> each branch is scored 0–10 against the rubric with its main flaw named. The rule is that the most urgent category whose criteria are met wins, so a branch that ignored a criterion found by another branch is marked as flawed. The best branch is selected and the final category given.</p>
+<p><strong>Recorded:</strong> branches → evaluations → selection. <strong>Steps:</strong> 3 + 3 + 1 = 7. In 8 of 36 decisions the evaluator overruled the majority branch. <code>_tot_triage()</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">7</span>ReAct (Reason → Act → Observe)</div>
+<p><strong>Start:</strong> the agent sees only age and complaint. Everything else must be fetched with tools, so each observation is something it chose to look at.</p>
+<p><strong>Tools:</strong> <code>get_vital_signs</code>, <code>get_history</code>, <code>check_red_flags</code> (deterministic thresholds in code), <code>search_case_library</code> (similar solved cases), <code>lookup_rubric(category)</code>, and <code>submit_triage</code> to finish.</p>
+<p><strong>Loop:</strong> Thought → Action → Observation, repeated. <strong>Stops:</strong> when <code>submit_triage</code> is called, or at <strong>6 turns</strong>, where the last turn forces a final answer. Typical run: vitals → red flags → history → rubric 3 → rubric 2 → submit (5.4 cycles on average). <code>_react_triage()</code>, <code>llm.tool_loop()</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">8</span>ReAct + Reflection</div>
+<p><strong>Flow:</strong> the ReAct answer and <em>all the evidence it gathered</em> go to a critic. The critic checks the answer from category 1 downwards. It looks for ignored high-risk context, misread vital signs and over-triage of a stable patient, and lists concrete weaknesses with the verdict <code>keep</code> or <code>revise</code>.</p>
+<p><strong>Stops:</strong> on "keep", when the category stops changing, or after <strong>2 rounds</strong>. Result: 3 of 36 answers revised, and all 3 revisions fixed a wrong answer (Appendix B.3 shows one in full). <code>_reflect_triage()</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">9</span>ToT and ReAct for allocation (second task)</div>
+<p><strong>ToT:</strong> the Emergency Coordination Agent proposes three different strategies (most-urgent-first, maximise patients seen, protect emergency capacity). <strong>The simulator scores each plan</strong> (cost, rule violations), and the LLM selects and refines the best one.</p>
+<p><strong>ReAct:</strong> the Doctor Allocation Agent calls <code>get_waiting_patients</code>, <code>get_available_doctors</code> and <code>check_bed_availability</code>, drafts a plan, checks it with <code>validate_plan</code> against the engine, and submits with <code>recommend_allocation</code> (at most 8 turns). Both reached the exhaustive-search optimum in 5 of 5 situations. <code>tree_of_thoughts()</code>, <code>react()</code></p></div>
+
+<div class="tech avoid"><div class="th"><span class="tn">10</span>Reflection across cases and episodes (Supervisor)</div>
+<p><strong>Across cases:</strong> <code>reflect_on_triage_errors()</code> reads the triage mistakes made on training cases and writes general lessons. The lessons are added to the triage system prompt for later patients.</p>
+<p><strong>Across episodes:</strong> <code>reflect_on_episode()</code> reads the shift metrics and current policy and proposes lessons plus policy changes. Each change is clamped to safe bounds (<code>POLICY_BOUNDS</code>) before every agent starts using it (§9.4, §9.6).</p></div>
+<p>The same Tree of Thought and ReAct patterns also run on a second task, <strong>doctor and bed allocation</strong> (<code>reasoning/allocation.py</code>). There, each candidate plan is scored by the simulator's own cost model, and ReAct can call <code>validate_plan</code> against the engine (§9.5).</p>
+<div class="box"><div class="t">Example ReAct + Reflection trace (abridged; full trace in Appendix B.3)</div>
+<p>Patient: 33 years old, mild abdominal cramps. <strong>Thought</strong> "collect vitals first" → <strong>Action</strong> <code>get_vital_signs</code> → <strong>Observation</strong> HR 86, SBP 112, SpO<sub>2</sub> 98% → <code>check_red_flags</code>: none → <code>get_history</code>: "pregnant, 30 weeks, light bleeding" → <code>lookup_rubric(3)</code>, <code>lookup_rubric(2)</code> → <code>submit_triage(2)</code>. <strong>Reflection round 1: revise.</strong> "The rubric has a more specific entry: pregnancy-related bleeding while stable is category 3." <strong>Round 2: keep</strong> → final category 3 (correct).</p></div>
+</section>
+
+<!-- =============================== 6 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s6"><span class="n">6</span>Memory mechanisms</h1>
+<table>
+  <thead><tr><th style="width:16%">Memory</th><th style="width:24%">Contents</th><th style="width:22%">Written when</th><th style="width:22%">Read when</th><th>Lifetime</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Short-term (working)</strong></td><td>Triage corrections in this shift: complaint terms, risk features, assigned vs assessed level</td><td>A doctor's assessment differs from triage (<code>triage_feedback</code>)</td><td>Before every triage decision (<code>recall</code>)</td><td>Cleared at the start of each shift</td></tr>
+    <tr><td><strong>Episodic / long-term</strong></td><td>Triage rules consolidated from earlier shifts, episode metrics, lessons</td><td>Supervisor reflection at the end of a shift</td><td>Loaded at the start of each shift; checked when short-term memory has no match</td><td>Persistent (database)</td></tr>
+    <tr><td><strong>Policy</strong></td><td>Bounded operating parameters</td><td>Supervisor reflection</td><td>Every tick, by every agent</td><td>Persistent</td></tr>
+    <tr><td><strong>Decision log</strong></td><td>Every decision with trigger, strategy, tool calls, validation and outcome</td><td>Every decision</td><td>Supervisor reflection, dashboard, Zaheen</td><td>Persistent</td></tr>
+  </tbody>
+</table>
+<p>Memory is implemented in <code>memory/store.py</code> (SQLAlchemy tables for episodes, lessons, rules, policy and decisions) and in the Triage Agent's in-process short-term list (<code>agents/triage.py</code>). A recalled correction matches on complaint terms and risk features, so it applies to <em>similar</em> patients, not only to the same patient.</p>
+<h3>Memory state captured from the demonstration run</h3>
+<pre>{
+ "short_term_end_of_shift1": [
+  { "patient_id": "P-101", "tick": 6, "assigned": 4, "assessed": 2, "doctor": "Dr. Sara",
+    "complaint": "Mild chest tightness",
+    "features": { "complaint_terms": ["chest","tightness"], "risk": ["heart disease"] } } ],
+ "short_term_now": [],
+ "episodic": [
+  { "type": "triage_rule", "complaint_terms": ["chest","tightness"], "risk": ["heart disease"],
+    "min_acuity": 2, "evidence": 1,
+    "lesson": "'Mild chest tightness' with heart disease was triaged 4 by the vitals rules but
+               assessed 2 by doctors (P-101). Rule: similar presentations need at least acuity 2." } ]
+}</pre>
+<p class="cap">Short-term memory held one correction at the end of shift 1 and was empty in shift 2. The episodic rule survived the shift change.</p>
+</section>
+
+<!-- =============================== 7 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s7"><span class="n">7</span>Practical demonstration: an early mistake fixed by feedback and memory</h1>
+<p>The Demo page (<code>/demo</code> and <code>/demo/3d</code>) replays a fresh, seeded run (seed 7) of the real engine (<code>demo.py</code>). Every step is generated from engine events, not scripted text. The full execution log is in Appendix B.1.</p>
+<table>
+  <thead><tr><th style="width:17%">Step</th><th style="width:58%">What happens</th><th>Requirement shown</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Patient A</strong> (shift 1)</td><td>Mild chest tightness with known heart disease; vital signs normal. Triage rules give <strong>level 4</strong>. Short-term and episodic memory are both empty.</td><td>Observation, reasoning, <strong>initial incorrect decision</strong></td></tr>
+    <tr><td></td><td>Triage → Allocation: <code>patient_queued</code>. The doctor assesses <strong>level 2</strong> and sends <code>triage_feedback</code>.</td><td>Communication, action, feedback</td></tr>
+    <tr><td></td><td>Triage writes the correction to short-term memory.</td><td>Memory update</td></tr>
+    <tr><td><strong>Patient B</strong> (shift 1)</td><td>Same presentation. Rules say level 3; <strong>short-term memory</strong> finds Patient A's correction and raises it to <strong>level 2</strong> (correct). Triage → Emergency: <code>high_priority_patient</code>.</td><td><strong>Short-term memory changes a later decision</strong></td></tr>
+    <tr><td><strong>End of shift</strong></td><td>The Supervisor reflects on the shift, finds the under-triage pattern, and saves the rule "chest tightness + heart disease ⇒ at least level 2" to episodic memory.</td><td>Reflection, adaptation</td></tr>
+    <tr><td><strong>Patient C</strong> (shift 2)</td><td>Short-term memory has been cleared. Rules say level 4; <strong>episodic memory</strong> matches the rule and raises it to <strong>level 2</strong> (correct).</td><td><strong>Episodic memory changes a later decision</strong></td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Patient</th><th class="c">Rules alone</th><th class="c">Memory used</th><th class="c">Final level</th><th class="c">Truth</th><th class="c">Result</th></tr></thead>
+  <tbody>
+    <tr><td>A (shift 1)</td><td class="c">4</td><td class="c">none</td><td class="c">4</td><td class="c">2</td><td class="c"><span class="cross">✗ wrong</span></td></tr>
+    <tr><td>B (shift 1)</td><td class="c">3</td><td class="c">short-term</td><td class="c">2</td><td class="c">2</td><td class="c"><span class="tick">✓ correct</span></td></tr>
+    <tr><td>C (shift 2)</td><td class="c">4</td><td class="c">episodic</td><td class="c">2</td><td class="c">2</td><td class="c"><span class="tick">✓ correct</span></td></tr>
+  </tbody>
+</table>
+
+<h2 id="s7f">Demonstration screenshots</h2>
+<figure>
+  <img src="screenshots/02b_demo_step_by_step_overview.png" alt="Demo overview" style="width:88%">
+  <figcaption><b>Figure 2. The four chapters of the demonstration:</b> mistake → short-term memory → reflection → episodic memory.</figcaption>
+</figure>
+<div class="grid2">
+  <figure><img src="screenshots/03_feedback_initial_mistake.png" alt=""><figcaption><b>Figure 3. Feedback on the initial mistake.</b> The doctor reports that Patient A is level 2, not level 4.</figcaption></figure>
+  <figure><img src="screenshots/04_short_term_memory_write.png" alt=""><figcaption><b>Figure 4. Memory write.</b> Triage stores the correction in short-term memory.</figcaption></figure>
+  <figure><img src="screenshots/05_short_term_memory_recall.png" alt=""><figcaption><b>Figure 5. Short-term recall.</b> Patient B: the remembered correction raises the level to 2.</figcaption></figure>
+  <figure><img src="screenshots/06_reflection_supervisor.png" alt=""><figcaption><b>Figure 6. Reflection.</b> At the end of the shift the Supervisor reviews the shift's mistakes.</figcaption></figure>
+  <figure><img src="screenshots/07_episodic_memory_rule.png" alt=""><figcaption><b>Figure 7. Episodic write.</b> The Supervisor saves a permanent rule to long-term memory.</figcaption></figure>
+  <figure><img src="screenshots/08_episodic_memory_used_next_shift.png" alt=""><figcaption><b>Figure 8. Episodic recall.</b> Shift 2, Patient C: short-term memory is empty and the episodic rule gives the right level. Results: A ✗, B ✓, C ✓.</figcaption></figure>
+</div>
+</section>
+
+<!-- =============================== 8 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s8"><span class="n">8</span>Reflection, feedback and improvement</h1>
+<p>Reflection runs at three levels. Each level evaluates an output, finds a weakness and revises an answer or a strategy.</p>
+<table>
+  <thead><tr><th style="width:14%">Level</th><th style="width:38%">Mechanism</th><th style="width:22%">Code</th><th>Measured effect</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Within a decision</strong></td><td>A critic checks the ReAct answer against the rubric and the evidence gathered, lists weaknesses, and keeps or revises the answer (at most 2 rounds).</td><td><code>_reflect_triage()</code></td><td>3 of 36 answers revised, all 3 fixed (83.3% → 91.7%), §9.3</td></tr>
+    <tr><td><strong>2. Across cases</strong></td><td>The Supervisor reviews triage errors on training cases and writes general lessons. The same technique is re-scored on held-out cases with those lessons in its prompt.</td><td><code>reflect_on_triage_errors()</code>, <code>run_reflection_transfer</code></td><td>Few-shot 91.7% → 100% on held-out cases, §9.4</td></tr>
+    <tr><td><strong>3. Across episodes</strong></td><td>After each shift, the Supervisor turns metrics into lessons and bounded policy changes, with rules or with the LLM. The run is repeated on the same seeds with the new policy.</td><td><code>supervisor.reflect()</code>, <code>run_reflection_sim</code></td><td>Behaviour changed; outcomes did not improve, §9.6</td></tr>
+  </tbody>
+</table>
+<div class="box green"><div class="t">Feedback loop in the live system</div>
+<p>Doctor feedback (<code>triage_feedback</code>) is the environment's ground-truth signal. It feeds short-term memory directly (within a shift) and the Supervisor's reflection (between shifts). The Supervisor's LLM reflection runs live on the Claude subscription and appears on the operations dashboard (Figure 11).</p></div>
+</section>
+
+<!-- =============================== 9 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s9"><span class="n">9</span>Experimental comparison of reasoning techniques</h1>
+<h2>9.1 Setup and evaluation criteria</h2>
+<ul>
+  <li><strong>Task:</strong> triage of synthetic patients into acuity 1–5, against fixed ground truth.</li>
+  <li><strong>Test set:</strong> 12 held-out presentations covering every category (the assignment asks for at least five). None appears in any prompt's examples or in the ReAct case library. Five carry context that changes the category: heart disease, anticoagulants, pregnancy, an allergic airway reaction, and duration of symptoms.</li>
+  <li><strong>Comparable conditions:</strong> same model (Claude Haiku 5.5 through the Claude Code CLI), same rubric and system prompt, same vital signs (fixed seed).</li>
+  <li><strong>Repeated stochastic runs:</strong> each technique ran <strong>3 times on every case</strong> (36 decisions per technique, 324 in total). There were no errors and no failed calls.</li>
+</ul>
+<table>
+  <thead><tr><th style="width:22%">Criterion</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td>Correctness</td><td>Exact category match with the ground truth</td></tr>
+    <tr><td>Critical recall</td><td>Share of category 1–2 patients recognised as 1–2</td></tr>
+    <tr><td>Under-triage</td><td>Predicted less urgent than the truth (the dangerous error)</td></tr>
+    <tr><td>Consistency</td><td>Share of a case's 3 repeats that agree with that case's most common answer</td></tr>
+    <tr><td>Execution time</td><td>Model API time per decision. Self-consistency samples run in parallel, so the slowest sample counts.</td></tr>
+    <tr><td>Reasoning steps</td><td>As defined in §5</td></tr>
+    <tr><td>Resource usage</td><td>LLM calls and tokens per decision</td></tr>
+  </tbody>
+</table>
+<p style="text-align:left"><strong>Reproduce:</strong> <code>uv run python -m medflow.eval.run_all</code>. Raw rows with traces are in <code>docs/results/comparison.json</code>; the cache is in <code>backend/eval_cache/</code>.</p>
+
+<h2 id="s92">9.2 Results</h2>
+<p>The first table follows the format given in §5 of the assignment. The second adds resource usage and safety.</p>
+<table>
+  <thead><tr><th style="width:30%">Reasoning technique</th><th class="c">Correctness</th><th class="c">Consistency</th><th class="c">Execution time</th><th class="c">Reasoning steps</th></tr></thead>
+  <tbody>
+    <tr><td>Input–Output</td><td class="c"><strong>97.2%</strong></td><td class="c">97.2%</td><td class="c">4.4 s</td><td class="c">1</td></tr>
+    <tr><td>CoT</td><td class="c">83.3%</td><td class="c">94.4%</td><td class="c">7.7 s</td><td class="c">4</td></tr>
+    <tr><td>Few-Shot CoT</td><td class="c">88.9%</td><td class="c">97.2%</td><td class="c">7.4 s</td><td class="c">4</td></tr>
+    <tr><td>CoT + Self-Consistency</td><td class="c">88.9%</td><td class="c">97.2%</td><td class="c">8.6 s</td><td class="c">20</td></tr>
+    <tr><td>Tree of Thought</td><td class="c">91.7%</td><td class="c">94.4%</td><td class="c">17.7 s</td><td class="c">7</td></tr>
+    <tr><td>ReAct</td><td class="c">83.3%</td><td class="c">100%</td><td class="c">20.4 s</td><td class="c">5.4</td></tr>
+    <tr><td>ReAct + Reflection</td><td class="c"><strong>91.7%</strong></td><td class="c">94.4%</td><td class="c">29.9 s</td><td class="c">6.6</td></tr>
+  </tbody>
+</table>
+<p class="cap">Table 9.1. Assignment comparison table: 12 cases × 3 repeats per technique, Claude Haiku 5.5.</p>
+
+<table>
+  <thead><tr><th style="width:24%">Technique</th><th class="c">Correct</th><th class="c">Consist.</th><th class="c">Time</th><th class="c">Steps</th><th class="c">LLM calls</th><th class="r">Tokens / decision</th><th class="c">Under-triage</th></tr></thead>
+  <tbody>
+    <tr><td>Rule-based baseline (no LLM)</td><td class="c">83.3%</td><td class="c">100%</td><td class="c">&lt; 1 ms</td><td class="c">1</td><td class="c">0</td><td class="r">0</td><td class="c">16.7%</td></tr>
+    <tr class="hl"><td>Input–Output (zero-shot)</td><td class="c">97.2%</td><td class="c">97.2%</td><td class="c">4.4 s</td><td class="c">1</td><td class="c">1</td><td class="r">2,572</td><td class="c">0%</td></tr>
+    <tr><td>Few-Shot (Input–Output)</td><td class="c">91.7%</td><td class="c">100%</td><td class="c">4.1 s</td><td class="c">1</td><td class="c">1</td><td class="r">2,994</td><td class="c">0%</td></tr>
+    <tr><td>CoT</td><td class="c">83.3%</td><td class="c">94.4%</td><td class="c">7.7 s</td><td class="c">4</td><td class="c">1</td><td class="r">3,547</td><td class="c">0%</td></tr>
+    <tr><td>Few-Shot CoT</td><td class="c">88.9%</td><td class="c">97.2%</td><td class="c">7.4 s</td><td class="c">4</td><td class="c">1</td><td class="r">4,687</td><td class="c">0%</td></tr>
+    <tr><td>CoT + Self-Consistency (5)</td><td class="c">88.9%</td><td class="c">97.2%</td><td class="c">8.6 s</td><td class="c">20</td><td class="c">5</td><td class="r">23,647</td><td class="c">0%</td></tr>
+    <tr><td>Tree of Thought</td><td class="c">91.7%</td><td class="c">94.4%</td><td class="c">17.7 s</td><td class="c">7</td><td class="c">2</td><td class="r">8,172</td><td class="c">0%</td></tr>
+    <tr><td>ReAct</td><td class="c">83.3%</td><td class="c">100%</td><td class="c">20.4 s</td><td class="c">5.4</td><td class="c">5.4</td><td class="r">16,238</td><td class="c">0%</td></tr>
+    <tr class="hl"><td>ReAct + Reflection</td><td class="c">91.7%</td><td class="c">94.4%</td><td class="c">29.9 s</td><td class="c">6.6</td><td class="c">6.6</td><td class="r">21,420</td><td class="c">0%</td></tr>
+  </tbody>
+</table>
+<p class="cap">Table 9.2. Full comparison including the rule baseline, resource usage and under-triage.</p>
+<p>All LLM techniques reached <strong>100% critical recall</strong> and <strong>100% within-one-category</strong> accuracy. The rule baseline missed 1 of 4 critical cases: head injury on anticoagulants, which the rules saw as level 4.</p>
+<div class="box"><div class="t">Where the errors are</div>
+<p>Almost every LLM error falls on two cases:</p>
+<ul>
+  <li><strong>"Mild sore throat for a day"</strong> (truth 5): often answered 4. The rubric's "simple infection, mild pain" (category 4) and "minor complaint" (category 5) overlap, and the models read a sore throat as a possible infection.</li>
+  <li><strong>"Mild abdominal cramps, pregnant 30 weeks, light bleeding, stable"</strong> (truth 3): often answered 2. The rubric lists "pregnancy-related bleeding or pain while stable" under 3, but the models treat any pregnancy bleeding as high-risk.</li>
+</ul>
+<p>Both are <strong>over-triage</strong>, the safe direction. No LLM technique ever under-triaged.</p></div>
+
+<h2 id="s93">9.3 Interpretation</h2>
+<ul>
+  <li><strong>More reasoning did not mean more correct answers on this task.</strong> The rubric is in the prompt and most cases map onto one rubric line, so the direct Input–Output answer was already 97% correct. CoT (83%) and Few-Shot CoT (89%) were <em>less</em> accurate. Asking the model to list "high-risk features" pushed it towards caution on the two ambiguous cases. Extra reasoning helps when the model would otherwise miss something; here it mostly added doubt.</li>
+  <li><strong>Few-shot vs zero-shot.</strong> The three examples made answers perfectly consistent (100%) but slightly less accurate (92% vs 97%). The model copied the examples' calibration. No example showed a mild infection as category 5, so the sore throat was always answered 4. Examples steer, for better or worse.</li>
+  <li><strong>Self-consistency</strong> (5 samples) did not beat a single few-shot CoT answer (both 89%). Samples agreed 94% of the time, and the six split votes were exactly the two ambiguous cases, where the majority was sometimes wrong (for example 3 votes for 2 against 2 votes for 3). Voting removes random noise, but it cannot fix a <em>systematic</em> bias that most samples share. It cost 5× the tokens.</li>
+  <li><strong>Tree of Thought</strong> (92%) gained over plain CoT (83%). In 23 of 36 decisions the three branches disagreed, so the evaluation step had something to choose between. In 8 decisions the final category differed from the majority branch, meaning the evaluator overruled weaker branches. This cost 2 calls and about 2.3× the tokens of CoT.</li>
+  <li><strong>ReAct</strong> (83%) was the slowest single-agent method (5.4 tool cycles, 20 s) but perfectly consistent. It always fetched vitals, history and red flags. It looked up the rubric 46 times in 36 decisions but used the case library only 9 times. Its errors were the same two ambiguous cases, on every repeat.</li>
+  <li><strong>ReAct + Reflection</strong> (92%) shows the clearest feedback effect. Reflecting on the <em>same</em> ReAct answers, the critic revised <strong>3 of 36 decisions, and all 3 revisions fixed a wrong answer (0 broke a correct one)</strong>. The cost was +1.1 calls and +5,200 tokens per decision.</li>
+  <li><strong>Cost.</strong> Moving down the table, tokens per decision rise from about 2.6k to about 24k and time from about 4 s to about 30 s. Only reflection bought a measurable correctness gain over its own base technique: +8.3 points within a decision (ReAct + Reflection) and +8.3 points across cases (§9.4). With 12 cases × 3 repeats, differences of one or two errors (3–6 points) are within noise, so the error analysis above says more than the ranking.</li>
+</ul>
+
+<h2 id="s94">9.4 Reflection across cases: lessons from training cases, tested on held-out cases</h2>
+<p>To show reflection changing <em>later</em> decisions without leaking the answers, lessons are learned only from the 11 cases <strong>outside</strong> the comparison set and tested on the 12 comparison cases (<code>run_reflection_transfer</code>, <code>docs/results/reflection_transfer.json</code>).</p>
+<ol>
+  <li>Few-shot triage ran 3 times on the 11 training cases: 30 of 33 correct. All 3 mistakes were the same: <em>"Rash on forearm, not itchy, present for a week"</em> was given 4 instead of 5.</li>
+  <li>The Supervisor reflected on those mistakes and wrote 5 general lessons. The first: <em>"Count only resources the patient will actually need … a stable complaint with no treatment or testing need belongs in category 5, not 4."</em> The lessons never name the test cases.</li>
+  <li>Few-shot triage was re-run on the 12 held-out cases × 3 repeats with the lessons added to its system prompt.</li>
+</ol>
+<table>
+  <thead><tr><th style="width:32%">Few-shot triage, 12 held-out cases × 3</th><th class="c">Correctness</th><th class="c">Consistency</th><th class="c">Over-triage</th><th class="c">Under-triage</th><th class="c">Time</th><th class="r">Tokens</th></tr></thead>
+  <tbody>
+    <tr><td>Before reflection (no lessons)</td><td class="c">91.7%</td><td class="c">100%</td><td class="c">8.3%</td><td class="c">0%</td><td class="c">4.1 s</td><td class="r">2,994</td></tr>
+    <tr class="hl"><td>After reflection (5 lessons)</td><td class="c">100%</td><td class="c">100%</td><td class="c">0%</td><td class="c">0%</td><td class="c">7.2 s</td><td class="r">3,749</td></tr>
+  </tbody>
+</table>
+<p>The lesson learned from a <em>rash</em> fixed a <em>different</em> case, "mild sore throat for a day": few-shot had answered 4 in all 3 repeats before and 5 in all 3 after. It did not break the cases where a higher category is correct; every category 1–3 case stayed right. The cost was about 750 extra prompt tokens per decision.</p>
+<p>A first version of this experiment split all 23 cases at random. Accuracy was already 100% on that test split before reflection, so it could show no effect (<code>docs/results/reflection_lessons.json</code>). That is why the held-out design above is used.</p>
+
+<h2 id="s95">9.5 Allocation planning (Tree of Thought and ReAct on a second task)</h2>
+<p>Five resource-contention situations, for example "three critical arrivals, one ED doctor, one ED bed". Every plan is scored by the simulator's cost model and compared with the exhaustive-search optimum (<code>docs/results/allocation.json</code>).</p>
+<table>
+  <thead><tr><th style="width:36%">Technique</th><th class="c">Optimal plans</th><th class="c">Feasible plans</th><th class="c">Avg. cost gap</th><th class="c">Time / situation</th><th class="r">Tokens</th></tr></thead>
+  <tbody>
+    <tr><td>Greedy rules</td><td class="c">80%</td><td class="c">100%</td><td class="c">0.7</td><td class="c">&lt; 1 ms</td><td class="r">0</td></tr>
+    <tr class="hl"><td>Tree of Thought (3 plans → simulator scores → select)</td><td class="c">100%</td><td class="c">100%</td><td class="c">0.0</td><td class="c">26.5 s</td><td class="r">12,722</td></tr>
+    <tr class="hl"><td>ReAct (inspect → draft → <code>validate_plan</code> → submit)</td><td class="c">100%</td><td class="c">100%</td><td class="c">0.0</td><td class="c">22.8 s</td><td class="r">18,994</td></tr>
+  </tbody>
+</table>
+<p>Here, unlike triage, structured search clearly helps. Both methods use the simulator as an external evaluator: ToT scores its branches with it, and ReAct calls <code>validate_plan</code>. Both found the optimum in the one situation where the greedy rule did not.</p>
+
+<h2 id="s96">9.6 Reflection across episodes: policy adaptation in the simulation</h2>
+<p>The Supervisor ran the overcrowding scenario on 5 seeds, reflected once over the results, and changed policy. The same 5 seeds were then re-run with the new policy (<code>docs/results/reflection_sim.json</code>).</p>
+<ul>
+  <li><strong>Lessons:</strong> "Urgent (acuity 3) patients waited 33.7 min; allow ED-bed overflow earlier" and "Queue peaked at 16.8; detect overcrowding earlier".</li>
+  <li><strong>Policy change:</strong> <code>ed_bed_overflow_limit</code> 0.50 → 0.75 and <code>overcrowding_queue</code> 8 → 6.</li>
+</ul>
+<table>
+  <thead><tr><th style="width:22%">Overcrowding, mean of 5 seeds</th><th class="c">Avg wait</th><th class="c">Critical: wait</th><th class="c">Critical: wait for doctor after triage</th><th class="c">Critical seen ≤ 10 min</th><th class="c">Peak queue</th><th class="c">Patients seen</th></tr></thead>
+  <tbody>
+    <tr><td>Before reflection</td><td class="c">34.3 min</td><td class="c">11.6 min</td><td class="c">2.4 min</td><td class="c">79%</td><td class="c">16.8</td><td class="c">23.0</td></tr>
+    <tr><td>After reflection</td><td class="c">34.3 min</td><td class="c">11.7 min</td><td class="c">4.1 min</td><td class="c">73%</td><td class="c">16.4</td><td class="c">22.2</td></tr>
+  </tbody>
+</table>
+<div class="box red"><div class="t">Honest result</div>
+<p>The adaptation worked mechanically (lessons → policy → changed agent behaviour), but it did <strong>not</strong> improve outcomes. Letting acuity-3 patients use ED beds earlier left fewer ED beds free for critical arrivals, so critical patients waited longer for care. This is the expected failure of a single-objective heuristic. A better reflection would check the critical-care metric before accepting a policy change. The Supervisor's own lesson, "triage capacity, not doctors, was the bottleneck", points the same way. We report the result as measured.</p></div>
+</section>
+
+<!-- =============================== 10 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s10"><span class="n">10</span>Self-consistency vs reflection vs adaptation</h1>
+<p>The assignment asks us to tell these three apart using observed results. They differ in what changes, which signal drives the change, and whether the change lasts.</p>
+<table>
+  <thead><tr><th style="width:16%"></th><th style="width:28%">Self-consistency</th><th style="width:28%">Reflection</th><th>Adaptation</th></tr></thead>
+  <tbody>
+    <tr><td><strong>What changes</strong></td><td>Nothing is learned. Several independent answers to the <em>same</em> question are aggregated.</td><td>The answer to the <em>same</em> question is critiqued and revised.</td><td>The agent's <em>future</em> behaviour (memory, policy) changes.</td></tr>
+    <tr><td><strong>Signal used</strong></td><td>Agreement between samples</td><td>A critic's check against the rubric and evidence</td><td>Feedback from the environment (doctor assessments, episode metrics)</td></tr>
+    <tr><td><strong>Observed result</strong></td><td>94% sample agreement; disagreements only on the two ambiguous cases; no accuracy gain over a single few-shot CoT answer (89% vs 89%) at 5× tokens</td><td>Within a decision: 3 of 36 ReAct answers revised, 3 fixed, 0 broken (83% → 92%). Across cases: lessons from a training mistake raised few-shot from 92% to 100% on held-out cases</td><td>Demo: Patient A wrong → B and C right through short-term then episodic memory. Policy reflection changed behaviour but not outcomes (§9.6)</td></tr>
+    <tr><td><strong>Persists?</strong></td><td>No</td><td>No (per decision); lessons persist when stored</td><td>Yes (memory and policy)</td></tr>
+    <tr><td><strong>Cost</strong></td><td>5 calls, ~23.6k tokens per decision</td><td>+1.1 calls, +5.2k tokens per decision</td><td>Near zero at decision time; one reflection per shift</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- =============================== 11 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s11"><span class="n">11</span>Implementation and source code</h1>
+<p>The executable source code is in the project folder. The backend implements every agent component; the frontend shows the system working. Line counts are of the submitted files.</p>
+<h2>11.1 Backend module map (<code>backend/medflow/</code>, Python)</h2>
+<table class="split">
+  <thead><tr><th style="width:32%">Module</th><th class="r" style="width:8%">Lines</th><th>Responsibility</th></tr></thead>
+  <tbody>
+    <tr><td><code>sim/engine.py</code></td><td class="r">572</td><td>Hospital environment: ticks, arrivals, vitals, staff, beds, message bus (<code>send</code>), approvals (<code>request_approval</code>), action validation, metrics</td></tr>
+    <tr><td><code>sim/scenarios.py</code>, <code>sim/cases.py</code></td><td class="r">106 + 139</td><td>Scenarios (normal, overcrowding, doctor unavailable, bed shortage); evaluation and training cases with ground truth</td></tr>
+    <tr><td><code>agents/orchestrator.py</code></td><td class="r">72</td><td>Per-tick agent loop and message routing</td></tr>
+    <tr><td><code>agents/triage.py</code></td><td class="r">236</td><td>Triage Agent: rules or LLM technique, short-term memory, episodic recall, async LLM with rule fallback</td></tr>
+    <tr><td><code>agents/emergency.py</code></td><td class="r">89</td><td>Emergency Coordination Agent: ReAct-style trace, re-checks, escalation</td></tr>
+    <tr><td><code>agents/allocation.py</code></td><td class="r">78</td><td>Doctor Allocation Agent: department- and workload-aware matching, cross-department adaptation</td></tr>
+    <tr><td><code>agents/resource.py</code></td><td class="r">63</td><td>Bed &amp; Resource Agent: bed choice, ED overflow, capacity warnings</td></tr>
+    <tr><td><code>agents/supervisor.py</code></td><td class="r">200</td><td>Supervisor: monitoring, approvals, end-of-shift reflection, policy changes, rule consolidation</td></tr>
+    <tr><td><code>reasoning/techniques.py</code></td><td class="r">729</td><td>Input–Output, Few-shot, CoT, Few-shot CoT, Self-Consistency, ToT, ReAct, ReAct + Reflection; lesson reflection</td></tr>
+    <tr><td><code>reasoning/allocation.py</code></td><td class="r">217</td><td>ToT and ReAct allocation planners, exhaustive optimum, <code>validate_plan</code></td></tr>
+    <tr><td><code>reasoning/llm.py</code></td><td class="r">363</td><td>LLM provider (Claude Code CLI or Anthropic API), structured JSON output, <code>tool_loop</code>, retries, usage accounting</td></tr>
+    <tr><td><code>memory/store.py</code></td><td class="r">202</td><td>Episodic memory, lessons, triage rules, policy table, decision log (SQLAlchemy)</td></tr>
+    <tr><td><code>eval/runner.py</code>, <code>eval/run_all.py</code></td><td class="r">474 + 107</td><td>Comparison harness, metrics, reflection experiments</td></tr>
+    <tr><td><code>eval/export_logs.py</code></td><td class="r">105</td><td>Writes <code>docs/logs/</code> traces</td></tr>
+    <tr><td><code>demo.py</code></td><td class="r">358</td><td>Seeded end-to-end practical demonstration</td></tr>
+    <tr><td><code>api/main.py</code></td><td class="r">477</td><td>FastAPI: simulation control, state streaming, approvals, demo, evaluation results</td></tr>
+    <tr><td><code>mcp_server.py</code></td><td class="r">139</td><td>Zaheen MCP server: WhatsApp approvals (<code>request_action</code> → <code>confirm_action</code>)</td></tr>
+    <tr><td><code>models.py</code>, <code>config.py</code></td><td class="r">152 + 53</td><td>Pydantic and database models, configuration</td></tr>
+  </tbody>
+</table>
+<h2>11.2 Frontend (<code>frontend/src/</code>, Next.js + React Three Fiber)</h2>
+<table>
+  <thead><tr><th style="width:22%">Page</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>/</code></td><td>Live 3D hospital (environment), metrics, scenario controls, agent decision feed, approval HUD</td></tr>
+    <tr><td><code>/demo</code>, <code>/demo/3d</code></td><td>Practical demonstration, step by step and played in the 3D hospital</td></tr>
+    <tr><td><code>/dashboard</code></td><td>Patient flow, the five agents and their last decisions, messages, Supervisor reflection</td></tr>
+    <tr><td><code>/evaluation</code></td><td>Comparison tables, triage, allocation and reflection experiments</td></tr>
+  </tbody>
+</table>
+<h2>11.3 How to run</h2>
+<pre># backend (Python 3.12, uv). Needs Claude Code logged in (`claude login`) or ANTHROPIC_API_KEY
+cd backend &amp;&amp; uv sync &amp;&amp; uv run uvicorn medflow.api.main:app --port 8100
+
+# frontend (Node 20+)
+cd frontend &amp;&amp; npm install &amp;&amp; npm run dev        # http://localhost:3000
+
+# experiments and logs
+cd backend &amp;&amp; uv run python -m medflow.eval.run_all &amp;&amp; uv run python -m medflow.eval.export_logs</pre>
+<p>Without an LLM the system still runs: every agent falls back to its rule-based strategy, so the simulation and the demonstration work offline.</p>
+<h2 id="s114">11.4 Autoplay in the 3D hospital</h2>
+<p>The <strong>▶ Autoplay</strong> button in the bottom bar of the 3D hospital starts a hands-free tour (<code>components/hud/Autoplay.tsx</code>). It runs every scenario in turn for 45 seconds each at 2× speed: emergency arrival, overcrowding, doctor unavailability, bed shortage and normal day. A banner shows the current scenario, what it demonstrates and a countdown, with <em>Next</em> and <em>Stop</em> buttons. A cinematic camera circles the building and swings in on the most urgent patient, who is kept selected so the inspect panel shows their vital signs, acuity and the agents' decisions about them. Pressing <strong>V</strong> or <strong>Stop</strong> returns control to the player.</p>
+<figure>
+  <img src="screenshots/01b_3d_autoplay_emergency.png" alt="">
+  <figcaption><b>Figure 16. Autoplay.</b> Scenario 1 of 5 (emergency patient arrival): the tour camera follows a resuscitation patient while the agent feed shows the Emergency, Triage and Allocation agents coordinating. The Supervisor's approval request is shown on the right.</figcaption>
+</figure>
+
+<h2 id="s115">11.5 Remote supervision through Zaheen (WhatsApp)</h2>
+<p>Zaheen is the group's WhatsApp assistant (a Claude Code session connected to WhatsApp). MedFlow exposes an MCP server (<code>medflow/mcp_server.py</code>) that is registered in Zaheen's <code>.mcp.json</code>, so the administrator can supervise the hospital from a phone. Read tools are always allowed. Every change is two-step and needs the administrator's explicit yes:</p>
+<table>
+  <thead><tr><th style="width:30%">Zaheen tool</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>hospital_status</code></td><td>Scenario, active, emergency and waiting patients, free doctors and beds, pending approvals</td></tr>
+    <tr><td><code>emergency_patients</code>, <code>available_doctors</code>, <code>bed_availability</code>, <code>doctor_workload</code></td><td>Detailed live views (patient details redacted by default)</td></tr>
+    <tr><td><code>daily_report</code>, <code>recent_agent_decisions</code>, <code>new_alerts</code></td><td>Supervisor report, latest agent decisions with tool calls, critical alerts</td></tr>
+    <tr><td><code>request_action</code> → <code>confirm_action</code></td><td>Step 1 creates an approval (pause, resume, run a scenario, call in a doctor, open a second triage station, enable ED overflow). Step 2 runs it only after the administrator says yes.</td></tr>
+  </tbody>
+</table>
+<figure>
+  <img src="screenshots/14_zaheen_remote_approval.png" alt="">
+  <figcaption><b>Figure 17. Request–response through Zaheen.</b> Approval #5 ("Requested by administrator via Zaheen") appears in the hospital's approval panel next to the Resource Agent's own request #4. The action runs only after it is approved.</figcaption>
+</figure>
+
+</section>
+
+<!-- =============================== 12 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s12"><span class="n">12</span>Live demonstration guide</h1>
+<p>The live demonstration follows the order below. Each step names the component it explains and the requirement it proves, so the examiner can follow the mapping.</p>
+<table class="split">
+  <thead><tr><th style="width:5%">#</th><th style="width:20%">Show</th><th style="width:47%">What to point out</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td class="c">1</td><td>Architecture (Figure 1)</td><td>Five agents, message bus, engine validation, memory layer, reasoning layer, human in the loop</td><td>Architecture</td></tr>
+    <tr><td class="c">2</td><td><code>/</code> 3D hospital, <code>overcrowding</code> scenario</td><td>Patients arriving, the agent decision feed, metrics changing tick by tick</td><td>Environment, observation</td></tr>
+    <tr><td class="c">3</td><td>Approval HUD / WhatsApp (Zaheen)</td><td>Supervisor asks to open a second triage station; the action runs only after "yes". From WhatsApp: "Zaheen, hospital status" and "call in a doctor"</td><td>Request–response communication</td></tr>
+    <tr><td class="c">3b</td><td>▶ Autoplay</td><td>Hands-free tour of all scenarios with the camera following the most urgent patient</td><td>Observation, adaptation across scenarios</td></tr>
+    <tr><td class="c">4</td><td><code>/dashboard</code></td><td>Message stream between agents, decisions with tool traces, shared state</td><td>Direct messaging, shared state</td></tr>
+    <tr><td class="c">5</td><td><code>/demo</code> chapters 1–2</td><td>Patient A under-triaged → doctor feedback → short-term memory → Patient B correct</td><td>Feedback, short-term memory</td></tr>
+    <tr><td class="c">6</td><td><code>/demo</code> chapters 3–4</td><td>Supervisor reflection writes a rule → new shift clears short-term memory → Patient C correct through episodic memory</td><td>Reflection, episodic memory, adaptation</td></tr>
+    <tr><td class="c">7</td><td><code>reasoning/techniques.py</code></td><td>Walk through IO, CoT, Few-shot, Self-Consistency vote, ToT branches/evaluation, ReAct tool loop, reflection critic</td><td>Reasoning techniques, loops, stopping conditions</td></tr>
+    <tr><td class="c">8</td><td><code>/evaluation</code></td><td>Comparison table and the interpretation: reasoning did not help on triage, reflection did, search helped on allocation</td><td>Comparative evaluation</td></tr>
+    <tr><td class="c">9</td><td>§10 table</td><td>Self-consistency vs reflection vs adaptation, using the observed numbers</td><td>Distinguishing the three</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- =============================== 13 =============================== -->
+<section class="chap">
+<h1 class="sec" id="s13"><span class="n">13</span>Limitations and conclusion</h1>
+<h2>13.1 Limitations</h2>
+<ul>
+  <li>Small test set (12 cases × 3 repeats). The rubric is given to the model, which makes this triage task easy for a modern LLM; harder or noisier cases would separate the techniques more.</li>
+  <li>Execution time is measured through the Claude Code CLI. Wall-clock time includes about 4 s of process start-up and queueing behind parallel calls, so the comparison uses the model's reported API time instead.</li>
+  <li>The live simulation uses rule-based agents by default so it runs in real time. LLM triage can be switched on from the HUD, and the Supervisor's end-of-shift reflection uses the LLM when one is available.</li>
+  <li>Policy reflection optimises one metric at a time and can trade one patient group's wait against another's (§9.6).</li>
+  <li>All patients are synthetic. Acuity labels are simulation rules, not clinical judgement.</li>
+</ul>
+<h2>13.2 Conclusion</h2>
+<p>MedFlow AI implements and demonstrates every component the assignment asks for, inside one use case: five agents with distinct roles, three communication mechanisms, observation and adaptation, iterative loops with explicit stopping conditions, seven prompting techniques plus a rule baseline, short-term and episodic memory, and reflection at three levels.</p>
+<p>The experiments give a clear answer to the assignment's question of whether added reasoning helps, and at what cost. On a rubric-driven classification task, a direct answer was already the most accurate, and more reasoning mainly added cost and caution. Self-consistency reduced noise but could not fix a shared bias. Reflection was the one addition that reliably fixed errors, both within a decision and across cases. Structured search (ToT, ReAct) clearly helped on the planning task, where it could use the simulator as an external check. Adaptation through memory fixed the demonstrated mistake for later patients. Adaptation through policy changed behaviour without improving outcomes, a result we report as measured.</p>
+</section>
+
+<!-- =============================== APPENDIX A =============================== -->
+<section class="chap">
+<h1 class="sec" id="apA"><span class="n">A</span>Screenshots</h1>
+<p>All screenshots are in <code>docs/screenshots/</code> and were captured from the running system. Figures 2–8 (the demonstration) are in §7.</p>
+<figure>
+  <img src="screenshots/01_3d_hospital_environment.png" alt="">
+  <figcaption><b>Figure 9. Environment and observation.</b> The simulated hospital, live metrics, scenario controls and the agent decision feed.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/02_3d_demo_story.png" alt="">
+  <figcaption><b>Figure 10. End-to-end demonstration</b> played in the 3D hospital.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/10_dashboard_agents_messages.png" alt="">
+  <figcaption><b>Figure 11. Communication, observation and reflection.</b> Operations dashboard: patient flow, the five agents and their last decisions, and the Supervisor's LLM reflection (run live through the Claude subscription).</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/11_dashboard_fullpage.png" alt="">
+  <figcaption><b>Figure 12. Communication.</b> Full dashboard including the message stream and decision log.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/09_demo_results_fullpage.png" alt="">
+  <figcaption><b>Figure 13. Demonstration results page</b> with the outcome for Patients A, B and C.</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/12_evaluation_comparison_table.png" alt="">
+  <figcaption><b>Figure 14. Comparative evaluation.</b> The assignment's comparison table on the Evaluation page (9 techniques × 12 cases × 3 repeats).</figcaption>
+</figure>
+<figure>
+  <img src="screenshots/13_evaluation_fullpage.png" alt="" style="width:78%">
+  <figcaption><b>Figure 15. All experiments</b> on the Evaluation page: comparison, triage, allocation and reflection.</figcaption>
+</figure>
+</section>
+
+<!-- =============================== APPENDIX B =============================== -->
+<section class="chap">
+<h1 class="sec" id="apB"><span class="n">B</span>Execution logs</h1>
+<p>The logs below are excerpts from files generated by the running system: <code>docs/logs/demo_execution_log.md</code>, <code>docs/logs/simulation_trace.md</code>, <code>docs/results/comparison.json</code> and <code>docs/results/run_log.txt</code>. Each demo line is tagged with the requirement it shows.</p>
+
+<h2>B.1 Practical demonstration log (seed 7)</h2>
+<pre>── Chapter 1: Patient A, the mistake ──────────────────────────────────────────
+[shift 1 · t= 0] ENVIRONMENT   Hospital: Patient A arrives
+                               Mild chest tightness. History: heart disease, stent fitted last year.
+[shift 1 · t= 6] OBSERVATION   Triage Agent: checks vitals. HR 80, BP 137, RR 16, SpO2 96%,
+                               temp 36.9°C, pain 3/10. All close to normal.
+[shift 1 · t= 6] REASONING     Triage Agent: numbers only → level 4 (less urgent)   (initial mistake)
+[shift 1 · t= 6] RECALL        Triage Agent: short-term memory: nothing
+[shift 1 · t= 6] RECALL        Triage Agent: long-term memory: nothing
+[shift 1 · t= 6] DECIDE        Triage Agent: level 4                                (initial mistake)
+[shift 1 · t= 6] COMMUNICATION Triage Agent → Doctor Allocation Agent: add to normal queue
+[shift 1 · t= 6] ACTION        Doctor Allocation Agent: Patient A → Dr. Sara, consultation room
+                               (engine first checks the doctor and bed are really free)
+[shift 1 · t= 6] FEEDBACK      Doctor → Triage Agent: "This is level 2, not level 4"
+[shift 1 · t= 7] MEMORY        Triage Agent: saves the mistake in short-term memory   [st_add]
+
+── Chapter 2: Patient B, fixed by short-term memory ───────────────────────────
+[shift 1 · t= 7] ENVIRONMENT   Hospital: Patient B arrives (same presentation)
+[shift 1 · t=13] OBSERVATION   Triage Agent: HR 81, BP 145, RR 20, SpO2 96%, pain 4/10
+[shift 1 · t=13] REASONING     Triage Agent: numbers only → level 3 (urgent)
+[shift 1 · t=13] RECALL        Triage Agent: short-term memory: found a similar case!   [st_use]
+                               P-101 got level 4 from triage but the doctor said level 2.
+[shift 1 · t=13] DECIDE        Triage Agent: level 2 (emergency), raised from 3 by short-term memory
+[shift 1 · t=13] COMMUNICATION Triage Agent → Emergency Coordination Agent: urgent patient
+[shift 1 · t=13] ACTION        Emergency Coordination Agent: Patient B → Dr. Ahmed, bed E1
+[shift 1 · t=13] COMMUNICATION Emergency Coordination Agent → Supervisor Agent: handled
+
+── Chapter 3: End of shift, reflection ────────────────────────────────────────
+[shift 1 · t=14] REFLECTION    Supervisor Agent: reviews the shift's mistakes
+[shift 1 · t=14] MEMORY        Supervisor Agent: saves permanent rule                   [ep_add]
+                               'chest tightness' + heart disease ⇒ at least level 2
+[shift 1 · t=14] REFLECTION    Supervisor Agent: end-of-shift report: 1 lesson, 0 setting changes
+
+── Chapter 4: Next shift, Patient C, fixed by long-term memory ────────────────
+[shift 2 · t=14] MEMORY        Triage Agent: new shift, short-term memory wiped         [st_clear]
+                               Long-term memory still has 1 saved rule.
+[shift 2 · t=14] ENVIRONMENT   Hospital: Patient C arrives (same presentation)
+[shift 2 · t=20] OBSERVATION   Triage Agent: HR 87, BP 145, RR 17, SpO2 97%, pain 3/10
+[shift 2 · t=20] REASONING     Triage Agent: numbers only → level 4
+[shift 2 · t=20] RECALL        Triage Agent: short-term memory: nothing
+[shift 2 · t=20] RECALL        Triage Agent: long-term memory: found rule #1             [ep_use]
+[shift 2 · t=20] DECIDE        Triage Agent: level 2 (emergency), raised from 4 by long-term memory
+[shift 2 · t=20] COMMUNICATION Triage Agent → Emergency Coordination Agent: urgent patient
+[shift 2 · t=20] ACTION        Emergency Coordination Agent: Patient C → Dr. Omar, bed E2</pre>
+
+<h2>B.2 Multi-agent simulation trace (overcrowding scenario, seed 3, 90 ticks)</h2>
+<h3>Direct messaging (first messages)</h3>
+<pre>t=  2       environment → reception        patient_arrived        {"patient_id": "P-101"}
+t=  4         reception → triage_agent     patient_registered     {"patient_id": "P-101"}
+t=  7      triage_agent → allocation_agent patient_queued         {"patient_id": "P-101", "acuity": 3}
+t=  7  allocation_agent → nurse_agent      escort_patient         {"patient_id": "P-101", "bed_id": "W1", "nurse_id": "N3"}
+t=  7                D3 → triage_agent     triage_feedback        {"patient_id": "P-101", "assigned": 3, "assessed": 4, "doctor": "Dr. Sara"}
+t=  7  allocation_agent → resource_agent   bed_assigned           {"bed_id": "W1", "patient_id": "P-101"}
+t= 11      triage_agent → emergency_agent  high_priority_patient  {"patient_id": "P-102", "department": "Emergency", "priority": "high"}
+t= 11   emergency_agent → allocation_agent find_available_doctor  {"patient_id": "P-102"}
+t= 11   emergency_agent → resource_agent   check_bed_availability {"patient_id": "P-102", "zone": "emergency"}
+t= 11   emergency_agent → nurse_agent      escort_patient         {"patient_id": "P-102", "bed_id": "E1", "nurse_id": "N2"}
+t= 11   emergency_agent → supervisor_agent emergency_handled      {"patient_id": "P-102"}
+t= 15      triage_agent → emergency_agent  high_priority_patient  {"patient_id": "P-108", "department": "Emergency", "priority": "high"}</pre>
+<h3>Request–response (approvals)</h3>
+<pre>t=15  open_second_triage  requested by supervisor_agent: 9 patients waiting for triage; open a second triage station → approved
+t=40  call_in_doctor      requested by emergency_agent:  Call in on-call emergency doctor for P-125 (acuity 2)      → approved</pre>
+<h3>Observation → action trace (Emergency Agent, t=11, strategy <code>react (rules)</code>)</h3>
+<pre>thought      "P-102 is acuity 2; needs an emergency doctor and bed."
+action       find_available_doctor {"patient_id": "P-102"}
+observation  {"id": "D1", "name": "Dr. Ahmed", "department": "emergency", "workload": 0}
+action       check_bed_availability {"zone": "emergency"}
+observation  {"bed_id": "E1", "zone": "emergency", "free": ["E1","E2","E3","E4","W2","W3","W4", ...]}
+result       P-102 → Dr. Ahmed, bed E1</pre>
+<h3>Observation of hospital-wide state (Supervisor, t=15)</h3>
+<pre>get_hospital_metrics → {"tick": 15, "active_patients": 17, "waiting_patients": 12, "emergency_patients": 2,
+  "in_treatment": 3, "avg_current_wait": 6.4, "available_doctors": 1, "on_duty_doctors": 4,
+  "available_beds": 7, "ed_occupancy": 0.5, "ward_occupancy": 0.17, "pending_approvals": 0}
+decision     "Queue above threshold; recommending resource redistribution"</pre>
+<h3>Episode metrics, reflection and policy adaptation</h3>
+<pre>metrics      arrivals 34 · seen 22 · discharged 12 · avg_wait 45.1 · avg_wait_critical 24.5
+             critical_within_10 0.36 · triage_accuracy 0.91 · undertriaged 0 · peak_queue 22
+
+reflection   - Queue peaked at 22; detect overcrowding earlier.          → {"overcrowding_queue": 6.0}
+             - Urgent (acuity 3) patients waited 54.8 min; allow ED-bed
+               overflow earlier.                                         → {"ed_bed_overflow_limit": 0.75}
+             - Critical patients spent 20.0 min before triage was complete;
+               triage capacity, not doctors, was the bottleneck.         → {}
+
+policy after {"cross_department_wait": 10.0, "overcrowding_queue": 6.0,
+             "ed_capacity_warning": 0.75, "ed_bed_overflow_limit": 0.75}</pre>
+
+<h2>B.3 ReAct + Reflection trace (LLM, evaluation case 14, repeat 1)</h2>
+<pre>thought      New patient, 33 years old, with mild abdominal cramps. Start by collecting the measured
+             vital signs, the main objective evidence for acuity.
+action       get_vital_signs {}
+observation  {"heart_rate": 86, "systolic_bp": 112, "resp_rate": 16, "spo2": 98, "temperature": 36.7,
+              "pain": 4, "consciousness": "alert"}
+thought      Vitals within typical ranges. Check them against the rubric's numeric red-flag thresholds.
+action       check_red_flags {}
+observation  {"flags": "no vital-sign thresholds crossed"}
+action       get_history {}
+observation  {"age": 33, "context": "Pregnant, 30 weeks, noticed light bleeding."}
+action       lookup_rubric {"category": 3}
+observation  "3 Urgent - stable but likely needs several resources: ... pregnancy-related bleeding or
+              pain while stable."
+action       lookup_rubric {"category": 2}
+observation  "2 Emergent - high-risk situation or marked vital-sign derangement: ..."
+action       submit_triage {"acuity": 2, ...}                         ← ReAct answer (wrong)
+reflection 1 verdict: REVISE. "The category 2 call relies on the general 'high-risk situation'
+             wording, but the rubric has a more specific entry for this exact case: 'pregnancy-related
+             bleeding or pain while stable' under category 3. The specific entry should govern."
+reflection 2 verdict: KEEP.                                           → final category 3 (correct)
+summary      "Revised from category 2 to category 3 ... no category 2 numeric threshold is met ...
+             recommend flagging this for human clinician review."
+stats        steps 8 · LLM calls 8 · tokens 28,313 · reflection rounds 2 · revised: true</pre>
+
+<h2>B.4 Evaluation run log (excerpt, <code>docs/results/run_log.txt</code>)</h2>
+<pre>LLM: {'available': True, 'provider': 'claude_cli', 'model': 'haiku'}
+  rules              t16 r2 ok  truth 4 pred 4
+  rules              t11 r1 ok  truth 3 pred 3
+  rules              t06 r0 x   truth 2 pred 4      ← head injury on anticoagulants, missed by rules
+  rules              t04 r2 ok  truth 2 pred 2
+  rules              t14 r1 x   truth 3 pred 4
+  ...
+  zero_shot          t22 r0 ok  truth 5 pred 5
+  zero_shot          t09 r0 ok  truth 3 pred 3
+  zero_shot          t11 r0 ok  truth 3 pred 3
+  ...                (324 decisions in total, 0 errors)</pre>
+</section>
+
+<!-- =============================== APPENDIX C =============================== -->
+<section class="chap">
+<h1 class="sec" id="apC"><span class="n">C</span>Requirement and assessment mapping</h1>
+<h2>C.1 Main implementation requirements (assignment §3)</h2>
+<table class="split">
+  <thead><tr><th style="width:5%">#</th><th style="width:24%">Requirement</th><th style="width:9%" class="c">Status</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td class="c">1</td><td>Agent communication (≥ 2 mechanisms)</td><td class="c tick">✓</td><td>§3.1; <code>sim/engine.py</code> <code>send</code>, <code>request_approval</code>; Appendix B.2</td></tr>
+    <tr><td class="c">2</td><td>Observation</td><td class="c tick">✓</td><td>§3.2; each agent's <code>step()</code>; Figure 9</td></tr>
+    <tr><td class="c">3</td><td>Adaptation</td><td class="c tick">✓</td><td>§3.3, §7, §9.4, §9.6</td></tr>
+    <tr><td class="c">4</td><td>Reasoning and loops with stopping conditions</td><td class="c tick">✓</td><td>§4</td></tr>
+    <tr><td class="c">5</td><td>Input–Output reasoning</td><td class="c tick">✓</td><td><code>zero_shot</code>; §5, §9.2</td></tr>
+    <tr><td class="c">6</td><td>Chain of Thought</td><td class="c tick">✓</td><td><code>cot</code>, <code>cot_few_shot</code>; steps recorded in traces</td></tr>
+    <tr><td class="c">7</td><td>Few-shot vs zero-shot</td><td class="c tick">✓</td><td><code>few_shot</code> vs <code>zero_shot</code>; §9.3</td></tr>
+    <tr><td class="c">8</td><td>CoT with Self-Consistency</td><td class="c tick">✓</td><td><code>_self_consistency()</code>; §9.3</td></tr>
+    <tr><td class="c">9</td><td>Tree of Thought</td><td class="c tick">✓</td><td><code>_tot_triage()</code>, <code>tree_of_thoughts()</code>; §9.3, §9.5</td></tr>
+    <tr><td class="c">10</td><td>ReAct framework</td><td class="c tick">✓</td><td><code>_react_triage()</code>, <code>react()</code>, <code>llm.tool_loop()</code>; §9.3; Appendix B.3</td></tr>
+    <tr><td class="c">11</td><td>Short-term and episodic memory</td><td class="c tick">✓</td><td>§6, §7; <code>agents/triage.py</code>, <code>memory/store.py</code></td></tr>
+    <tr><td class="c">12</td><td>Reflection</td><td class="c tick">✓</td><td>§8, §9.3, §9.4, §9.6; <code>_reflect_triage()</code>, <code>reflect_on_triage_errors()</code>, <code>supervisor.reflect()</code></td></tr>
+    <tr><td class="c">13</td><td>Comparative evaluation</td><td class="c tick">✓</td><td>§9; <code>eval/runner.py</code>, <code>eval/run_all.py</code>; Evaluation page</td></tr>
+    <tr><td class="c">§4</td><td>Practical demonstration (incorrect → improved; both memories)</td><td class="c tick">✓</td><td>§7; <code>/demo</code>, <code>/demo/3d</code>; Appendix B.1</td></tr>
+    <tr><td class="c">§5</td><td>≥ 5 test cases, repeated stochastic runs, documented criteria</td><td class="c tick">✓</td><td>§9.1 (12 cases × 3 repeats, 7 criteria)</td></tr>
+  </tbody>
+</table>
+<h2>C.2 Assessment criteria (assignment §7)</h2>
+<table>
+  <thead><tr><th style="width:44%">Assessment component</th><th class="c" style="width:9%">Marks</th><th>Evidence in this report</th></tr></thead>
+  <tbody>
+    <tr><td>Multi-agent architecture, communication and observation</td><td class="c">15</td><td>§2, §3; Figure 1; Figures 9, 11, 12; Appendix B.2</td></tr>
+    <tr><td>Adaptation and memory mechanisms</td><td class="c">15</td><td>§3.3, §6, §7; Figures 2–8; Appendix B.1</td></tr>
+    <tr><td>Input–Output, CoT, Few-Shot, Self-Consistency and ToT</td><td class="c">25</td><td>§5, §9.2, §9.3, §9.5</td></tr>
+    <tr><td>ReAct framework and iterative agent execution</td><td class="c">15</td><td>§4, §5, §9.3, §9.5; Appendix B.3</td></tr>
+    <tr><td>Reflection, feedback and improvement</td><td class="c">10</td><td>§8, §9.3, §9.4, §9.6, §10</td></tr>
+    <tr><td>Experimental comparison and analysis</td><td class="c">10</td><td>§9, §10</td></tr>
+    <tr><td>Code quality, documentation and demonstration</td><td class="c">10</td><td>§11, §12; <code>README.md</code></td></tr>
+    <tr><td><strong>Total</strong></td><td class="c"><strong>100</strong></td><td></td></tr>
+  </tbody>
+</table>
+<h2>C.3 Important instructions (assignment §8)</h2>
+<table>
+  <thead><tr><th style="width:44%">Instruction</th><th>How it is met</th></tr></thead>
+  <tbody>
+    <tr><td>Every component implemented within the selected project</td><td>All techniques solve the project's own triage and allocation tasks</td></tr>
+    <tr><td>Not just an LLM API call; the workflow is shown</td><td>Traces of every step (thoughts, tool calls, observations, critiques) are stored and shown (§5, Appendix B.3)</td></tr>
+    <tr><td>Each agent has a meaningful role; all loops stop</td><td>§2.2 roles and decisions; §4 stopping conditions</td></tr>
+    <tr><td>Self-consistency, reflection and adaptation distinguished by results</td><td>§10</td></tr>
+    <tr><td>Comparable scenarios and documented criteria</td><td>§9.1 same model, rubric, seed and cases; seven criteria defined</td></tr>
+    <tr><td>Original, documented, explainable</td><td>Source code map (§11) and demonstration guide (§12)</td></tr>
+  </tbody>
+</table>
+</section>
+
+</body>
+</html>

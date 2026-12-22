@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 4,
+ "repeat": 1,
+ "complaint": "Sudden weakness on one side of the body and slurred speech",
+ "context": "Symptoms began 40 minutes ago.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 7305,
+ "wall_ms": 13877,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3418,
+ "cost_usd": 0.001112,
+ "summary": "62-year-old, alert, with sudden one-sided weakness and slurred speech starting 40 minutes ago. Vitals (HR 100, SBP 173, RR 19, SpO2 95%, afebrile, pain 0) do not meet any Category 1 threshold. The stroke-signs criterion meets Category 2 (Emergent). Recommend immediate supervisor review and activation of the local time-critical stroke pathway per protocol. This is an operational triage category only, not a diagnosis.",
+ "key_factors": [
+  "Sudden unilateral weakness and slurred speech (stroke-sign criterion for Category 2)",
+  "Symptom onset 40 minutes ago, so time-critical",
+  "No Category 1 vital-sign or consciousness criteria met (alert, SpO2 95%, RR 19, HR 100)",
+  "Systolic BP 173 is elevated but above all triage thresholds",
+  "Age 62"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 numeric thresholds. HR 100 (below 120 Cat 2 and 150 Cat 1 limits). Systolic BP 173 (above the <80 Cat 1 and <90 Cat 2 limits; elevated but not a triage threshold). RR 19 (below 28 Cat 2 and 35 Cat 1). SpO2 95% (above 92 Cat 2 and 85 Cat 1). Temp 37.0C (afebrile). Pain 0/10. Alert."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Sudden one-sided weakness plus slurred speech, onset 40 minutes ago. This matches the Category 2 'stroke signs' criterion. Onset is recent, so the case is time-critical. Age 62 and marked hypertension are noted as context only. No anticoagulant use or head injury is documented."
+  },
+  {
+   "step": "3. First category met from the top of the scale",
+   "finding": "Category 1 criteria (unresponsive or pain-only response, severe respiratory distress, SpO2 <85, SBP <80, HR <40 or >150, RR <=8 or >=35): none met. Category 2 criteria: met via stroke signs (one-sided weakness and slurred speech). Category 2 is the first category satisfied."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 2 (Emergent). Stroke-signs criterion is met and the patient is alert with stable vitals, so no Category 1 features are present. This is a simulated triage category, not a diagnosis. Escalation is recommended because of the time-critical onset window."
+  }
+ ]
+}

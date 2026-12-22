@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 6,
+ "repeat": 1,
+ "complaint": "Headache after a fall at home",
+ "context": "Takes blood thinners (anticoagulant); hit head on the floor this morning.",
+ "truth": 2,
+ "predicted": 2,
+ "latency_ms": 6540,
+ "wall_ms": 98056,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3365,
+ "cost_usd": 0.000708,
+ "summary": "Simulated acuity 2 (Emergent). No vital-sign red flags meet Category 1 or 2 thresholds, and the patient is alert with pain 4/10. The category is assigned on the high-risk context: a head injury from a fall this morning in a 78-year-old on an anticoagulant, with headache. That matches the Category 2 criterion 'head injury while on anticoagulants'. Recommend supervisor review and prompt clinical assessment by a qualified clinician. This is an operational triage category, not a diagnosis.",
+ "key_factors": [
+  "Head injury (fall, head strike on floor this morning) while on anticoagulant therapy",
+  "Headache following the head injury in a 78-year-old",
+  "Vital signs within normal limits: HR 83, SBP 140, RR 18, SpO2 97%, Temp 36.9 C",
+  "Alert consciousness; pain 4/10",
+  "No Category 1 criteria met"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 83 (not <40 or >150, not >=120). SBP 140 (not <80, not <90). RR 18 (not <=8, not >=28, not >=35). SpO2 97% (not <85, not <92). Temp 36.9 C (no fever). Pain 4/10 (below the pain >=8 and pain 5-7 thresholds). Consciousness alert (no new confusion or unresponsiveness recorded)."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Head strike on the floor this morning in a 78-year-old taking an anticoagulant, presenting with headache. This matches the Category 2 criterion 'head injury while on anticoagulants'. Headache after a fall is also a neurologic concern in an anticoagulated older adult, so the high-risk flag is present despite normal vitals and alert status. No stroke signs or chest pain are reported in the information provided."
+  },
+  {
+   "step": "3. First category met from top of scale",
+   "finding": "Category 1 (Resuscitation): no criteria met. Category 2 (Emergent): met via 'head injury while on anticoagulants'. Scan stopped at Category 2 because the scale is evaluated from most urgent downward."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Acuity 2 (Emergent). Reasoning: normal vitals and alert status would otherwise suggest a lower category, but the anticoagulant plus head strike is an explicit Category 2 high-risk criterion. This is a simulated operational category, not a diagnosis. Supervisor review is recommended, and the case should be flagged for prompt clinical assessment by a qualified clinician."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 13,
+ "repeat": 2,
+ "complaint": "Fever and productive cough for four days",
+ "context": "",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 8043,
+ "wall_ms": 213314,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23353,
+ "cost_usd": 0.004011,
+ "summary": "Simulated acuity 3 (Urgent). The patient is alert and haemodynamically stable with no category 1 or 2 thresholds met. Fever of 38.6C and SpO2 of 94% meet category 3 criteria, which is the first category satisfied from the top of the scale. Re-triage if SpO2 drops below 92, RR reaches 28 or more, HR reaches 120 or more, or confusion or immunosuppression is identified.",
+ "key_factors": [
+  "Fever 38.6C meets the category 3 threshold (38.3C or above)",
+  "SpO2 94% falls in the category 3 moderate breathing band (92-95)",
+  "Four-day productive cough with fever",
+  "No category 1 or 2 vital-sign thresholds met (HR 102, RR 24, SBP 129, alert)",
+  "No documented immunosuppression or confusion on the record"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "3": 5
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "technique": "few_shot",
+ "template": 1,
+ "repeat": 1,
+ "complaint": "Severe difficulty breathing, cannot speak in sentences",
+ "context": "Lips appear blue.",
+ "truth": 1,
+ "predicted": 1,
+ "latency_ms": 3559,
+ "wall_ms": 42170,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2860,
+ "cost_usd": 0.000363,
+ "summary": "49-year-old with severe respiratory distress, cyanosis, SpO2 81%, RR 41, and reduced consciousness (responds to voice only). Meets Resuscitation (Acuity 1) criteria on SpO2 <85 and RR >=35 alone. Recommend immediate clinical assessment and resuscitation-team response, with supervisor notification. This is a simulated triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "SpO2 81%, below the Resuscitation threshold of <85%",
+  "RR 41, at or above the Resuscitation threshold of >=35",
+  "Severe respiratory distress: cannot speak in sentences, and lips appear blue (cyanosis)",
+  "Consciousness reduced to responding to voice only, which is a warning sign of possible deterioration",
+  "Pain 8/10 and HR 150 are high-risk markers. HR 150 sits at the boundary and does not itself meet the >150 criterion; SBP 100 does not meet the <80 criterion",
+  "Immediate threat to life; no triage-level deferral is appropriate"
+ ],
+ "trace": []
+}

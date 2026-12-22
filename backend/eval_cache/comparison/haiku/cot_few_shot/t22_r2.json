@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 22,
+ "repeat": 2,
+ "complaint": "Wants a check-up after a minor cold",
+ "context": "",
+ "truth": 5,
+ "predicted": 5,
+ "latency_ms": 7720,
+ "wall_ms": 73607,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 4759,
+ "cost_usd": 0.000845,
+ "summary": "Patient aged 44 presenting for a check-up after a minor cold. Vitals are normal (HR 71, BP 124 systolic, RR 13, SpO2 99%, afebrile, pain 1/10, alert). No high-risk features and no criteria for categories 1 to 4 are met. Assigned acuity 5 (Non-urgent). Recommend re-triage if new symptoms such as breathing difficulty, fever, chest pain, or worsening pain are reported.",
+ "key_factors": [
+  "Normal vital signs across all measured parameters",
+  "Minor, self-limiting cold with mild pain 1/10",
+  "Visit purpose is a routine check-up with no high-risk features",
+  "No resource needs identified beyond routine review"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None. HR 71 (not <40 or >150), systolic BP 124 (not <80), RR 13 (not <=8 or >=35), SpO2 99% (not <85), temp 36.6C (no fever), pain 1/10, alert. All vitals are within normal ranges."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "None. Presenting complaint is a minor cold with a request for a check-up. No chest pain, stroke signs, anaphylaxis, immunosuppression, anticoagulant-related injury, new confusion, breathing difficulty, or dehydration is reported. Age 44 with no listed comorbidities."
+  },
+  {
+   "step": "(3) First category met, scanned from the top",
+   "finding": "Cat 1: not met (no unresponsiveness or life-threatening vitals). Cat 2: not met (no high-risk feature and no vital-sign threshold crossed). Cat 3: not met (no fever >=38.3, pain not 5-7, no fracture, no SpO2 92-95, no pregnancy-related issue). Cat 4: not clearly met. The cold is a self-limiting minor infection and requires no treatment resource. Cat 5: met. Routine check-up for a minor, resolving complaint with no resources needed."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Acuity 5 (Non-urgent). Routine check-up for a minor cold with normal vitals and no resources needed."
+  }
+ ]
+}

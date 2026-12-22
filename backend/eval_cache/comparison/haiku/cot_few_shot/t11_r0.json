@@ -1,0 +1,41 @@
+{
+ "technique": "cot_few_shot",
+ "template": 11,
+ "repeat": 0,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 8796,
+ "wall_ms": 69735,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5016,
+ "cost_usd": 0.000964,
+ "summary": "39-year-old with persistent vomiting, dizziness, and 24 hours of inability to keep fluids down. Vitals are stable apart from mild tachycardia (HR 104). No Category 1 or 2 criteria are met: the patient is alert, SBP is 110, SpO2 is 96%, and no stroke signs or new confusion are documented. Dehydration from persistent vomiting meets the Category 3 criteria, so the simulated acuity is 3 (Urgent). Reassess for neurological red flags given the dizziness, and upgrade to 2 if HR reaches 120 or more, SBP falls below 90, neurological signs appear, or confusion develops. This is an operational triage category, not a diagnosis.",
+ "key_factors": [
+  "Persistent vomiting with inability to keep fluids down for 24 hours (dehydration risk, Category 3 criterion)",
+  "HR 104 (tachycardic but below the 120 Emergent threshold)",
+  "SBP 110, SpO2 96%, RR 17, Temp 37.1C, all outside Category 1 and 2 thresholds",
+  "Alert, with no documented new confusion or focal neurological signs despite dizziness",
+  "Pain 3/10"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "No vital sign meets Category 1 or 2 thresholds. HR 104 is elevated but below the 120 Emergent threshold. SBP 110 is above 90. RR 17, SpO2 96%, and Temp 37.1C are within the non-urgent range. Pain is 3/10. The tachycardia is consistent with possible volume depletion but is not itself a red flag at this level."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Persistent vomiting with inability to keep fluids down for 24 hours is a dehydration risk, which is an explicit Category 3 criterion. Dizziness is reported, but no focal neurological deficit, new confusion, or stroke sign is documented. Patient is alert. Dizziness with vomiting should be re-screened for neurological red flags at reassessment, since none are recorded now."
+  },
+  {
+   "step": "(3) Criteria met first from the top of the scale",
+   "finding": "Category 1: not met (no life-threatening vital signs, consciousness is alert). Category 2: not met (HR below 120, SBP above 90, no stroke signs, no new confusion, SpO2 above 92). Category 3: met, via dehydration from persistent vomiting and 24-hour fluid intolerance, with tachycardia and stable vitals."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 3 (Urgent). Stable, but likely needs several resources (IV fluids, antiemetics, labs, observation). Escalation to human is not required by the acuity criteria. Upgrade to Category 2 if neurological signs appear, HR reaches 120 or more, SBP drops below 90, or confusion develops."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "technique": "self_consistency",
+ "template": 20,
+ "repeat": 1,
+ "complaint": "Mild sore throat for a day",
+ "context": "",
+ "truth": 5,
+ "predicted": 4,
+ "latency_ms": 8759,
+ "wall_ms": 380521,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 23751,
+ "cost_usd": 0.004213,
+ "summary": "Simulated acuity 4 (Less urgent) for a 31-year-old with a one-day mild sore throat. Vitals are all normal, pain is 1/10, and the patient is alert, with no high-risk features recorded. The category reflects a simple infection-type complaint needing one simple resource. It is borderline with category 5 if no resource is needed. Re-triage upward if airway symptoms, fever, or immunosuppression are reported at intake. No escalation needed for supervisor review at this time.",
+ "key_factors": [
+  "All vital signs within normal limits; no red flags on the scale",
+  "Mild, one-day sore throat with pain 1/10 and an alert patient",
+  "Simple infection-type complaint needing one simple resource (e.g., throat exam or rapid test)",
+  "Airway symptoms (stridor, drooling, trouble swallowing) not recorded and should be confirmed at intake"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 5,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 4,
+   "steps": 4
+  }
+ ],
+ "agreement": 0.8,
+ "votes": {
+  "5": 1,
+  "4": 4
+ }
+}

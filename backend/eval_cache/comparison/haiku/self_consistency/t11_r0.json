@@ -1,0 +1,53 @@
+{
+ "technique": "self_consistency",
+ "template": 11,
+ "repeat": 0,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 8959,
+ "wall_ms": 125708,
+ "steps": 20,
+ "calls": 5,
+ "tokens": 24648,
+ "cost_usd": 0.004602,
+ "summary": "Patient aged 39 with 24 hours of persistent vomiting, inability to keep fluids down, and new dizziness. Vital signs are stable: HR 104, SBP 110, RR 17, SpO2 96%, afebrile, pain 3/10, alert. No Category 1 or 2 criteria are met. Category 3 is met because of probable dehydration. Final acuity 3 (Urgent). A bedside neurological check should confirm no focal signs or new confusion. If any appear, or if the patient becomes hypotensive or more tachycardic, re-triage to Category 2. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "24 hours of persistent vomiting with inability to keep fluids down (probable dehydration, Category 3 criterion)",
+  "Heart rate 104 with normal blood pressure, SpO2 and respiratory rate, a soft sign of volume depletion without meeting any Category 2 threshold",
+  "Dizziness is new; neurological screen (focal signs, confusion) is needed to rule out a Category 2 stroke or neurological trigger",
+  "Alert, pain 3/10, afebrile, no Category 1 or 2 vital-sign thresholds met"
+ ],
+ "trace": [
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  },
+  {
+   "type": "sample",
+   "acuity": 3,
+   "steps": 4
+  }
+ ],
+ "agreement": 1.0,
+ "votes": {
+  "3": 5
+ }
+}

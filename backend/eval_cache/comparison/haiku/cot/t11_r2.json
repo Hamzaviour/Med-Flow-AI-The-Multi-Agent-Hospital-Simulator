@@ -1,0 +1,41 @@
+{
+ "technique": "cot",
+ "template": 11,
+ "repeat": 2,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 9317,
+ "wall_ms": 53614,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 3873,
+ "cost_usd": 0.001121,
+ "summary": "Simulated acuity Category 3 (Urgent). No vital-sign red flags meet Category 1 or 2 thresholds (HR 104, SBP 110, SpO2 96%, RR 17, afebrile, alert). The first category satisfied from the top of the scale is Category 3, based on likely dehydration from 24 hours of persistent vomiting with inability to keep fluids down, together with dizziness and tachycardia. Reassess promptly if neurological signs appear, if HR reaches 120 or more, if SBP falls below 90, or if the patient becomes confused. The dizziness has no documented neurological screen, so one should be completed at reassessment. Escalation is not required under the stated criteria.",
+ "key_factors": [
+  "24 hours of persistent vomiting, unable to keep fluids down (dehydration, Cat 3)",
+  "Dizziness with tachycardia (HR 104), suggesting possible volume depletion",
+  "No vital-sign red flags: SBP 110, SpO2 96%, RR 17, afebrile, alert",
+  "No documented chest pain, stroke signs, confusion, anticoagulation, head injury, or immunosuppression",
+  "Neurological screen for dizziness not documented"
+ ],
+ "trace": [
+  {
+   "step": "1. Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 104 is below 120 (and 150 for Cat 1). SBP 110 is above 90 (and 80). RR 17 is well within range. SpO2 96% is above 92%. Temp 37.1C is not febrile. Pain 3/10 is below 5. Patient is alert. HR 104 is elevated and consistent with possible volume depletion, but it does not cross a listed threshold."
+  },
+  {
+   "step": "2. High-risk features in complaint and context",
+   "finding": "Persistent vomiting with inability to keep fluids down for 24 hours, plus dizziness. These point to likely dehydration risk, which is a Category 3 criterion. No chest pain, no documented stroke signs, no new confusion, no anticoagulant use or head injury, no immunosuppression, and no pregnancy noted. Neurological screening for the dizziness is not documented in the intake, which is a gap to close during reassessment."
+  },
+  {
+   "step": "3. First category met from top of scale",
+   "finding": "Category 1: not met. Category 2: not met (no listed trigger; dizziness alone is not a listed Cat 2 criterion and no stroke signs are reported). Category 3: met, on dehydration from 24 hours of persistent vomiting with inability to keep fluids down, with tachycardia. This is the first category whose criteria are satisfied."
+  },
+  {
+   "step": "4. Final category",
+   "finding": "Category 3 (Urgent): stable, with vital signs not in the red-flag range, but likely requires several resources, such as IV fluids, labs, and antiemetics."
+  }
+ ]
+}

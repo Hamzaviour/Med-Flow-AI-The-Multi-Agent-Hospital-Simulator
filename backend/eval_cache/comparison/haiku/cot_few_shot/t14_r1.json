@@ -1,0 +1,40 @@
+{
+ "technique": "cot_few_shot",
+ "template": 14,
+ "repeat": 1,
+ "complaint": "Mild abdominal cramps",
+ "context": "Pregnant, 30 weeks, noticed light bleeding.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 8908,
+ "wall_ms": 101004,
+ "steps": 4,
+ "calls": 1,
+ "tokens": 5052,
+ "cost_usd": 0.000981,
+ "summary": "Assigned Category 3 (Urgent). Vitals are stable with no Category 1 or 2 triggers. The complaint is pregnancy-related bleeding at 30 weeks while the patient is stable, which the scale places in Category 3. Escalating for human review because antepartum bleeding at this gestation can reflect serious obstetric conditions, and the supervisor should confirm the category and prompt obstetric assessment. This is an operational triage recommendation, not a diagnosis.",
+ "key_factors": [
+  "Pregnancy at 30 weeks with light vaginal bleeding is a Category 3 criterion while stable",
+  "Vitals are within normal limits: no Category 1 or 2 vital-sign triggers",
+  "Abdominal cramps at pain 4/10 are below the Category 3 pain range alone but do not change the bleeding-based assignment",
+  "Antepartum bleeding at 30 weeks warrants clinician confirmation given possible serious obstetric causes"
+ ],
+ "trace": [
+  {
+   "step": "(1) Vital-sign red flags",
+   "finding": "None meet Category 1 or 2 thresholds. HR 86 (not <40 or >150, not >=120). BP 112 systolic (not <80, not <90). RR 16 (not <=8, not >=28). SpO2 98% (not <85, not <92). Temp 36.7C (no fever). Alert, pain 4/10 (below the pain >=8 Category 2 trigger). Vitals are stable."
+  },
+  {
+   "step": "(2) High-risk features in complaint and context",
+   "finding": "Pregnant at 30 weeks with light vaginal bleeding and abdominal cramping. Antepartum bleeding at this gestation can be an obstetric concern, but the scale's Category 2 criteria do not name it. The scale explicitly places pregnancy-related bleeding while stable in Category 3. No stroke, chest pain, anaphylaxis, immunosuppression, anticoagulant head injury, or new confusion is reported."
+  },
+  {
+   "step": "(3) First matching category from top of scale",
+   "finding": "Category 1: not met. Category 2: no explicit trigger met; the only candidate is a general 'high-risk situation', which is not clearly met because the patient is stable and the scale names this presentation under Category 3. Category 3: met, via 'pregnancy-related bleeding ... while stable'. Pain 4/10 alone would fall to Category 4, but the bleeding criterion takes precedence."
+  },
+  {
+   "step": "(4) Final category",
+   "finding": "Category 3 (Urgent). Stable vitals with pregnancy-related bleeding. Recommend prompt obstetric assessment and fetal monitoring per local protocol. Because antepartum bleeding can signal serious pregnancy complications, a clinician should confirm the category and consider upgrading if the bleeding increases or the patient's condition changes."
+  }
+ ]
+}

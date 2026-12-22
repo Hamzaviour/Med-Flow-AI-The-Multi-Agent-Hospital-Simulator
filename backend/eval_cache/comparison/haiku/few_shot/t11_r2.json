@@ -1,0 +1,24 @@
+{
+ "technique": "few_shot",
+ "template": 11,
+ "repeat": 2,
+ "complaint": "Persistent vomiting and dizziness",
+ "context": "Unable to keep fluids down for 24 hours.",
+ "truth": 3,
+ "predicted": 3,
+ "latency_ms": 3955,
+ "wall_ms": 74064,
+ "steps": 1,
+ "calls": 1,
+ "tokens": 2921,
+ "cost_usd": 0.000393,
+ "summary": "Simulated acuity 3 (Urgent). The patient is 39 with 24 hours of persistent vomiting and dizziness, unable to keep fluids down, which points to dehydration. Vitals are stable and do not meet Emergent thresholds: SBP 110, HR 104, RR 17, SpO2 96%, afebrile, alert, pain 3/10. The patient likely needs several resources, such as IV fluids, antiemetics, and labs. Re-triage to Emergent if systolic BP falls below 90, HR reaches 120 or higher, new confusion develops, or SpO2 drops below 92%. This is a simulated operational category, not a clinical diagnosis.",
+ "key_factors": [
+  "Persistent vomiting with inability to keep fluids down for 24 hours, consistent with dehydration (Urgent category criterion)",
+  "Dizziness with mild tachycardia (HR 104), which fits likely volume depletion",
+  "Vitals stable: SBP 110 (not below 90), HR below 120, RR 17, SpO2 96%, afebrile at 37.1C",
+  "Alert, no documented confusion or other Emergent-level red flags",
+  "Pain 3/10, below the threshold for Emergent"
+ ],
+ "trace": []
+}
